@@ -1,61 +1,69 @@
-# Extension Anatomy
+<!-----
+Conversion notes:
+
+* Docs to Markdown version 1.0β34
+* Fri Jul 21 2023 09:59:03 GMT-0700 (PDT)
+* Source doc: Extension Anatomy
+----->
+
+
 In this section, you will learn more about specific parts of the extension and how they interact with each other.
 
-##### Table of Contents
-[File Structure](#extension-file-structure)  
-[Manifest](#extension-manifest)  
-[Entry File](#extension-entry-file)  
-[Activate](#activate)  
-[Deactivate](#deactivate)  
-[Frontend](#frontend-webview-file)  
 
-<a name="extension file structure"/>
+# Extension File Structure 
 
-## Extension File Structure 
 
 ```
-/hello-developer
+/paranext-extension-template
 	/dist
 	/lib
-		hello-developer.web-view.tsx
+		paranext-extension-template.web-view.tsx
 		main.ts
 	/public
 		/assets
-		hello-developer.d.ts
+		paranext-extension-template.d.ts
 		manifest.json
 		package.json
 	/vite
 		vite.config.ts
 ```
 
-### `/public`
-The public folder contains static files that are transferred to the build folder (dist). Included here are the files that define the extension manifest (described below) and the `.d.ts` file. 
+## `/public`
 
-#### Type Declaration Files (*.d.ts)
+The `public` folder contains static files that are transferred to the build folder (`dist`). Included here are the files that define the extension manifest (described below) and the `.d.ts` file. 
+
+
+### Type Declaration Files (*`.d.ts`)
+
 Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extensions API so that the Platform.Bible core and other extensions can interact with it. 
 
-### `/lib`
-The lib folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the web view displayed by Platform.Bible, both of which are described below.
 
-<a name="extension manifest"/>
+## `/lib`
 
-## Extension Manifest
-One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see Activate and Register Commands for more). 
 
-### `manifest.json`
+The `lib` folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the web view displayed by Platform.Bible, both of which are described below.
+
+
+# Extension Manifest
+
+One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). 
+
+
+
+## `Manifest.json`
 ```
 {
-  "name": "paranext-extension-template",
-  "version": "0.0.1",
-  "description": "Extension template for Paranext. Powered by Vite",
-  "author": "Paranext",
-  "license": "MIT",
-  "main": "paranext-extension-template.ts",
-  "activationEvents": []
+ "name": "paranext-extension-template",
+ "version": "0.0.1",
+ "description": "Extension template for Paranext. Powered by Vite",
+ "author": "Paranext",
+ "license": "MIT",
+ "main": "paranext-extension-template.ts",
+ "activationEvents": []
 }
 ```
 
-### `package.json`
+## `Package.json`
 ```
 {
  "name": "paranext-extension-template",
@@ -68,77 +76,134 @@ One of the first changes to be made to the extension template are the `manifest.
  "license": "MIT"
 }
 ```
-<a name="extension entry file"/>
 
-## Extension Entry File
-The extension entry file holds the “back-end” of your extension. One of the requirements of building extensions for Platform.Bible is that this file must remain named `main.ts`. This file is where you can define your data provider engine. It also exports two important functions: `activate` and `deactivate`. 
 
-### Data Provider Engine
-The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of `selector`, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
 
-#### Get
-Read the `selector` and determine what data to return based off of it
+# Extension Entry File
 
-#### Set
-Read the `selector` to determine what to do with the data provided 
+The extension entry file holds the “back-end” of your extension. One of the requirements of building extensions for Platform.Bible is that this file **must** remain named `main.ts`. This file is where you can define your data provider engine. It also exports two important functions: `activate` and `deactivate`. 
+
+
+## Data Provider Engine
+
+The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe&lt;data_type>` functions that automatically update. For each data type defined, the engine needs a `get&lt;data_type>` and a `set&lt;data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
+
+
+```
+class QuickVerseDataProviderEngine
+ extends DataProviderEngine<ExtensionVerseDataTypes>
+ implements IDataProviderEngine<ExtensionVerseDataTypes>
+{ }
+```
+
+
+
+### Get
+
+Read the selector and determine what data to return based off of it
+
+
+### Set
+
+Read the selector to determine what to do with the data provided 
+
 
 ### Ways to Implement Data Provider 
+
+
 #### Object
-It is recommended that you define your data provider engine by an object when you’re first starting out, like in the hello-someone (`hello-someone.ts`) internal extension. 
+
+It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` (`hello-someone.ts`) internal extension. 
 
 If the engine is defined by an object: 
-- You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
-- The function and parameter types are inferred, so you will not have to specify them.
+
+
+
+* You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
+* The function and parameter types are inferred, so you will not have to specify them.
 
 Some cons to this method are that:
-- You must specify all properties and methods in the object type
-- It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
-- When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
+
+
+
+* You must specify all properties and methods in the object type
+* It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
+* When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
+
 
 #### Class
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in hello-developer, the quick-verse internal extension, and paranext-extension-template. 
+
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in `hello-developer`, the `quick-verse` internal extension, and `paranext-extension-template`. 
 
 If the engine is defined by a class you can: 
-- Freely add properties and methods without specifying them in an extra type
-- Use private methods
-  - These are automatically ignored by PAPI, but you must prefix them with `#`.
-- Use `@papi.dataProvider.decorators.ignore` to tell PAPI to ignore certain methods
-- Extend `DataProviderEngine`
-  - This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
-- Easily create multiple data providers from the same engine 
-  - This is useful in cases where you may have two independent sets of data.
+
+
+
+* Freely add properties and methods without specifying them in an extra type
+* Use private methods
+    * These are automatically ignored by PAPI, but you must prefix them with `#`.
+* Use `@papi.dataProvider.decorators.ignore` to tell PAPI to ignore certain methods
+* Extend `DataProviderEngine`
+    * This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
+* Easily create multiple data providers from the same engine 
+    * This is useful in cases where you may have two independent sets of data.
 
 Though there are some cons to this method as well, two are: 
-- Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
-- You must specify parameters and return types because they are not inferred.
 
-<a name="activate"/>
+
+
+* Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
+* You must specify parameters and return types because they are not inferred.
+
 
 ## Activate
+
 `activate` is executed when the application is started. An object of type `ExecutionActivationContext`, that contains an `executionToken`, is passed into `activate` from core for each extension during initialization. Inside of `activate` is where you:
 
+
 ### Create and Register your Data Engine
+
 When you create and register your data engine, you must use a specific id. This will be used by the front end when it accesses the engine. You can create and register the data engine from the provider class you initialized. 
 
-### Register Web Views
-Web views can be HTML or React, the paranext-extension-template shows you how to do both. 
 
-You can import your `<>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
+```
+// Example of web view using the data engine with an id
+
+const engine = new QuickVerseDataProviderEngine(warning.trim());
+
+const quickVerseDataProviderPromise =
+   papi.dataProvider.registerEngine<QuickVerseDataTypes>(
+     "paranext-extension-template.quick-verse",
+     engine
+   );
+```
+
+
+
+### Register Web Views
+
+Web views can be HTML or React, the `paranext-extension-template` shows you how to do both. 
+
+You can import your `&lt;>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
+
 
 ```
 // @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
 import extensionTemplateReact from "./extension-template.web-view";
+import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
 ```
+
 
 Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` and provides the React web views when the PAPI requests them.
 
-```const reactWebViewType = "paranext-extension-template.react";
+
+```
+const reactWebViewType = "paranext-extension-template.react";
 
 /**
 * Simple web view provider that provides React web views when 
 papi requests them
 */
-
 const reactWebViewProvider: IWebViewProvider = {
  async getWebView(
    savedWebView: SavedWebViewDefinition
@@ -157,7 +222,9 @@ const reactWebViewProvider: IWebViewProvider = {
 };
 ```
 
-Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: “?”`  to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See paranext-core's `hello-someone.ts` for an example of keeping an existing webview that was specifically created by paranext-core's hello-someone. You also need to resolve the promises, as to not hold up the rest of the activation. 
+
+Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: "?"`  to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing webview that was specifically created by `paranext-core`'s `hello-someone`. You also need to resolve the promises, as to not hold up the rest of the activation. 
+
 
 ```
 const reactWebViewProviderPromise = papi.webViews.registerWebViewProvider(
@@ -170,20 +237,34 @@ papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
 const reactWebViewProviderResolved = await reactWebViewProviderPromise;
 ```
 
+
+
 ### Register Commands
+
 Commands are exposed functions that can be used in other places. You are not required to register commands, but they can be useful tools. When you register a command it essentially binds the id you set to a handler function in your extension. Whenever your command id is executed, the handler function will be invoked.
 
+
 #### Built-in Commands
+
 There are two built-in commands that are registered when the `CommandService` is initialized:
 
-    addThree(a: number, b: number, c: number) { }
-Accepts three numbers and returns the three numbers added together.
 
-    squareAndConcat(a: number, b: string) { }
-Accepts a number and a string and returns the number squared and concat it to the front of the string.
+##### addThree(a: number, b: number, c: number) { }
+
+
+    Accepts three numbers and returns the three numbers added together.
+
+
+##### squareAndConcat(a: number, b: string) { }
+
+
+    Accepts a number and a string and returns the number squared and concat it to the front of the string.
+
 
 ### Handle Cleanup
-At the end of `activate` we need to perform some cleanup actions. In all of the sample extensions currently, `activate` is returning a function that releases all of the `subscribers`. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. To connect the two, you can return the `unsubscriber` function when you `subscribe`. The code excerpt below is from paranext-extension-template `main.ts activate`. `aggregateUnsubscriberAsyncs()` returns an `unsubscriberAsync` function that combines all the `unsubscribers` that are passed in. It takes the data provider, and two web view providers and releases them by calling `dispose`. `dispose` tears down an object and notifies dependent services. 
+
+At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, `activate`() is returning a function that releases all of the subscribers. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. To connect the two, you can return the unsubscriber function when you subscribe. The code excerpt below is from `paranext-extension-template` `main.ts` `activate`(). `aggregateUnsubscriberAsyncs`() returns an `unsubscriberAsync` function that combines all the unsubscribers that are passed in. It takes the data provider, and two web view providers and releases them by calling `dispose`. `dispose` tears down an object and notifies dependent services. 
+
 
 ```
 const combinedUnsubscriber: UnsubscriberAsync =
@@ -197,63 +278,84 @@ const combinedUnsubscriber: UnsubscriberAsync =
  logger.info("Extension template is finished activating!");
  return combinedUnsubscriber;
 ```
-<a name="deactivate"/>
+
+
 
 ## Deactivate 
-`deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the paranext-extension-template, `deactivate` produces a `logger` message that the template is deactivating.
 
-<a name="frontend webview file"/>
+`deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the `paranext-extension-template`, `deactivate` produces a `logger` message that the template is deactivating.
 
-## Frontend Webview File 
+
+# Frontend Webview File 
+
 Your frontend can be HTML or React. The following sections will mainly talk about TypeScript/React.
 
-### Define and use hooks
-There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from paranext-extension-template `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in PAPI Docs. 
+
+## Define and use hooks
+
+There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI-Docs). 
+
+
 
 1. Import PAPI
 
-PAPI hooks are only available through papi-frontend. 
+    PAPI hooks are only available through `papi-frontend`. 
 
-```
-import papi from "papi-frontend";
-```
+
+    ```
+    import papi from "papi-frontend";
+    ```
+
 
 2. Define hooks
 
-You can initialize any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
+    You can initialize any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
 
-```
-const {
-   react: {
-      hooks: { useData, useDataProvider, ... },
-   },
-   logger, 
-} = papi
-```
+
+    ```
+    const {
+       react: {
+          hooks: { useData, useDataProvider, ... },
+       },
+       logger, 
+    } = papi
+    ```
+
 
 3. Use hooks 
 
-The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the PAPI Docs.
+    The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI-Docs).
 
-```
-const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(                "paranextExtensionTemplate.quickVerse"
-);
 
-const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>( extensionVerseDataProvider, "latest", "Loading latest Scripture text from extension template..."
-);
-```
+    ```
+    const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(                "paranextExtensionTemplate.quickVerse"
+    );
 
-### Web view component
-`globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from paranext-extension-template `extension-template.web-view.tsx`.
+    const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>( extensionVerseDataProvider, "latest", "Loading latest Scripture text from extension template..."
+    );
+
+    ```
+
+
+
+## Web view component
+
+`globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from `paranext-extension-template` `extension-template.web-view.tsx`.
+
 
 ```
 globalThis.webViewComponent = function () { ... }
 ```
 
-#### Import and Use PAPI Components
-You can see more information about the PAPI components in PAPI Docs. 
+
+
+### Import and Use PAPI Components
+
+You can see more information about the PAPI components in [PAPI Docs](PAPI-Docs). 
 
 To import any PAPI components use this format:
+
+
 ```
 import { Component1-Name-Here, 
          Component2-Name-Here, 
@@ -261,11 +363,16 @@ import { Component1-Name-Here,
 } from "papi-components";
 ```
 
+
 See the next section to see how to use the Button component. 
 
-#### Return HTML
-From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `<div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
-``````
+
+### Return HTML
+
+From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `&lt;div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
+
+
+```
 ... 
 return (
    <>
@@ -291,4 +398,3 @@ return (
      </div>
    </>
 );
-```
