@@ -1,5 +1,7 @@
 Welcome to the paranext-extension-template wiki!
 
-You can find documentation for extensions here.
+You can find documentation for extensions organized here.
 
-_Note that code style and other such documentation is stored in the [Paranext wiki](https://github.com/paranext/paranext/wiki) and covers all Paranext repositories._
+## Why extensions
+In a world with extensions, a translation team needs to be able to decide which extensions should be allowed to work with their project. The extensions will contain features already known to Paratext users such as Text Collection and Biblical Terms. But the open source nature and community involvement of Platform.Bible will allow users to create their own extensions for functionality that would be useful to them and they can share with others. These extensions do not always have to be about translation, they could be about creating dictionaries or other resources for translators.
+

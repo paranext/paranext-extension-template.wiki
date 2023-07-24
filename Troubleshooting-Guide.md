@@ -1,0 +1,1 @@
+See the [troubleshooting guide](https://github.com/paranext/paranext/wiki/Troubleshooting-Guide) for Platform.Bible for help troubleshooting your extension.

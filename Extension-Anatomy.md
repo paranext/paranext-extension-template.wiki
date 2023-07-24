@@ -1,4 +1,5 @@
 <!-----
+Google doc to markdown plugin inside of Google doc
 Conversion notes:
 
 * Docs to Markdown version 1.0β34
@@ -46,7 +47,7 @@ The `lib` folder contains source code for the extension. Included here are the m
 
 # Extension Manifest
 
-One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). 
+One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). --> 
 
 
 
