@@ -206,7 +206,7 @@ async setGreeting(
 
 ###### Custom Method
 
-You can create a custom method in your engine. If you do not use the “get” or “set” keywords then you do not have to use the `ignore` decorator. It uses `notifyUpdate` to inform subscribers that the data has changed because it is not in a `set&lt;data_type>`. 
+You can create a custom method in your engine. If you do not use the “get” or “set” keywords then you do not have to use the `ignore` decorator. It uses `notifyUpdate` to inform subscribers that the data has changed because it is not in a `set<data_type>`. 
 
 
 ```
@@ -258,9 +258,9 @@ The class initialized below is an example data provider engine that provides eas
 
 class QuickVerseDataProviderEngine
 
-	extends DataProviderEngine&lt;ExtensionVerseDataTypes>
+	extends DataProviderEngine<ExtensionVerseDataTypes>
 
-	implements IDataProviderEngine&lt;ExtensionVerseDataTypes> { 
+	implements IDataProviderEngine<ExtensionVerseDataTypes> { 
 
 constructor(public heresyWarning: string) {
 
@@ -281,7 +281,7 @@ For each of the three data types defined in `ExtensionVerseDataTypes` you need t
 
 ###### Getter Example
 
-This method demonstrates one way to make a `get&lt;data_type>` function that feels more like a normal method in that it has “multiple” parameters in its selector, which is an array of parameters. To use it, you have to wrap the parameters in an array. This method is used when someone uses the `useData.Chapter` hook or the `subscribeChapter` method on the data provider PAPI creates for this engine.
+This method demonstrates one way to make a `get<data_type>` function that feels more like a normal method in that it has “multiple” parameters in its selector, which is an array of parameters. To use it, you have to wrap the parameters in an array. This method is used when someone uses the `useData.Chapter` hook or the `subscribeChapter` method on the data provider PAPI creates for this engine.
 
 
 ```
