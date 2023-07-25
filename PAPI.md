@@ -15,7 +15,7 @@ Each workspace contains a set of functions and variables provided to extensions 
 You can call these workspaces in your extension like:
 
 
-```
+```typescript
 papi.<workspace_name>.<member_name>
 ```
 
@@ -39,7 +39,7 @@ src/shared/services/papi.service.ts
 This is a unified module for accessing API features in extensions. The classes, functions, and workspaces exported from this module are shared between the frontend and backend. That means you can access all of these through the frontend and backend services, and you should not access it directly. This service exports the following:
 
 
-```
+```typescript
 const papi = {
 	//Classes
 	EventEmitter: papiEventEmitter,
@@ -87,7 +87,7 @@ This is a unified module for accessing PAPI features in the web view. This modul
 You can import the papi-frontend into your extension like:
 
 
-```
+```typescript
 import papi from "papi-frontend";
 ```
 
@@ -108,7 +108,7 @@ This is a unified module for accessing API features in the extension backend. Th
 You can import the papi-backend into your extension like:
 
 
-```
+```typescript
 import papi from "papi-backend";
 ```
 
@@ -166,7 +166,7 @@ Commands allow you to register a command that tells you to do something and then
 How to register a command:
 
 
-```
+```typescript
 papi.commands.registerCommand(
    "extensionTemplate.doStuff", 
    (message: string) => { 
@@ -179,7 +179,7 @@ papi.commands.registerCommand(
 How to send a command: 
 
 
-```
+```typescript
 papi.commands.sendCommand(
    "extensionTemplate.doStuff", 
    "Extension Template React Component"
@@ -193,7 +193,7 @@ papi.commands.sendCommand(
 This function sends a command to the backend.
 
 
-```
+```typescript
 export const sendCommand = async <CommandName extends CommandNames>(
    commandName: CommandName,
    ...args: Parameters<CommandHandlers[CommandName]>
@@ -249,7 +249,7 @@ export const sendCommand = async <CommandName extends CommandNames>(
 This function registers a command on the PAPI to be handled here.
 
 
-```
+```typescript
 export const registerCommand: <CommandName extends CommandNames>(
    commandName: CommandName,
    handler: CommandHandlers[CommandName],
@@ -316,7 +316,7 @@ export const registerCommand: <CommandName extends CommandNames>(
 This file contains functions to handle subscribe and unsubscribe actions.** **These functions are exposed on the PAPI for use in your extension, and specifically cleanup in the `activate` function of the entry file.
 
 
-## aggregateUnsubscribers()
+## `aggregateUnsubscribers()`
 
 Returns an `Unsubscriber` function that combines all of the unsubscribers that are passed in. The `Unsubscriber` function is used when you want to dispose of something, it returns `true` if unsubscribed successfully. 
 
@@ -355,7 +355,7 @@ Returns an `Unsubscriber` function that combines all of the unsubscribers that a
 
 
 
-## aggregateUnsubscriberAsyncs() 
+## `aggregateUnsubscriberAsyncs()` 
 
 Returns an `UnsubscriberAsync` function that combines all the unsubscribers that are passed in. The `UnsubscriberAsync` function is used when you want to dispose of something that runs asynchronously. The promise is resolved if unsubscribed successfully. 
 
@@ -467,22 +467,22 @@ shared/services/network.service.ts
 The network service handles requests, responses, subscriptions, etc. to the backend. It serves as a connection between extensions. An example of this connection would be an extension using the c# process to access usfm data provider. The parts of this service that are exposed on the PAPI are included in `papiNetworkService`, and listed below.
 
 
-## onDidClientConnect
+## `onDidClientConnect`
 
 Event that emits with clientId when a client connects
 
 
-## onDidClientDisconnect
+## `onDidClientDisconnect`
 
 Event that emits with clientId when a client disconnects 
 
 
-## createNetworkEventEmitter
+## `createNetworkEventEmitter`
 
 Creates an event emitter that works properly over the network. Other connections receive this event when it is emitted.
 
 
-## getNetworkEvent
+## `getNetworkEvent`
 
 Gets the network event with the specified type. Creates the emitter if it does not exist.
 
@@ -547,7 +547,7 @@ Button a user can click to do something
 
 ### Exposed Props
 
-```
+```typescript
 isDisabled?: boolean;
 className?: string;
 onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -557,7 +557,7 @@ See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/
 
 ### How to use
 
-```
+```typescript
 import { Button } from 'papi-components';
 
 <Button onClick={() => { 
@@ -576,7 +576,7 @@ Allow users to select one or more items from a set
 
 ### Exposed Props
 
-```
+```typescript
 isChecked?: boolean;
 labelText?: string;
 labelPosition?: LabelPosition;
@@ -591,7 +591,7 @@ See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/
 
 ### How to use
 
-```
+```typescript
 import { Checkbox } from 'papi-components';
 
 <Checkbox labelText="Test Me"/>
@@ -604,7 +604,7 @@ Dropdown selector displaying various options from which to choose
 
 ### Exposed Props
 
-```
+```typescript
 title?: string;
 isDisabled?: boolean;
 isClearable?: boolean;
@@ -625,7 +625,7 @@ onBlur?: FocusEventHandler<HTMLDivElement>;
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/combo-box.component.tsx)
 
 ### How to use
-```
+```typescript
 import { ComboBox } from 'papi-components';
 
 <ComboBox title="Test Me" options={['option 1', 'option 2']} />
@@ -638,7 +638,7 @@ Each item displayed in a menu
 
 ### Exposed Props
 
-```
+```typescript
 hasAutoFocus?: boolean;
 className?: string;
 isDense?: boolean;
@@ -650,7 +650,7 @@ onClick?: MouseEventHandler<HTMLLIElement> | undefined;
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/menu-item.component.tsx)
 
 ### How to use
-```
+```typescript
 import { MenuItem } from 'papi-components';
 
 <MenuItem
@@ -669,14 +669,14 @@ Download/Install Resources...
 Scripture reference selector
 
 ### Exposed Props
-```
+```typescript
 scrRef: ScriptureReference;
 handleSubmit: (scrRef: ScriptureReference) => void;
 ```
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/ref-selector.component.tsx)
 
 ### How to use
-```
+```typescript
 import { RefSelector } from 'papi-components';
 
 <RefSelector
@@ -692,7 +692,7 @@ import { RefSelector } from 'papi-components';
 Slider that allows selecting a value from a range
 
 ### Exposed Props
-```
+```typescript
 isDisabled?: boolean;
 orientation?: 'horizontal' | 'vertical';
 min?: number;
@@ -711,7 +711,7 @@ onChangeCommitted?: (
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/slider.component.tsx)
 
 ### How to use
-```
+```typescript
 import { Slider } from 'papi-components';
 
 <Slider 
@@ -726,7 +726,7 @@ import { Slider } from 'papi-components';
 Provides brief notifications, also known as a “toast”
 
 ### Exposed Props
-```
+```typescript
 isOpen?: boolean;
 autoHideDuration?: number |  null;
 className?: string;
@@ -737,7 +737,7 @@ ContentProps?: SnackbarContentProps;
 ```
 
 `SnackbarContentProps`:
-```
+```typescript
 action?: ReactNode;
 message?: ReactNode;
 className?: string;
@@ -745,7 +745,7 @@ className?: string;
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/snackbar.component.tsx)
 
 ### How to use
-```
+```typescript
 import { Snackbar } from 'papi-components';
 
 <Snackbar
@@ -762,7 +762,7 @@ import { Snackbar } from 'papi-components';
 Switch to toggle on and off
 
 ### Exposed Props
-```
+```typescript
 isChecked?: boolean;
 isDisabled?: boolean;
 hasError?: boolean;
@@ -772,7 +772,7 @@ onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/switch.component.tsx)
 
 ### How to use
-```
+```typescript
 import { Switch } from 'papi-components';
 
 <Switch />
@@ -785,7 +785,7 @@ import { Switch } from 'papi-components';
 Tables display sets of data
 
 ### Exposed Props
-```
+```typescript
 columns: readonly TableColumn<R>[];
 enableSelectColumn?: boolean;
 selectColumnWidth?: number;
@@ -818,7 +818,7 @@ className?: string;
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/table.component.tsx)
 
 ### How to use
-```
+```typescript
 <Table<Row>
    columns={[
       {
@@ -859,7 +859,7 @@ See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/
 Text input field
 
 ### Exposed Props
-```
+```typescript
 variant?: 'outlined' | 'filled';
 isDisabled?: boolean;
 hasError?: boolean;
@@ -878,7 +878,7 @@ onBlur?: FocusEventHandler<HTMLInputElement>;
 See descriptions [here]()
 
 ### How to use
-```
+```typescript
 import { TextField } from 'papi-components';
 
 <TextField label="Test Me" />

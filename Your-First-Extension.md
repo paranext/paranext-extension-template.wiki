@@ -58,7 +58,7 @@ The `hello-developer` template contains a React webview that is registered and a
 
 1. Inside of `vite/vite.config.ts` you need to add your extension name to line 64, where it says `paranext-extension-template` in the template. This specifies what the output/build file name will be for your extension. This build file can be found inside of the `/dist` directory, and is what you reference in the `package.json` “main” field.
 
-    ```
+    ```typescript
     // The output file name for the extension (file extension is appended)
     fileName: (moduleFormat, entryName) => 
     	`paranext-extension-template.${getFileExtensionByModuleFormat(
@@ -91,7 +91,7 @@ Before you use your data provider, you want to define the types of data and the 
     See [Extension Anatomy](Extension-Anatomy#data-provider-engine) for more information on the data provider.
 
 
-    ```
+    ```typescript
     import type { DataProviderDataType } from "shared/models/data-provider.model";
     import type IDataProvider from "shared/models/data-provider.interface";
     ```
@@ -105,7 +105,7 @@ Before you use your data provider, you want to define the types of data and the 
     Using modules is one way to better organize your code, but it is not a requirement. 
 
 
-    ```
+    ```typescript
     declare module 'paranext-extension-template' {
      export type ExtensionVerseSetData = string | 
     { text: string; isHeresy: boolean };
@@ -130,9 +130,8 @@ Before you use your data provider, you want to define the types of data and the 
     Once you have defined your type(s), you can use them to define your data provider.
 
 
-    ```
+    ```typescript
     export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
-
     ```
 
 
@@ -143,12 +142,11 @@ There are different ways that you can implement the data provider. The `hello-so
 
 The object initialized below is an example data provider engine that provides information about people. It has three data types: 
 
+- Greeting: a person's greeting
+- Age: a person's age
+- People: info about all people associated with this engine
 
-```
-Greeting: a person's greeting
-Age: a person's age
-People: info about all people associated with this engine
-
+```typescript
 const peopleDataProviderEngine: IDataProviderEngine<PeopleDataTypes> &
   withNotifyUpdate<PeopleDataTypes> &
   PeopleDataMethods & {
@@ -173,7 +171,7 @@ const peopleDataProviderEngine: IDataProviderEngine<PeopleDataTypes> &
 This method is used when someone uses the `useData.Greeting` hook or the `subscribeGreeting` method on the data provider PAPI creates for this engine.
 
 
-```
+```typescript
 async getGreeting(name: string) {
     return this.getPerson(name, false)?.greeting;
 },
@@ -186,7 +184,7 @@ async getGreeting(name: string) {
 This method gets layered over so that you can run `this.setGreeting` inside this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData.Greeting` hook on the data provider PAPI creates for this engine. 
 
 
-```
+```typescript
 async setGreeting(
     name: string,
     greeting: string,
@@ -209,7 +207,7 @@ async setGreeting(
 You can create a custom method in your engine. If you do not use the “get” or “set” keywords then you do not have to use the `ignore` decorator. It uses `notifyUpdate` to inform subscribers that the data has changed because it is not in a `set<data_type>`. 
 
 
-```
+```typescript
 async deletePerson(name: string) {
     const person = this.getPerson(name, false);
     if (person) {
@@ -229,7 +227,7 @@ async deletePerson(name: string) {
 This method gets a person's name, and creates that person if they do not exist yet. This method is named using the keyword “get”. This means that PAPI expects there to be a setPerson method as well. We can use the ignore decorator to tell PAPI to ignore this method so it will not pick it up. 
 
 
-```
+```typescript
 ...
 
 getPerson<T extends boolean = true>(
@@ -256,23 +254,18 @@ The `paranext-extension-template` provider is built with a class. See Extension 
 
 The class initialized below is an example data provider engine that provides easy access to Scripture from an internet API. 
 
+```typescript
 class QuickVerseDataProviderEngine
+  extends DataProviderEngine<ExtensionVerseDataTypes>
+  implements IDataProviderEngine<ExtensionVerseDataTypes> { 
 
-	extends DataProviderEngine<ExtensionVerseDataTypes>
-
-	implements IDataProviderEngine<ExtensionVerseDataTypes> { 
-
-constructor(public heresyWarning: string) {
-
-		super();
-
-		this.heresyWarning = this.heresyWarning ?? 'heresyCount =';
-
-}
-
+  constructor(public heresyWarning: string) {
+    super();
+    this.heresyWarning = this.heresyWarning ?? 'heresyCount =';
+  }
 ...
-
 }
+```
 
 Currently, the constructor of `DataProviderEngine` does nothing, but as it is a class, TypeScript requires that we call it. 
 
@@ -284,7 +277,7 @@ For each of the three data types defined in `ExtensionVerseDataTypes` you need t
 This method demonstrates one way to make a `get<data_type>` function that feels more like a normal method in that it has “multiple” parameters in its selector, which is an array of parameters. To use it, you have to wrap the parameters in an array. This method is used when someone uses the `useData.Chapter` hook or the `subscribeChapter` method on the data provider PAPI creates for this engine.
 
 
-```
+```typescript
 async getChapter(chapterInfo: [book: string, chapter: number]) {
 	const [book, chapter] = chapterInfo;
 	return this.getVerse(`${book} ${chapter}`);
@@ -298,7 +291,7 @@ async getChapter(chapterInfo: [book: string, chapter: number]) {
 This method gets layered over so that you can run `this.setVerse` inside of this data provider engine, and it will send updates after returning. This method is used when someone uses the `useData.Verse` hook on the data provider PAPI creates for this engine. 
 
 
-```
+```typescript
 async setVerse(verseRef: string, data: ExtensionVerseSetData) {
 	return this.setInternal(verseRef, data);
 ```
@@ -310,7 +303,7 @@ async setVerse(verseRef: string, data: ExtensionVerseSetData) {
 Private methods cannot be called on the network. They can only be used locally. What makes this method private is that it is prefixed with `#`. 
 
 
-```
+```typescript
 #getSelector(selector: string) {
 	const selectorL = selector.toLowerCase().trim();
 	return selectorL = 'latest' ? this.latestVerseRef : selectorL;
@@ -324,7 +317,7 @@ Private methods cannot be called on the network. They can only be used locally. 
 This method name begins with the key phrase “set”, that would cause PAPI to assume that it is one of our setters and require that it has a getter. By using the `ignore` decorator we can tell the PAPI it does not need to pick up this function. This is a helpful method to use when you want to use a function on the network but do not want the PAPI to pick it up as a data type method. You could also name it anything that does not start with the “get” and “set” key phrases. 
 
 
-```
+```typescript
 @papi.dataProvider.decorators.ignore
 async setInternal(selector: string, data: ExtensionVerseSetData,) :
 	Promise<DataProviderUpdateInstructions<ExtensionVerseDataTypes>> { }
@@ -348,14 +341,14 @@ The `hello-developer` template contains a React web view. The example below show
     Add the file into `extension/lib`
 
 
-    ```
+    ```javascript
     extension-template-html.web-view.ejs
     ```
 
 
 2. Add HTML
 
-    ```
+    ```html
     <!DOCTYPE html>
     <html>
        <head>
@@ -379,7 +372,7 @@ The `hello-developer` template contains a React web view. The example below show
 
 3. Add JS
 
-    ```
+    ```javascript
     ...
     <body>
        <script>
@@ -396,7 +389,7 @@ The `hello-developer` template contains a React web view. The example below show
     The `@ts-expect-error` comment prevents TypeScript from throwing an error for the import statement by telling TypeScript that the file is actually producing what it wants to except, it just can’t tell. The importance of this line is explained further in [Extension Anatomy](https://docs.google.com/document/u/0/d/1uMdrogBii1t9MhnS0a48A2_gSWFnYIQZOtsIAFbRkNM/edit).
 
 
-    ```
+    ```typescript
     // @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
     import extensionTemplateHtml from "./extension-template-html.web-view.ejs";
     ```
@@ -407,7 +400,7 @@ The `hello-developer` template contains a React web view. The example below show
     The htmlWebViewType matches the title of your extension and the framework of your web view. The next piece is a simple web view provider that provides sample HTML web views when PAPI requests them.
 
 
-    ```
+    ```typescript
     const htmlWebViewType = "paranextExtensionTemplate.html";
 
     const htmlWebViewProvider: IWebViewProvider = {
@@ -434,7 +427,7 @@ The `hello-developer` template contains a React web view. The example below show
     To start you need to register the web view provider. The register function takes a web view provider to serve web views for the specified web view type. The `getWebView` function creates web views or gets an existing web view if one already exists for this type and with this type - `htmlWebViewType`. See Extension Anatomy for more information on [registering web views](Extension-Anatomy#register-web-views) and [handling cleanup](Extension-Anatomy#handle-cleanup).
 
 
-    ```
+    ```typescript
     export async function activate(context: ExecutionActivationContext) {
        ...
        // register web view
@@ -459,7 +452,6 @@ The `hello-developer` template contains a React web view. The example below show
           );
        ...			
     }
-
     ```
 
 
@@ -475,7 +467,7 @@ There is no CSS style sheet in `hello-developer`, the example below from `parane
     Add the file into `extension/lib`
 
 
-    ```
+    ```typescript
     extension-template-html.web-view.scss
     ```
 
@@ -485,14 +477,14 @@ There is no CSS style sheet in `hello-developer`, the example below from `parane
     To read about the use and importance of `?inline`, see the `paranext-extension-template` `README.md`.
 
 
-    ```
+    ```typescript
     import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
     ```
 
 
 3. Fill stylesheet 
 
-    ```
+    ```scss
     .title {
       color: blue;
 
@@ -508,7 +500,7 @@ There is no CSS style sheet in `hello-developer`, the example below from `parane
     You can easily attach your stylesheet to your web view provider by adding it to the `styles` attribute.
 
 
-    ```
+    ```typescript
     ...
 
     const reactWebViewProvider: IWebViewProvider = {

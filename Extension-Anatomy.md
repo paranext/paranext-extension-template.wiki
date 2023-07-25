@@ -52,7 +52,7 @@ One of the first changes to be made to the extension template are the `manifest.
 
 
 ## `Manifest.json`
-```
+```json
 {
  "name": "paranext-extension-template",
  "version": "0.0.1",
@@ -65,7 +65,7 @@ One of the first changes to be made to the extension template are the `manifest.
 ```
 
 ## `Package.json`
-```
+```json
 {
  "name": "paranext-extension-template",
  "version": "0.0.1",
@@ -90,7 +90,7 @@ The extension entry file holds the “back-end” of your extension. One of the 
 The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
 
 
-```
+```typescript
 class QuickVerseDataProviderEngine
  extends DataProviderEngine<ExtensionVerseDataTypes>
  implements IDataProviderEngine<ExtensionVerseDataTypes>
@@ -167,7 +167,7 @@ Though there are some cons to this method as well, two are:
 When you create and register your data engine, you must use a specific id. This will be used by the front end when it accesses the engine. You can create and register the data engine from the provider class you initialized. 
 
 
-```
+```typescript
 // Example of web view using the data engine with an id
 
 const engine = new QuickVerseDataProviderEngine(warning.trim());
@@ -188,7 +188,7 @@ Web views can be HTML or React, the `paranext-extension-template` shows you how 
 You can import your `<>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
 
 
-```
+```typescript
 // @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
 import extensionTemplateReact from "./extension-template.web-view";
 import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
@@ -198,7 +198,7 @@ import extensionTemplateReactStyles from "./extension-template.web-view.scss?inl
 Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` and provides the React web views when the PAPI requests them.
 
 
-```
+```typescript
 const reactWebViewType = "paranext-extension-template.react";
 
 /**
@@ -227,7 +227,7 @@ const reactWebViewProvider: IWebViewProvider = {
 Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: "?"`  to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing webview that was specifically created by `paranext-core`'s `hello-someone`. You also need to resolve the promises, as to not hold up the rest of the activation. 
 
 
-```
+```typescript
 const reactWebViewProviderPromise = papi.webViews.registerWebViewProvider(
    reactWebViewType,
    reactWebViewProvider
@@ -252,14 +252,12 @@ There are two built-in commands that are registered when the `CommandService` is
 
 ##### addThree(a: number, b: number, c: number) { }
 
-
-    Accepts three numbers and returns the three numbers added together.
+- Accepts three numbers and returns the three numbers added together.
 
 
 ##### squareAndConcat(a: number, b: string) { }
 
-
-    Accepts a number and a string and returns the number squared and concat it to the front of the string.
+- Accepts a number and a string and returns the number squared and concat it to the front of the string.
 
 
 ### Handle Cleanup
@@ -267,7 +265,7 @@ There are two built-in commands that are registered when the `CommandService` is
 At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, `activate`() is returning a function that releases all of the subscribers. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. To connect the two, you can return the unsubscriber function when you subscribe. The code excerpt below is from `paranext-extension-template` `main.ts` `activate`(). `aggregateUnsubscriberAsyncs`() returns an `unsubscriberAsync` function that combines all the unsubscribers that are passed in. It takes the data provider, and two web view providers and releases them by calling `dispose`. `dispose` tears down an object and notifies dependent services. 
 
 
-```
+```typescript
 const combinedUnsubscriber: UnsubscriberAsync =
     papi.util.aggregateUnsubscriberAsyncs(
       (await Promise.all(unsubPromises)).concat([
@@ -303,7 +301,7 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
     PAPI hooks are only available through `papi-frontend`. 
 
 
-    ```
+    ```typescript
     import papi from "papi-frontend";
     ```
 
@@ -313,7 +311,7 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
     You can initialize any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
 
 
-    ```
+    ```typescript
     const {
        react: {
           hooks: { useData, useDataProvider, ... },
@@ -328,7 +326,7 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
     The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI-Docs).
 
 
-    ```
+    ```typescript
     const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(                "paranextExtensionTemplate.quickVerse"
     );
 
@@ -344,7 +342,7 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
 `globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from `paranext-extension-template` `extension-template.web-view.tsx`.
 
 
-```
+```typescript
 globalThis.webViewComponent = function () { ... }
 ```
 
@@ -357,7 +355,7 @@ You can see more information about the PAPI components in [PAPI Docs](PAPI-Docs)
 To import any PAPI components use this format:
 
 
-```
+```typescript
 import { Component1-Name-Here, 
          Component2-Name-Here, 
          ..., 
@@ -373,7 +371,7 @@ See the next section to see how to use the Button component.
 From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `<div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
 
 
-```
+```typescript
 ... 
 return (
    <>
