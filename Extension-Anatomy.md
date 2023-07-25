@@ -87,7 +87,7 @@ The extension entry file holds the “back-end” of your extension. One of the 
 
 ## Data Provider Engine
 
-The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe&lt;data_type>` functions that automatically update. For each data type defined, the engine needs a `get&lt;data_type>` and a `set&lt;data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
+The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
 
 
 ```
@@ -185,7 +185,7 @@ const quickVerseDataProviderPromise =
 
 Web views can be HTML or React, the `paranext-extension-template` shows you how to do both. 
 
-You can import your `&lt;>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
+You can import your `<>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
 
 
 ```
@@ -370,7 +370,7 @@ See the next section to see how to use the Button component.
 
 ### Return HTML
 
-From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `&lt;div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
+From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `<div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
 
 
 ```
