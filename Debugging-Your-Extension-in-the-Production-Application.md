@@ -17,11 +17,11 @@ To debug your extension running in the **Platform.Bible** application:
 7. Select _Attach to Platform app_, and click **Start Debugging**.
 8. Click **Continue** - it should stop at your breakpoint.
 
-When you change and rebuild your extension:
-1. In Platform.Bible, hold the _shift_ key and click the main menu.
-2. Click **Reload Extensions** to reload your extension.
-
 Although in step 7 above, you can also select _Attach to Renderer_ to debug the frontend in VS Code, however, it is recommended to use the Chrome Developer Tools for debugging:
 * Open the Developer Tools:
   * on Windows and Linux press _Ctrl+Shift+I_ or _F12_.
   * on macOS press _Cmd+Alt+I_ or _F12_.
+
+When you change and rebuild your extension:
+1. In Platform.Bible, hold the _shift_ key and click the main menu.
+2. Click **Reload Extensions** to reload your extension.
