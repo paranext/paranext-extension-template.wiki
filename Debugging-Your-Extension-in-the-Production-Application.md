@@ -1,4 +1,4 @@
-To debug the Platform app:
+To debug the **Platform** application:
 
 1. From the root folder of the **paranext-core** repo, run `npm run package:debug`.
 2. Change to the release folder. Run:
@@ -9,11 +9,14 @@ To debug the Platform app:
    * on Windows PowerShell `$env:ELECTRON_IS_DEV=1`.
    * on Linux and MacOS `export ELECTRON_IS_DEV=1`.
 4. Run the application:
-   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path\to\my\extension>`.
-   * on Linux and MacOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path/to/my/extension>`.
+   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --extensions=<path\to\my\extension>`.
+   * on Linux and MacOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions=<path/to/my/extension>`.
+   * Instead of using the `--extensions` switch, you can build or copy your extension into the `./release/build/<os>-unpacked/resources/extensions/<my-extension-name>/` folder (where <os> is the same as in step 2).
 5. In **VS Code**, add breakpoints in `main.ts` or below, i.e. in your extension backend code.
 6. Go to **Run and Debug**.
 7. Select _Attach to Platform app_, and click **Start Debugging**.
 8. Click **Continue** - it should stop at your breakpoint.
+9. When you change and rebuild your extension, in Platform.Bible, hold the _shift_ key and click the main menu.
+10. Click **Reload Extensions** to reload your extension.
 
 Although in step 7 you can also select _Attach to Renderer_ to debug the frontend in VS Code, however, it is recommended to use the Chrome Developer Tools for debugging.
