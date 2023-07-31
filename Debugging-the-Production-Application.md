@@ -1,4 +1,4 @@
-To debug the Platform app (Windows PowerShell):
+To debug the Platform app:
 
 1. From the **paranext-core** repo, run `npm run package:debug`.
 2. Run
