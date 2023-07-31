@@ -1,16 +1,16 @@
-To debug the **Platform** application:
+To debug your extension running in the **Platform.Bible** application:
 
 1. From the root folder of the **paranext-core** repo, run `npm run package:debug`.
 2. Change to the release folder. Run:
    * on Windows  `cd .\release\build\win-unpacked`.
    * on Linux  `cd ./release/build/linux-unpacked`.
-   * on MacOS  `cd ./release/build/osx-unpacked`.
+   * on macOS  `cd ./release/build/osx-unpacked`.
 3. Set the debugging environment variable. Run:
    * on Windows PowerShell `$env:ELECTRON_IS_DEV=1`.
-   * on Linux and MacOS `export ELECTRON_IS_DEV=1`.
+   * on Linux and macOS `export ELECTRON_IS_DEV=1`.
 4. Run the application:
    * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --extensions=<path\to\my\extension>`.
-   * on Linux and MacOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions=<path/to/my/extension>`.
+   * on Linux and macOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions=<path/to/my/extension>`.
    * Instead of using the `--extensions` switch, you can build or copy your extension into the `./release/build/<os>-unpacked/resources/extensions/<my-extension-name>/` folder (where `<os>` is the same as in step 2).
 5. In **VS Code**, add breakpoints in `main.ts` or below, i.e. in your extension backend code.
 6. Go to **Run and Debug**.
@@ -19,4 +19,7 @@ To debug the **Platform** application:
 9. When you change and rebuild your extension, in Platform.Bible, hold the _shift_ key and click the main menu.
 10. Click **Reload Extensions** to reload your extension.
 
-Although in step 7 you can also select _Attach to Renderer_ to debug the frontend in VS Code, however, it is recommended to use the Chrome Developer Tools for debugging.
+Although in step 7 above, you can also select _Attach to Renderer_ to debug the frontend in VS Code, however, it is recommended to use the Chrome Developer Tools for debugging:
+* Open the Developer Tools:
+  * on Windows and Linux press _Ctrl+Shift+I_ or _F12_.
+  * on macOS press _Cmd+Alt+I_ or _F12_.
