@@ -1,3 +1,5 @@
+This page assumes you have already created your extension. If not, head over to [[Your First Extension|Your-First-Extension]].
+
 To debug your extension running in the **Platform.Bible** application:
 
 1. From the root folder of the **paranext-core** repo, run `npm run package:debug`.
