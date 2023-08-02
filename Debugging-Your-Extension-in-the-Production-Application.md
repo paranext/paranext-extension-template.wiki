@@ -19,6 +19,8 @@ To debug your extension running in the **Platform.Bible** application:
 7. Select _Attach to Platform app_, and click **Start Debugging**.
 8. Click **Continue** - it should stop at your breakpoint.
 
+**Note:** with these settings you have to attach the debugger (step 7) and click **Continue** (step 8) since the code halts at the beginning. This allows you to catch any subsequence backend breakpoints. If you don't wan't this, then replace the command-line switch `--inspect-brk=5858` with `--inspect=5858`.
+
 Although in step 7 above, you can also select _Attach to Renderer_ to debug the frontend in VS Code, however, it is recommended to use the Chrome Developer Tools for debugging:
 * Open the Developer Tools:
   * on Windows and Linux press _Ctrl+Shift+I_ or _F12_.
