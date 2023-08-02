@@ -3,7 +3,7 @@ As explained on the [`Your First Extension` wiki page](https://github.com/parane
 
 The way in which the `paranext-core` interacts with extensions based on the `paranext-extension-template` might change. Whenever breaking changes are introduced in this relationship, a notification will be sent out on [this channel on the Platform.Bible Discord server](https://discord.com/channels/1064938364597436416/1136038164818034849).
 
-If breaking changes are introduced, you must merge the `paranext-extension-template` repo into your own extension's repository to make sure that your extension will continue to work with `paranext-core`.
+If breaking changes are introduced, you must merge the `paranext-extension-template` repo into your own extension's repo to make sure that your extension will continue to work with `paranext-core`.
 
 ## How to merge
 Use the following commands to merge the `paranext-extension-template` repo into your extension's repo.
@@ -15,7 +15,7 @@ These commands should be run from the root of your extension's repo.
 `git remote add template https://github.com/paranext/paranext-extension-template`
 
 2. Fetch changes from the template repo.
-(Note: This command must be run everytime you're merging in changes from the temaplte repo)
+(Note: This command must be run everytime you're merging in changes from the template repo)
 
 `git fetch template`
 
