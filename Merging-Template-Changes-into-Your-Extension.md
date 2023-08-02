@@ -24,7 +24,8 @@ These commands should be run from the root of your extension's repo.
 `git checkout <branch-to-merge-to>`
 
 4. Perform the merge
-In most cases the <branch-to-merge> will be `main`.
+
+In most cases the `<branch-to-merge>` will be `main`.
 
 `git merge template/<branch-to-merge> --allow-unrelated-histories`
 
