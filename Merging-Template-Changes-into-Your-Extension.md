@@ -1,9 +1,11 @@
 ## Why merge?
-As explained on the [`Your First Extension` wiki page](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension), the best and easiest way to create an extension is to use the [`paranext-extension-template` repo](https://github.com/paranext/paranext-extension-template).
+As explained on the [`Your First Extension` wiki page](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension), the best-supported and easiest way to create an extension is to use the [`paranext-extension-template` repo](https://github.com/paranext/paranext-extension-template).
 
-The way in which the `paranext-core` interacts with extensions based on the `paranext-extension-template` might change. Whenever breaking changes are introduced in this relationship, a notification will be sent out on [this channel on the Platform.Bible Discord server](https://discord.com/channels/1064938364597436416/1136038164818034849).
+Merging the `paranext-extension-template` repo into your extension's repo allows you to receive the latest updates and improvements to `paranext-extension-template` in your extension.
 
-If breaking changes are introduced, you must merge the `paranext-extension-template` repo into your own extension's repo to make sure that your extension will continue to work with `paranext-core`.
+Additionally, the way in which [`paranext-core`](https://github.com/paranext/paranext-core) interacts with extensions might change over time. Your extension must stay up-to-date with any breaking changes that occur. Whenever breaking changes are introduced in this relationship, a notification will be sent out on [the `platform-changes` channel on the Platform.Bible Discord server](https://discord.com/channels/1064938364597436416/1136038164818034849) explaining the changes and how to update your code.
+
+If breaking changes are introduced, relevant code will be updated in `paranext-extension-template` to make sure it stays functional. The easiest first step to updating your own extension's repo to make sure it continues to work with `paranext-core` is to merge the `paranext-extension-template` repo into your own extension's repo. Then you may need to make further adjustments to your extension code to make it work with `paranext-core`.
 
 ## How to merge
 Use the following commands to merge the `paranext-extension-template` repo into your extension's repo.
