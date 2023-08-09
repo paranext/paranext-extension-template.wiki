@@ -10,5 +10,5 @@ Getting Started:
 [Extension Anatomy](Extension-Anatomy)  
 [Merging Template Changes into Your Extension](Merging-Template-Changes-into-Your-Extension)  
 [PAPI](PAPI)  
-[System Architecture](System-Architecture)
+[System Architecture](System-Architecture)  
 [Troubleshooting Guide](Troubleshooting-Guide)    
