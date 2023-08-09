@@ -1,12 +1,3 @@
-<!-----
-Google doc to markdown plugin inside of Google doc
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Fri Jul 21 2023 09:59:03 GMT-0700 (PDT)
-* Source doc: Extension Anatomy
------>
-
 
 In this section, you will learn more about specific parts of the extension and how they interact with each other.
 
@@ -16,34 +7,37 @@ In this section, you will learn more about specific parts of the extension and h
 
 ```
 /paranext-extension-template
-	/dist
-	/lib
-		paranext-extension-template.web-view.tsx
-		main.ts
-	/public
-		/assets
-		paranext-extension-template.d.ts
-		manifest.json
-		package.json
-	/vite
-		vite.config.ts
+  /public
+    /assets
+    manifest.json
+  /src
+    /types
+      paranext-extension-template.d.ts
+    main.ts
+    web-view.tsx
+    web-view.scss
+  /webpack
+  package.json
 ```
 
 ## `/public`
 
-The `public` folder contains static files that are transferred to the build folder (`dist`). Included here are the files that define the extension manifest (described below) and the `.d.ts` file. 
+The `public` folder contains static files that are transferred to the build folder (`dist`). Included here are the files that define the extension manifest (described below) and a folder for assets.  
+
+
+## `/src`
+
+
+The `src` folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the web view displayed by Platform.Bible, both of which are described below. It also includes a `/types` folder that holds the `.d.ts` type declaration file. 
 
 
 ### Type Declaration Files (*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extensions API so that the Platform.Bible core and other extensions can interact with it. 
+Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extensions API so that the Platform.Bible core and other extensions can interact with it.
 
+## `/webpack`
 
-## `/lib`
-
-
-The `lib` folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the web view displayed by Platform.Bible, both of which are described below.
-
+The `webpack` folder contains all the files to configure web pack for your extension.  
 
 # Extension Manifest
 
@@ -56,7 +50,7 @@ One of the first changes to be made to the extension template are the `manifest.
 {
  "name": "paranext-extension-template",
  "version": "0.0.1",
- "description": "Extension template for Paranext. Powered by Vite",
+ "description": "Extension template for Paranext. Powered by webpack",
  "author": "Paranext",
  "license": "MIT",
  "main": "paranext-extension-template.ts",
@@ -67,14 +61,15 @@ One of the first changes to be made to the extension template are the `manifest.
 ## `Package.json`
 ```json
 {
- "name": "paranext-extension-template",
- "version": "0.0.1",
- "description": "Extension template for Paranext. Powered by Vite",
- "main": "paranext-extension-template.js",
- "types": "paranext-extension-template.d.ts",
- "scripts": {},
- "author": "Paranext",
- "license": "MIT"
+  "name": "paranext-extension-template",
+  "private": true,
+  "version": "0.0.1",
+  "main": "paranext-extension-template.js",
+  "types": "paranext-extension-template.d.ts",
+  "author": "Paranext",
+  "license": "MIT",
+  "scripts": { ... }
+  ...
 }
 ```
 
@@ -134,7 +129,7 @@ Some cons to this method are that:
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in `hello-developer`, the `quick-verse` internal extension, and `paranext-extension-template`. 
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the `quick-verse` internal extension and `paranext-extension-template`. 
 
 If the engine is defined by a class you can: 
 
@@ -185,12 +180,11 @@ const quickVerseDataProviderPromise =
 
 Web views can be HTML or React, the `paranext-extension-template` shows you how to do both. 
 
-You can import your `<>.web-view.ejs/tsx` file into the entry file. When importing TypeScript expects there will be a “default export” from the file. In this case, there is not, but the code is still bundled appropriately by rollup. Adding this comment above the line will remove the error message. 
+You can import your `<>.web-view.ejs/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 
 ```typescript
-// @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
-import extensionTemplateReact from "./extension-template.web-view";
+import extensionTemplateReact from "./extension-template.web-view?inline";
 import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
 ```
 
@@ -262,20 +256,20 @@ There are two built-in commands that are registered when the `CommandService` is
 
 ### Handle Cleanup
 
-At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, `activate`() is returning a function that releases all of the subscribers. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. To connect the two, you can return the unsubscriber function when you subscribe. The code excerpt below is from `paranext-extension-template` `main.ts` `activate`(). `aggregateUnsubscriberAsyncs`() returns an `unsubscriberAsync` function that combines all the unsubscribers that are passed in. It takes the data provider, and two web view providers and releases them by calling `dispose`. `dispose` tears down an object and notifies dependent services. 
+At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, we add all of the resources to the context object that is passed in. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. Adding the resources to the context object will allow them to be unsubscribed. The code excerpt below is from `paranext-extension-template` `main.ts` `activate`().  
 
 
 ```typescript
-const combinedUnsubscriber: UnsubscriberAsync =
-    papi.util.aggregateUnsubscriberAsyncs(
-      (await Promise.all(unsubPromises)).concat([
-        quickVerseDataProvider.dispose,
-        htmlWebViewProviderResolved.dispose,
-        reactWebViewProviderResolved.dispose,
-      ])
-    );
- logger.info("Extension template is finished activating!");
- return combinedUnsubscriber;
+context.registrations.add(
+  await quickVerseDataProviderPromise,
+  await htmlWebViewProviderPromise,    
+  await reactWebViewProviderPromise,
+  await reactWebViewProvider2Promise,
+  onDoStuffEmitter,
+  await doStuffCommandPromise
+);
+
+logger.info('Extension template is finished activating!');
 ```
 
 
@@ -292,7 +286,7 @@ Your frontend can be HTML or React. The following sections will mainly talk abou
 
 ## Define and use hooks
 
-There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI-Docs). 
+There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks). 
 
 
 
@@ -323,7 +317,7 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
 
 3. Use hooks 
 
-    The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI-Docs).
+    The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI#hooks).
 
 
     ```typescript
@@ -350,7 +344,7 @@ globalThis.webViewComponent = function () { ... }
 
 ### Import and Use PAPI Components
 
-You can see more information about the PAPI components in [PAPI Docs](PAPI-Docs). 
+You can see more information about the PAPI components in [PAPI Docs](PAPI#components). 
 
 To import any PAPI components use this format:
 

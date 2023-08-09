@@ -1,13 +1,3 @@
-<!-----
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Fri Jul 21 2023 10:18:11 GMT-0700 (PDT)
-* Source doc: PAPI Docs
-* Tables are currently converted to HTML tables.
------>
-
-
 Platform.Bible API (PAPI) is a set of TypeScript APIs that you can use in your extension.
 
 Each workspace contains a set of functions and variables provided to extensions for communicating across the PAPI and performing various tasks. 
@@ -313,51 +303,7 @@ export const registerCommand: <CommandName extends CommandNames>(
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/ac1dbfa1937e7d3bc59a4c91e7bbc4453f97c46c/src/shared/utils/papi-util.ts)
 
-This file contains functions to handle subscribe and unsubscribe actions.** **These functions are exposed on the PAPI for use in your extension, and specifically cleanup in the `activate` function of the entry file.
-
-
-## `aggregateUnsubscribers()`
-
-Returns an `Unsubscriber` function that combines all of the unsubscribers that are passed in. The `Unsubscriber` function is used when you want to dispose of something, it returns `true` if unsubscribed successfully. 
-
-
-<table>
-  <tr>
-   <td><strong>Parameter</strong>
-   </td>
-   <td><strong>Description</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><code>unsubscribers</code>
-   </td>
-   <td>All unsubscribers to aggregate into one unsubscriber
-   </td>
-  </tr>
-</table>
-
-
-
-<table>
-  <tr>
-   <td><strong>Return</strong>
-   </td>
-   <td><strong>Description</strong>
-   </td>
-  </tr>
-  <tr>
-   <td><code>Function</code>
-   </td>
-   <td>That unsubscribes from all passed in unsubscribers when run
-   </td>
-  </tr>
-</table>
-
-
-
-## `aggregateUnsubscriberAsyncs()` 
-
-Returns an `UnsubscriberAsync` function that combines all the unsubscribers that are passed in. The `UnsubscriberAsync` function is used when you want to dispose of something that runs asynchronously. The promise is resolved if unsubscribed successfully. 
+This file contains functions to handle subscribe and unsubscribe actions. These functions are exposed on the PAPI for use in your extension, and specifically cleanup in the `activate` function of the entry file. 
 
 
 ## Utility Functions
@@ -462,7 +408,7 @@ shared/services/network.service.ts
 ```
 
 
-[Link to file](https://github.com/paranext/paranext-core/blob/main/src/shared/services/network.service.ts)
+[Link to file in Github](https://github.com/paranext/paranext-core/blob/main/src/shared/services/network.service.ts)
 
 The network service handles requests, responses, subscriptions, etc. to the backend. It serves as a connection between extensions. An example of this connection would be an extension using the c# process to access usfm data provider. The parts of this service that are exposed on the PAPI are included in `papiNetworkService`, and listed below.
 
@@ -498,7 +444,7 @@ shared/services/web-view.service.ts
 ```
 
 
-[Link to file](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view.service.ts)
+[Link to file in GitHub](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view.service.ts)
 
 Handles registering web view providers and serving web views around the papi. The parts of this service that are exposed on the PAPI are included in `PapiWebViewService`, and listed below.
 
@@ -526,7 +472,7 @@ shared/services/web-view-provider.service.ts
 ```
 
 
-[Link to file](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view-provider.service.ts) 
+[Link to file in GitHub](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view-provider.service.ts) 
 
 Service that handles webview-related operations. The parts of this service that are exposed on the PAPI are included in `PapiWebViewProviderService`, and listed below.
 
@@ -631,6 +577,25 @@ import { ComboBox } from 'papi-components';
 <ComboBox title="Test Me" options={['option 1', 'option 2']} />
 ```
 
+## Grid Menu
+
+Grid component that accepts an array of columns as a prop. 
+
+### Exposed Props
+```typescript
+commandHandler: CommandHandler;
+className?: string;
+columns: MenuColumnInfo[];
+```
+
+See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/grid-menu.component.tsx)
+
+### How to use
+```typescript
+import { GridMenu } from 'papi-components';
+
+<GridMenu commandHandler={toolbarCommandHandler} columns={menu.columns} />
+```
 
 ## MenuItem
 
@@ -875,11 +840,36 @@ onChange?: ChangeEventHandler<HTMLInputElement>;
 onFocus?: FocusEventHandler<HTMLInputElement>;
 onBlur?: FocusEventHandler<HTMLInputElement>;
 ```
-See descriptions [here]()
+See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/text-field.component.tsx)
 
 ### How to use
 ```typescript
 import { TextField } from 'papi-components';
 
 <TextField label="Test Me" />
+```
+
+
+
+## Toolbar
+
+Displays children with an inline display.
+
+### Exposed Props
+```typescript
+commandHandler: CommandHandler;
+dataHandler?: DataHandler;
+menu?: GridMenuInfo;
+className?: string;
+```
+
+See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/toolbar.component.tsx)
+
+### How to use
+```typescript
+import { Toolbar } from 'papi-components';
+
+<Toolbar className="toolbar" dataHandler={handleMenuData} commandHandler={handleMenuCommand}>
+      <RefSelector handleSubmit={referenceChanged} scrRef={scrRef} />
+    </Toolbar>
 ```

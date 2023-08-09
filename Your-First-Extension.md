@@ -1,12 +1,3 @@
-<!-----
-Conversion notes:
-
-* Docs to Markdown version 1.0β34
-* Fri Jul 21 2023 07:39:53 GMT-0700 (PDT)
-* Source doc: Build an Extension
------>
-
-
 
 ## Build the environment
 
@@ -26,7 +17,7 @@ Conversion notes:
 1. Navigate to the `paranext-extension-template` repo [here](https://github.com/paranext/paranext-extension-template).
 2. Select the “Use this template” option. It will ask you to create a new repo for your extension.
 3. Clone your extension repo into the same parent directory as `paranext-core`. This means you will not have to reconfigure paths to `paranext-core`.
-4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension.
+4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error, next you can begin changing the template details to your own extension's details.
 
 
 #### Development Environment Structure
@@ -49,28 +40,31 @@ Conversion notes:
 
 ## Turning the template into your extension
 
-The `hello-developer` template contains a React webview that is registered and activated in `main.ts`. First, you need to add your extension details, and then you can begin implementing.
+The `paranext-extension-template` contains one HTML and two React webview's that are registered and activated in `main.ts`. First, you need to add your extension details, and then you can begin implementing.
 
 
 ### Add extension details
 
+#### Search and Replace 
+- **Search for:** paranext-extension-template  
+  **Replace with:** your-extension-name
 
+- **Search for:** extensionTemplate  
+  **Replace with:** yourExtensionName
+- **Search for:** extension-template  
+  **Replace with:** your-extension
+- **Search for:** Extension Template  
+  **Replace with:** Your Extension   
+  (Be sure to match case)
 
-1. Inside of `vite/vite.config.ts` you need to add your extension name to line 64, where it says `paranext-extension-template` in the template. This specifies what the output/build file name will be for your extension. This build file can be found inside of the `/dist` directory, and is what you reference in the `package.json` “main” field.
+#### Filenames
+You need to change the filenames of the web view and `.d.ts` files. The web views are found in `/src` and referenced inside of `main.ts`. The `.d.ts` file is found in `/src/types` and referenced in the `package.json` “types” field. See more information on the [web view](Extension-Anatomy#frontend-webview-file) and [.d.ts files](Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
 
-    ```typescript
-    // The output file name for the extension (file extension is appended)
-    fileName: (moduleFormat, entryName) => 
-    	`paranext-extension-template.${getFileExtensionByModuleFormat(
-    		moduleFormat
-    	)}`,
-    // Source vite/vite.config.ts   line 62-66
-    ```
+#### Manifest
+The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
 
-
-2. You also need to change the filenames of the frontend web view and `.d.ts` files. The web view is found in `/lib` and referenced inside of `main.ts`. The `.d.ts` file is found in `/public` and referenced in the `package.json` “types” field. See more information on the [web view](Extension-Anatomy#frontend-webview-file) and [.d.ts files](Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
-3. The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
-
+#### Webpack
+You will need to add your extension's name into `webpack.config.main.ts` and `webpack.util.ts`. The search and replace actions listed above will correct this for you.
 
 ### Add implementation
 
@@ -332,7 +326,7 @@ The web view file(s) hold the front end of your extension. It is not a requireme
 
 ##### Web view - HTML
 
-The `hello-developer` template contains a React web view. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template` [here](https://github.com/paranext/paranext-extension-template). 
+The template contains one HTMl and two React web views. The example below shows how to add an HTML web view. To see a full example look at `paranext-extension-template` [here](https://github.com/paranext/paranext-extension-template). 
 
 
 
@@ -386,12 +380,12 @@ The `hello-developer` template contains a React web view. The example below show
 
 4. Import file 
 
-    The `@ts-expect-error` comment prevents TypeScript from throwing an error for the import statement by telling TypeScript that the file is actually producing what it wants to except, it just can’t tell. The importance of this line is explained further in [Extension Anatomy](https://docs.google.com/document/u/0/d/1uMdrogBii1t9MhnS0a48A2_gSWFnYIQZOtsIAFbRkNM/edit).
+    The `@ts-expect-error` comment prevents TypeScript from throwing an error for the import statement by telling TypeScript that the file is actually producing what it wants to except, it just can’t tell. The importance of this line is explained further in [Extension Anatomy](Extension-Anatomy#register-web-views).
 
 
     ```typescript
     // @ts-expect-error ts(1192) this file has no default export; the text is exported by rollup
-    import extensionTemplateHtml from "./extension-template-html.web-view.ejs";
+    import extensionTemplateHtml from "./extension-template-html.web-view.ejs?inline";
     ```
 
 
@@ -458,7 +452,7 @@ The `hello-developer` template contains a React web view. The example below show
 
 ##### Add Styles
 
-There is no CSS style sheet in `hello-developer`, the example below from `paranext-extension-template` shows how to add one.
+The example below from `paranext-extension-template` shows how to add a css stylesheet.
 
 
 
@@ -474,7 +468,7 @@ There is no CSS style sheet in `hello-developer`, the example below from `parane
 
 2. Import stylesheet
 
-    To read about the use and importance of `?inline`, see the `paranext-extension-template` `README.md`.
+    To read about the use and importance of `?inline`, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports).
 
 
     ```typescript
@@ -528,7 +522,7 @@ Inside of your extension main directory:
 
 
 
-1. `npm run build:vite`
+1. `npm run build`
 
 This will build without running, the most recent build is stored in `/dist`
 
