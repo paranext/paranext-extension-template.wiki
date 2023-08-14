@@ -494,6 +494,7 @@ Button a user can click to do something
 ### Exposed Props
 
 ```typescript
+id?: string;
 isDisabled?: boolean;
 className?: string;
 onClick?: MouseEventHandler<HTMLButtonElement>;
@@ -523,6 +524,7 @@ Allow users to select one or more items from a set
 ### Exposed Props
 
 ```typescript
+id?: string;
 isChecked?: boolean;
 labelText?: string;
 labelPosition?: LabelPosition;
@@ -551,6 +553,7 @@ Dropdown selector displaying various options from which to choose
 ### Exposed Props
 
 ```typescript
+id?: string;
 title?: string;
 isDisabled?: boolean;
 isClearable?: boolean;
@@ -586,6 +589,7 @@ Grid component that accepts an array of columns as a prop.
 commandHandler: CommandHandler;
 className?: string;
 columns: MenuColumnInfo[];
+id?: string;
 ```
 
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/grid-menu.component.tsx)
@@ -637,6 +641,7 @@ Scripture reference selector
 ```typescript
 scrRef: ScriptureReference;
 handleSubmit: (scrRef: ScriptureReference) => void;
+id?: string;
 ```
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/ref-selector.component.tsx)
 
@@ -658,6 +663,7 @@ Slider that allows selecting a value from a range
 
 ### Exposed Props
 ```typescript
+id?: string;
 isDisabled?: boolean;
 orientation?: 'horizontal' | 'vertical';
 min?: number;
@@ -672,6 +678,7 @@ onChangeCommitted?: (
     event: Event | SyntheticEvent<Element, Event>,
     value: number | number[],
 ) => void;
+value?: number | number[]
 ```
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/slider.component.tsx)
 
@@ -679,8 +686,14 @@ See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/
 ```typescript
 import { Slider } from 'papi-components';
 
-<Slider 
-   orientation="horizontal"
+<Slider
+   className="papi-slider paratext"
+   max={100}
+   step={10}
+   value={sliderVal}
+   defaultValue={1}
+   valueLabelDisplay="auto"
+   onChange={handleSliderChange}
 />
 ```
 
@@ -692,6 +705,7 @@ Provides brief notifications, also known as a “toast”
 
 ### Exposed Props
 ```typescript
+id?: string;
 isOpen?: boolean;
 autoHideDuration?: number |  null;
 className?: string;
@@ -728,6 +742,7 @@ Switch to toggle on and off
 
 ### Exposed Props
 ```typescript
+id?: string;
 isChecked?: boolean;
 isDisabled?: boolean;
 hasError?: boolean;
@@ -779,6 +794,7 @@ onScroll?: (event: UIEvent<HTMLDivElement>) => void;
 onCopy?: (event: TableCopyEvent<R>) => void;
 onPaste?: (event: TablePasteEvent<R>) => R;
 className?: string;
+id?: string;
 ```
 See descriptions [here](https://github.com/paranext/paranext-core/blob/main/lib/papi-components/src/table.component.tsx)
 
@@ -826,6 +842,7 @@ Text input field
 ### Exposed Props
 ```typescript
 variant?: 'outlined' | 'filled';
+id?: string;
 isDisabled?: boolean;
 hasError?: boolean;
 isFullWidth?: boolean;
@@ -859,6 +876,7 @@ Displays children with an inline display.
 ```typescript
 commandHandler: CommandHandler;
 dataHandler?: DataHandler;
+id?: string;
 menu?: GridMenuInfo;
 className?: string;
 ```
