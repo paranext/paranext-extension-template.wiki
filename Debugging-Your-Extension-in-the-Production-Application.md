@@ -27,6 +27,6 @@ Although in step 7 above, you can also select _Attach to Renderer_ to debug the 
   * on Windows and Linux press _Ctrl+Shift+I_ or _F12_.
   * on macOS press _Cmd+Alt+I_ or _F12_.
 
-When you change and rebuild your extension:
+When you change and rebuild your extension, **Platform.Bible** will automaticaly restart extensions to load your changes. If that doesn't work like you expect you can always reload extensions manually:
 1. In Platform.Bible, hold the _Shift_ key and click the main menu.
 2. Click **Reload Extensions** to reload your extension.
