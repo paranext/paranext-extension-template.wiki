@@ -17,7 +17,7 @@
 1. Navigate to the `paranext-extension-template` repo [here](https://github.com/paranext/paranext-extension-template).
 2. Select the “Use this template” option. It will ask you to create a new repo for your extension.
 3. Clone your extension repo into the same parent directory as `paranext-core`. This means you will not have to reconfigure paths to `paranext-core`.
-4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error, next you can begin changing the template details to your own extension's details.
+4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error. Note that the extension template does not contain any webviews, so you will not be able to tell if your extension is succesfully loaded by looking at the Platform.Bible user interface. The extension will print messages to the console, so you should be able to see those at thist point. Next you can begin changing the template details to your own extension's details.
 
 
 #### Development Environment Structure
@@ -40,7 +40,7 @@
 
 ## Turning the template into your extension
 
-The `paranext-extension-template` contains one HTML and two React webview's that are registered and activated in `main.ts`. First, you need to add your extension details, and then you can begin implementing.
+First, you need to replace the template default labels and filenames with your extension details, and then you can begin implementing.
 
 
 ### Add extension details
@@ -49,22 +49,14 @@ The `paranext-extension-template` contains one HTML and two React webview's that
 - **Search for:** paranext-extension-template  
   **Replace with:** your-extension-name
 
-- **Search for:** extensionTemplate  
-  **Replace with:** yourExtensionName
-- **Search for:** extension-template  
-  **Replace with:** your-extension
-- **Search for:** Extension Template  
-  **Replace with:** Your Extension   
-  (Be sure to match case)
-
 #### Filenames
-You need to change the filenames of the web view and `.d.ts` files. The web views are found in `/src` and referenced inside of `main.ts`. The `.d.ts` file is found in `/src/types` and referenced in the `package.json` “types” field. See more information on the [web view](Extension-Anatomy#frontend-webview-file) and [.d.ts files](Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
+You need to change the filename of the `.d.ts` file, which is found in `/src/types` and referenced in the `package.json` “types” field. See more information on the [.d.ts files](Extension-Anatomy#type-declaration-files-dts) in Extension Anatomy.
 
 #### Manifest
-The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
+The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described earlier. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
 
 #### Webpack
-You will need to add your extension's name into `webpack.config.main.ts` and `webpack.util.ts`. The search and replace actions listed above will correct this for you.
+You will need to add your extension's name into `webpack.config.main.ts` and `webpack.util.ts`. The search and replace actions listed above will have corrected this for you if you followed them correctly.
 
 ### Add implementation
 
@@ -72,6 +64,12 @@ You will need to add your extension's name into `webpack.config.main.ts` and `we
 #### Backend
 
 The backend of the sample extension is contained inside of the `main.ts` file.
+
+
+
+CONTINUE HERE
+
+
 
 
 ##### Add provider and type definitions
