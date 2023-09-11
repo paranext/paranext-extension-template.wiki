@@ -35,7 +35,7 @@
 
 
 
-* With the current state of Platform.Bible, it is easiest to to clone the template and then add your code into it. You can create a `/src` folder to add code that you want to separate from the main entry file. There will be support for this in the future.
+* With the current state of Platform.Bible, it is easiest to clone the template and then add your code into it. You can create a `/src` folder to add code that you want to separate from the main entry file. There will be support for this in the future.
 
 
 ## Turning the template into your extension
