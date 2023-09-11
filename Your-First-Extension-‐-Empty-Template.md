@@ -40,8 +40,7 @@
 
 ## Turning the template into your extension
 
-First, you need to replace the template default labels and filenames with your extension details, and then you can begin implementing.
-
+First, you need to replace the template default labels and filenames with your extension details, and then you can begin implementing. This guide will help you build a 'Hello world' extension. Feel free to copy and paste the excerpts shown here, or use them as inspiration to write your own code.
 
 ### Add extension details
 
@@ -67,14 +66,9 @@ The backend of the sample extension is contained inside of the `main.ts` file.
 
 
 
-CONTINUE HERE
-
-
-
-
 ##### Add provider and type definitions
 
-Before you use your data provider, you want to define the types of data and the type of data provider that you are going to be using. You do this inside of the `.d.ts` file. The code snippets below are excerpts from `paranext-extension-template.d.ts`.
+Before you use your data provider, you want to define the types of data and the type of data provider that you are going to be using. You do this inside of the `.d.ts` file. The following code snippets will help you to configure your `<your-extension-name>.d.ts`.
 
 
 
@@ -82,7 +76,7 @@ Before you use your data provider, you want to define the types of data and the 
 
     See [Extension Anatomy](Extension-Anatomy#data-provider-engine) for more information on the data provider.
 
-
+    Add these imports to your `.d.ts` file.
     ```typescript
     import type { DataProviderDataType } from "shared/models/data-provider.model";
     import type IDataProvider from "shared/models/data-provider.interface";
@@ -91,10 +85,10 @@ Before you use your data provider, you want to define the types of data and the 
 
 2. Define data types
 
-    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. See `main.ts` for how to import your `.d.ts` modules. You have the ability to define any types of data that you need. In the `paranext-extension-template` it defines a module for the template itself (and another for commands). Inside of that module it defines and exports three `DataProviderDataType`’s. 
+    Inside of the `.d.ts` file, you can separate the different data types you create by declaring different modules. You have the ability to define any types of data that you need. In the `paranext-extension-template` it defines a module for the template itself (and another for commands). Inside of that module it defines and exports three `DataProviderDataType`’s. 
 
 
-    Using modules is one way to better organize your code, but it is not a requirement. 
+    Using modules is one way to better organize your code, but it is not a requirement. You can use the code snippet below to replace the empty module that is in the template. Make sure to update the module name to the name of your repository.
 
 
     ```typescript
@@ -111,8 +105,6 @@ Before you use your data provider, you want to define the types of data and the 
          never
        >;
      };
-
-     ...
     }
     ```
 
@@ -121,40 +113,13 @@ Before you use your data provider, you want to define the types of data and the 
 
     Once you have defined your type(s), you can use them to define your data provider.
 
-
+    Extend the module with this line to export your data provider.
     ```typescript
     export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
     ```
 
 
-
-##### Implement data provider via object 
-
-There are different ways that you can implement the data provider. The `hello-someone` data provider is built with an object. See [Extension Anatomy](Extension-Anatomy#object) for pros and cons of implementing a data provider as an object.
-
-The object initialized below is an example data provider engine that provides information about people. It has three data types: 
-
-- Greeting: a person's greeting
-- Age: a person's age
-- People: info about all people associated with this engine
-
-```typescript
-const peopleDataProviderEngine: IDataProviderEngine<PeopleDataTypes> &
-  withNotifyUpdate<PeopleDataTypes> &
-  PeopleDataMethods & {
-     people: PeopleData;
-     getPerson<T extends boolean = true>(
-        name: string,
-        createIfDoesNotExist?: T,
-     ): T extends true ? Person : Person | undefined;
-  } = {
-  people: {
-     bill: { greeting: 'Hi, my name is Bill!', age: 43 },
-     kathy: { greeting: 'Hello. My name is Kathy.', age: 35 },
-  },
-
-  ...
-```
+CONTINUE HERE
 
 
 
