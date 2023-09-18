@@ -16,6 +16,7 @@
 
 1. Navigate to the `paranext-extension-template` repo [here](https://github.com/paranext/paranext-extension-template).
 2. Select the “Use this template” option. It will ask you to create a new repo for your extension.
+(Note: If you are already familiar with building extensions for Platform.Bible you might want to use the `minimal-template` branch instead of `main`. This branch contains the very basics that an extension needs, and does not contain example code. It allows you to start building your own extension immediately. If you want to use this branch, make sure to check the `Include all branches` checkbox when using the template to create your new repository.)
 3. Clone your extension repo into the same parent directory as `paranext-core`. This means you will not have to reconfigure paths to `paranext-core`.
 4. Follow the instructions in the `paranext-extension-template README.md` to install dependencies and run the extension. `npm install` and then `npm start` will install dependencies, start Platform.Bible core, and load your extension. After this step the extension template should run without error, next you can begin changing the template details to your own extension's details.
 
