@@ -66,7 +66,7 @@ You need to change the filenames of the web view and `.d.ts` files. The web view
 The `manifest.json` and `package.json` files makeup your extension manifest. Add your details in these two files based on your extension name and what you renamed the files described in 1 and 2. See more information on the `manifest.json` and `package.json` files in [Extension Anatomy](Extension-Anatomy#extension-manifest).
 
 #### Webpack
-You will need to add your extension's name into `webpack.config.main.ts` and `webpack.util.ts`. The search and replace actions listed above will correct this for you.
+You will need to add your extension's name into `webpack.config.main.ts`. The search and replace actions listed above will correct this for you.
 
 ### Add implementation
 
