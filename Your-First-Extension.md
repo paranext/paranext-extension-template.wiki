@@ -1,3 +1,7 @@
+NOTE: This page is still under construction. The ['paranext-extension-template-hello-world' Wiki](https://github.com/paranext/paranext-extension-template-hello-world/wiki/Your-First-Extension-%E2%80%90-An-Easy-Start) does contain complete and helpful documentation.
+
+---
+
 ## Introduction
 
 To help you get started with building an extension we have created this template. It is an empty shell that can you can configure freely. This page explains what the contents of the template look like, and provides instructions to turn this empty extension into a fully function 'hello world' extension.
