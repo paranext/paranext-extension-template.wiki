@@ -356,6 +356,10 @@ Adds an event handler to an event so the event handler runs when the event is em
 
 Awaits a promise and returns a loading value while promise is unresolved
 
+## useDialogCallback
+
+Provides a callback to run to get a response from a dialog as well as states that indicate the dialog's response and whether the dialog is open.
+
 
 # Data Provider
 
