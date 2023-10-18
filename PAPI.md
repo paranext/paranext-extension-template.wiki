@@ -456,11 +456,17 @@ React hooks let you use state and other React features without writing a class. 
 
 Gets a data provider with specified provider name
 
+## useProjectDataProvider
+
+Gets a project data provider with specified provider name
 
 ## useData
 
 Subscribes to run a callback on a data provider’s data with specified selector on any data type that data provider serves 
 
+## useProjectData
+
+Subscribes to run a callback on a project data provider’s project data with specified selector on any project data type that project data provider serves 
 
 ## useEventAsync
 
