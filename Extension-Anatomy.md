@@ -44,8 +44,8 @@ The `webpack` folder contains all the files to configure web pack for your exten
 One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). --> 
 
 
-
 ## `Manifest.json`
+### Example from extension template
 ```json
 {
  "name": "paranext-extension-template",
@@ -54,11 +54,18 @@ One of the first changes to be made to the extension template are the `manifest.
  "author": "Paranext",
  "license": "MIT",
  "main": "paranext-extension-template.ts",
- "activationEvents": []
 }
 ```
+### Definition of fields
+#### Name
+Name of the extension 
+#### Version
+Version of the extension
+#### Main
+The JavaScript file to run in the extension host. Must be specified or null if the extension has no JavaScript to run. The extension template has webpack installed with it. Webpack is configured to take your `main.ts` file and transform it into the appropriately-named final extension file in the `dist` folder. That's the file that the `manifest.json` is pointing to.
 
 ## `Package.json`
+### Example from extension template
 ```json
 {
   "name": "paranext-extension-template",
@@ -72,7 +79,8 @@ One of the first changes to be made to the extension template are the `manifest.
   ...
 }
 ```
-
+### Definition of fields
+You can find the definition of `package.json` fields [here](https://docs.npmjs.com/cli/v10/configuring-npm/package-json).
 
 
 # Extension Entry File
@@ -129,7 +137,7 @@ Some cons to this method are that:
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the `quick-verse` internal extension and `paranext-extension-template`. 
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the `quick-verse` internal extension and `paranext-extension-template-hello-world`. 
 
 If the engine is defined by a class you can: 
 
@@ -154,7 +162,7 @@ Though there are some cons to this method as well, two are:
 
 ## Activate
 
-`activate` is executed when the application is started. An object of type `ExecutionActivationContext`, that contains an `executionToken`, is passed into `activate` from core for each extension during initialization. Inside of `activate` is where you:
+`activate` is executed when the application is started. An object of type `ExecutionActivationContext` is passed into `activate` from core for each extension during initialization. The object contains a name, `executionToken`, and list of the extension's registrations. Inside of `activate` is where you:
 
 
 ### Create and Register your Data Engine
@@ -167,18 +175,17 @@ When you create and register your data engine, you must use a specific id. This 
 
 const engine = new QuickVerseDataProviderEngine(warning.trim());
 
-const quickVerseDataProviderPromise =
-   papi.dataProvider.registerEngine<QuickVerseDataTypes>(
-     "paranext-extension-template.quick-verse",
-     engine
-   );
+const quickVerseDataProviderPromise = papi.dataProvider.registerEngine<ExtensionVerseDataTypes>(
+    'paranextExtensionTemplate.quickVerse',
+    engine,
+  );
 ```
 
 
 
 ### Register Web Views
 
-Web views can be HTML or React, the `paranext-extension-template` shows you how to do both. 
+Web views can be HTML or React, the `paranext-extension-template-hello-world` shows you how to do both. 
 
 You can import your `<>.web-view.ejs/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
@@ -200,36 +207,32 @@ const reactWebViewType = "paranext-extension-template.react";
 papi requests them
 */
 const reactWebViewProvider: IWebViewProvider = {
- async getWebView(
-   savedWebView: SavedWebViewDefinition
- ): Promise<WebViewDefinition | undefined> {
-   if (savedWebView.webViewType !== reactWebViewType)
-     throw new Error(
-       `${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`
-     );
-   return {
-     ...savedWebView,
-     title: "Extension Template React",
-     content: extensionTemplateReact,
-     styles: extensionTemplateReactStyles,
-   };
- },
+  async getWebView(savedWebView: SavedWebViewDefinition): Promise<WebViewDefinition | undefined> {
+    if (savedWebView.webViewType !== reactWebViewType)
+      throw new Error(
+        `${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`,
+      );
+    return {
+      ...savedWebView,
+      title: 'Extension Template Hello World React',
+      content: extensionTemplateReact,
+      styles: extensionTemplateReactStyles,
+    };
+  },
 };
 ```
 
 
-Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: "?"`  to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing webview that was specifically created by `paranext-core`'s `hello-someone`. You also need to resolve the promises, as to not hold up the rest of the activation. 
+Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: "?"`  to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing webview that was specifically created by `paranext-core`'s `hello-someone`. 
 
 
 ```typescript
-const reactWebViewProviderPromise = papi.webViews.registerWebViewProvider(
-   reactWebViewType,
-   reactWebViewProvider
- );
+const reactWebViewProviderPromise = papi.webViewProviders.register(
+    reactWebViewType,
+    reactWebViewProvider,
+  );
 
-papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
-
-const reactWebViewProviderResolved = await reactWebViewProviderPromise;
+papi.webViews.getWebView(reactWebViewType, undefined, { existingId: '?' });
 ```
 
 
@@ -256,7 +259,7 @@ There are two built-in commands that are registered when the `CommandService` is
 
 ### Handle Cleanup
 
-At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, we add all of the resources to the context object that is passed in. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. Adding the resources to the context object will allow them to be unsubscribed. The code excerpt below is from `paranext-extension-template` `main.ts` `activate`().  
+At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, we add all of the resources to the context object that is passed in. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. Adding the resources to the context object will allow them to be unsubscribed. The code excerpt below is from `paranext-extension-template-hello-world` `main.ts` `activate`(). We need to resolve the promises, as to not hold up the rest of the activation.
 
 
 ```typescript
@@ -276,7 +279,7 @@ logger.info('Extension template is finished activating!');
 
 ## Deactivate 
 
-`deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the `paranext-extension-template`, `deactivate` produces a `logger` message that the template is deactivating.
+`deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the `paranext-extension-template-hello-world`, `deactivate` produces a `logger` message that the template is deactivating.
 
 
 # Frontend Webview File 
@@ -286,7 +289,7 @@ Your frontend can be HTML or React. The following sections will mainly talk abou
 
 ## Define and use hooks
 
-There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks). 
+There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks). 
 
 
 
@@ -321,19 +324,21 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
 
 
     ```typescript
-    const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(                "paranextExtensionTemplate.quickVerse"
+    const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(
+    'paranextExtensionTemplate.quickVerse',
     );
 
-    const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>( extensionVerseDataProvider, "latest", "Loading latest Scripture text from extension template..."
+    const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>(
+    extensionVerseDataProvider,
+    'latest',
+    'Loading latest Scripture text from extension template...',
     );
-
     ```
-
 
 
 ## Web view component
 
-`globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from `paranext-extension-template` `extension-template.web-view.tsx`.
+`globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`.
 
 
 ```typescript
@@ -368,26 +373,31 @@ From the `webViewComponent` function you return the HTML that you want to appear
 ```typescript
 ... 
 return (
-   <>
-      <div className="title">Extension Template <span className="framework">React</span></div>
+    <>
+      <div className="title">
+        Extension Template Hello World <span className="framework">React</span>
+      </div>
+      <div>{latestExtensionVerseText}</div>
+      <div>{latestQuickVerseText}</div>
       <div>
-         <Button
-            onClick={async () => {
-              const start = performance.now();
-              const result = await papi.commands.sendCommand(
-                "extensionTemplate.doStuff",
-                "Extension Template React Component"
-              );
-              setClicks((currentClicks) => currentClicks + 1);
-              logger.info(
-                `command:extensionTemplate.doStuff '${result}' took ${
-                  performance.now() - start
-                 } ms`
-              );
-            }}
+        <Button
+          onClick={async () => {
+            const start = performance.now();
+            const result = await papi.commands.sendCommand(
+              'extensionTemplateHelloWorld.doStuff',
+              'Extension Template Hello World React Component',
+            );
+            setClicks(clicks + 1);
+            logger.info(
+              `command:extensionTemplateHelloWorld.doStuff '${result.response}' took ${
+                performance.now() - start
+              } ms`,
+            );
+          }}
         >
           Hi {clicks}
         </Button>
-     </div>
-   </>
-);
+      </div>
+    </>
+  );
+```
