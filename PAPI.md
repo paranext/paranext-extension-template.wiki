@@ -44,10 +44,11 @@ const papi = {
 	network: papiNetworkService,
 	logger,
 	internet: internetService,
-	dataProvider: dataProviderService
+	dataProvider: dataProviderService,
+	dialogs: dialogService,
 };
 ```
-
+A few small functions and workspaces here are described below, and the rest of the functions and workspaces are described in following sections on this page.
 
 ### `fetch` 
 provides a way to get anything from the Internet 
@@ -59,7 +60,7 @@ provides a general logging system. The items that you log appear in the Platform
 - Windows: %USERPROFILE%\AppData\Roaming\ `{app name}`\logs\main.log
 
 ### `internet` 
-Currently, this module only has `fetch` making it a longer way to get to `fetch`. The rest of the functions and workspaces are described in the sections below.
+Currently, this module only has `fetch` making it a longer way to get to `fetch`.
 
 
 ## Frontend
@@ -292,6 +293,125 @@ export const registerCommand: <CommandName extends CommandNames>(
   </tr>
 </table>
 
+# Dialogs
+
+[Link to File in GitHub](https://github.com/paranext/paranext-core/blob/main/src/shared/services/dialog.service-model.ts)
+
+The dialog service (accessed via `papi.dialogs`) exposes methods with which an extension can prompt the user for responses with dialogs.
+
+## showDialog
+
+```typescript
+showDialog<DialogTabType extends DialogTabTypes>(
+    dialogType: DialogTabType,
+    options?: DialogTypes[DialogTabType]['options'],
+  ): Promise<DialogTypes[DialogTabType]['responseType'] | null>;
+```
+
+<table>
+  <tr>
+   <td>
+
+<strong>Parameter</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+<tr>
+   <td><code>dialogType</code>
+   </td>
+   <td>the type of dialog to show the user
+   </td>
+  </tr>
+  <tr>
+   <td><code>options</code>
+   </td>
+   <td>various options for configuring the dialog that shows
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Return</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><code>DialogTypes[DialogTabType]['responseType']</code>
+   </td>
+   <td>Returns the user's response. The type is dependent on which dialog is used
+   </td>
+  </tr>
+<tr>
+   <td><code>null</code>
+   </td>
+   <td>If the user cancels
+   </td>
+  </tr>
+  <tr>
+   <td><code>Error</code>
+   </td>
+   <td>If unsuccessful
+   </td>
+  </tr>
+</table>
+
+## selectProject
+
+```typescript
+selectProject(options?: DialogOptions): Promise<string | null>;
+```
+
+<table>
+  <tr>
+   <td>
+
+<strong>Parameter</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><code>options</code>
+   </td>
+   <td>various options for configuring the dialog that shows
+   </td>
+  </tr>
+</table>
+
+
+
+<table>
+  <tr>
+   <td><strong>Return</strong>
+   </td>
+   <td><strong>Description</strong>
+   </td>
+  </tr>
+  <tr>
+   <td><code>string</code>
+   </td>
+   <td>Returns the user's selected project id
+   </td>
+  </tr>
+<tr>
+   <td><code>null</code>
+   </td>
+   <td>If the user cancels
+   </td>
+  </tr>
+  <tr>
+   <td><code>Error</code>
+   </td>
+   <td>If unsuccessful
+   </td>
+  </tr>
+</table>
+
 
 # Utils
 
@@ -336,11 +456,17 @@ React hooks let you use state and other React features without writing a class. 
 
 Gets a data provider with specified provider name
 
+## useProjectDataProvider
+
+Gets a project data provider with specified provider name
 
 ## useData
 
 Subscribes to run a callback on a data provider’s data with specified selector on any data type that data provider serves 
 
+## useProjectData
+
+Subscribes to run a callback on a project data provider’s project data with specified selector on any project data type that project data provider serves 
 
 ## useEventAsync
 
@@ -355,6 +481,10 @@ Adds an event handler to an event so the event handler runs when the event is em
 ## usePromise
 
 Awaits a promise and returns a loading value while promise is unresolved
+
+## useDialogCallback
+
+Provides a callback to run to get a response from a dialog as well as states that indicate the dialog's response and whether the dialog is open.
 
 
 # Data Provider
