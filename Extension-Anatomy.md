@@ -88,78 +88,6 @@ You can find the definition of `package.json` fields [here](https://docs.npmjs.c
 The extension entry file holds the “back-end” of your extension. One of the requirements of building extensions for Platform.Bible is that this file **must** remain named `main.ts`. This file is where you can define your data provider engine. It also exports two important functions: `activate` and `deactivate`. 
 
 
-## Data Provider Engine
-
-The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
-
-
-```typescript
-class QuickVerseDataProviderEngine
- extends DataProviderEngine<ExtensionVerseDataTypes>
- implements IDataProviderEngine<ExtensionVerseDataTypes>
-{ }
-```
-
-
-
-### Get
-
-Read the selector and determine what data to return based off of it
-
-
-### Set
-
-Read the selector to determine what to do with the data provided 
-
-
-### Ways to Implement Data Provider 
-
-
-#### Object
-
-It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension. 
-
-If the engine is defined by an object: 
-
-
-
-* You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
-* The function and parameter types are inferred, so you will not have to specify them.
-
-Some cons to this method are that:
-
-
-
-* You must specify all properties and methods in the object type
-* It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
-* When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
-
-
-#### Class
-
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the [`quick-verse`](https://github.com/paranext/paranext-core/blob/main/extensions/src/quick-verse/quick-verse.ts#L54) internal extension and [`paranext-extension-template-hello-world`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts#L70). 
-
-If the engine is defined by a class you can: 
-
-
-
-* Freely add properties and methods without specifying them in an extra type
-* Use private methods
-    * These are automatically ignored by PAPI, but you must prefix them with `#`.
-* Use `@papi.dataProvider.decorators.ignore` to tell PAPI to ignore certain methods
-* Extend `DataProviderEngine`
-    * This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
-* Easily create multiple data providers from the same engine 
-    * This is useful in cases where you may have two independent sets of data.
-
-Though there are some cons to this method as well, two are: 
-
-
-
-* Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
-* You must specify parameters and return types because they are not inferred.
-
-
 ## Extension `activate` function
 
 `activate` is executed when your extension is loaded and activated. An object of type `ExecutionActivationContext` is passed into `activate` from core for each extension during initialization. The object contains `name`, the name of the extension; `executionToken`, a unique token the extension can use to access storage; and `registrations`, a helper object on which you can run `registrations.add` with your PAPI registrations to set them up to unregister automatically when your extension is deactivated. Inside of `activate`, you can set up your extension's features and APIs:
@@ -280,6 +208,77 @@ logger.info('Extension template is finished activating!');
 ## Extension `deactivate` function
 
 `deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the `paranext-extension-template-hello-world`, `deactivate` produces a `logger` message that the template is deactivating.
+
+## Data Provider Engine
+
+The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
+
+
+```typescript
+class QuickVerseDataProviderEngine
+ extends DataProviderEngine<ExtensionVerseDataTypes>
+ implements IDataProviderEngine<ExtensionVerseDataTypes>
+{ }
+```
+
+
+
+### Get
+
+Read the selector and determine what data to return based off of it
+
+
+### Set
+
+Read the selector to determine what to do with the data provided 
+
+
+### Ways to Implement Data Provider 
+
+
+#### Object
+
+It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension. 
+
+If the engine is defined by an object: 
+
+
+
+* You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
+* The function and parameter types are inferred, so you will not have to specify them.
+
+Some cons to this method are that:
+
+
+
+* You must specify all properties and methods in the object type
+* It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
+* When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
+
+
+#### Class
+
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the [`quick-verse`](https://github.com/paranext/paranext-core/blob/main/extensions/src/quick-verse/quick-verse.ts#L54) internal extension and [`paranext-extension-template-hello-world`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts#L70). 
+
+If the engine is defined by a class you can: 
+
+
+
+* Freely add properties and methods without specifying them in an extra type
+* Use private methods
+    * These are automatically ignored by PAPI, but you must prefix them with `#`.
+* Use `@papi.dataProvider.decorators.ignore` to tell PAPI to ignore certain methods
+* Extend `DataProviderEngine`
+    * This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
+* Easily create multiple data providers from the same engine 
+    * This is useful in cases where you may have two independent sets of data.
+
+Though there are some cons to this method as well, two are: 
+
+
+
+* Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
+* You must specify parameters and return types because they are not inferred.
 
 
 # Frontend Webview File 
