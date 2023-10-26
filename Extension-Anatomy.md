@@ -44,7 +44,7 @@ The `webpack` folder contains all the files to configure web pack for your exten
 One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). --> 
 
 
-## `Manifest.json`
+## `manifest.json`
 ### Example from extension template
 ```json
 {
@@ -64,7 +64,7 @@ Version of the extension
 #### Main
 The JavaScript file to run in the extension host. Must be specified or null if the extension has no JavaScript to run. The extension template has webpack installed with it. Webpack is configured to take your `main.ts` file and transform it into the appropriately-named final extension file in the `dist` folder. That's the file that the `manifest.json` is pointing to.
 
-## `Package.json`
+## `package.json`
 ### Example from extension template
 ```json
 {
@@ -117,7 +117,7 @@ Read the selector to determine what to do with the data provided
 
 #### Object
 
-It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` (`hello-someone.ts`) internal extension. 
+It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension. 
 
 If the engine is defined by an object: 
 
@@ -137,7 +137,7 @@ Some cons to this method are that:
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the `quick-verse` internal extension and `paranext-extension-template-hello-world`. 
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the [`quick-verse`](https://github.com/paranext/paranext-core/blob/main/extensions/src/quick-verse/quick-verse.ts#L54) internal extension and [`paranext-extension-template-hello-world`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts#L70). 
 
 If the engine is defined by a class you can: 
 
@@ -160,14 +160,14 @@ Though there are some cons to this method as well, two are:
 * You must specify parameters and return types because they are not inferred.
 
 
-## Activate
+## Extension `activate` function
 
-`activate` is executed when the application is started. An object of type `ExecutionActivationContext` is passed into `activate` from core for each extension during initialization. The object contains a name, `executionToken`, and list of the extension's registrations. Inside of `activate` is where you:
+`activate` is executed when your extension is loaded and activated. An object of type `ExecutionActivationContext` is passed into `activate` from core for each extension during initialization. The object contains `name`, the name of the extension; `executionToken`, a unique token the extension can use to access storage; and `registrations`, a helper object on which you can run `registrations.add` with your PAPI registrations to set them up to unregister automatically when your extension is deactivated. Inside of `activate`, you can set up your extension's features and APIs:
 
 
-### Create and Register your Data Engine
+### Create and Register your Data Provider Engine
 
-When you create and register your data engine, you must use a specific id. This will be used by the front end when it accesses the engine. You can create and register the data engine from the provider class you initialized. 
+When you create and register your data provider engine, you must use a specific id. This will be used by the front end when it accesses the engine. You can create and register the data engine from the provider class you initialized. 
 
 
 ```typescript
@@ -185,9 +185,9 @@ const quickVerseDataProviderPromise = papi.dataProvider.registerEngine<Extension
 
 ### Register Web Views
 
-Web views can be HTML or React, the `paranext-extension-template-hello-world` shows you how to do both. 
+Web views can be HTML or React. The `paranext-extension-template-hello-world` shows you how to do both. 
 
-You can import your `<>.web-view.ejs/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
+You can import your `<>.web-view.html/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 
 ```typescript
@@ -259,7 +259,7 @@ There are two built-in commands that are registered when the `CommandService` is
 
 ### Handle Cleanup
 
-At the end of `activate`() we need to perform some cleanup actions. In all of the sample extensions currently, we add all of the resources to the context object that is passed in. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. Adding the resources to the context object will allow them to be unsubscribed. The code excerpt below is from `paranext-extension-template-hello-world` `main.ts` `activate`(). We need to resolve the promises, as to not hold up the rest of the activation.
+At the end of the `activate` function, we need to perform some cleanup actions. In all of the sample extensions currently, we add all of the resources to the context object that is passed in. Subscribing is essentially adding an event listener. Then, unsubscribing is removing the event listener. Adding the resources to the context object's `registrations` will allow them to be unsubscribed automatically when your extension deactivates. The code excerpt below is from `paranext-extension-template-hello-world` `main.ts` `activate` function. It is generally recommended to resolve all promises at the end of activation, so as not to hold up the rest of the activation.
 
 
 ```typescript
@@ -277,19 +277,19 @@ logger.info('Extension template is finished activating!');
 
 
 
-## Deactivate 
+## Extension `deactivate` function
 
 `deactivate` is optional, but allows you to perform cleanup actions before the extension is deactivated or Platform.Bible is shutting down (e.g. saving files). In the `paranext-extension-template-hello-world`, `deactivate` produces a `logger` message that the template is deactivating.
 
 
 # Frontend Webview File 
 
-Your frontend can be HTML or React. The following sections will mainly talk about TypeScript/React.
+WebViews are iframes in the Platform.Bible UI into which extensions load frontend code, either HTML or React components. Your extension's frontend code can be either an HTML document or a React component. The following sections will mainly talk about TypeScript/React.
 
 
-## Define and use hooks
+## Import and use PAPI hooks
 
-There are a number of React hooks exposed on the papi. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks). 
+There are a number of React hooks exposed on the PAPI that make interacting with the PAPI easier in React. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks). 
 
 
 
@@ -303,9 +303,9 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
     ```
 
 
-2. Define hooks
+2. Destructure hooks
 
-    You can initialize any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
+    You can get any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
 
 
     ```typescript
@@ -338,18 +338,20 @@ There are a number of React hooks exposed on the papi. You can utilize them insi
 
 ## Web view component
 
-`globalThis` refers to `shared/global-this.model.ts` which exports variables defined in a global scope. One of the variables, `webViewComponent` is a function that each React webview extension must provide for Platform.Bible to display it. Inside of this function is where you will define any local hooks and PAPI components you want to use, and you return the HTML that will show up in your webview. The code excerpts below are from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`.
+Each React WebView extension must provide a function component for Platform.Bible to display it. You must provide your React function component to Platform.Bible by assigning it to `globalThis.webViewComponent`. This function is a normal React function component; inside of this function is where you use hooks and PAPI components and return the JSX that shows up in your webview. The code excerpts below are from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`.
 
 
 ```typescript
-globalThis.webViewComponent = function () { ... }
+globalThis.webViewComponent = function ExtensionTemplate() { ... }
 ```
 
+### Props
 
+React WebView components have a few props available to them that are provided by the application. The props available to WebView components are of type [`WebViewProps`](https://github.com/paranext/paranext-core/blob/main/lib/papi-dts/papi.d.ts#L197)
 
-### Import and Use PAPI Components
+### Import and Use `papi-components`
 
-You can see more information about the PAPI components in [PAPI Docs](PAPI#components). 
+`papi-components` is a library that provides some React components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible. You can see more information about the PAPI components in [PAPI Docs](PAPI#papi-components). 
 
 To import any PAPI components use this format:
 
@@ -365,9 +367,9 @@ import { Component1-Name-Here,
 See the next section to see how to use the Button component. 
 
 
-### Return HTML
+### Return JSX
 
-From the `webViewComponent` function you return the HTML that you want to appear in the Platform.Bible web view. The `<div>` with `className` that equals “title” shows up in the title bar of the web view. You can also see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
+From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible web view. In the following excerpt, you can see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console. 
 
 
 ```typescript
