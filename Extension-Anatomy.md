@@ -33,7 +33,7 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extensions API so that the Platform.Bible core and other extensions can interact with it.
+Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that the Platform.Bible core and other extensions can interact with it.
 
 ## `/webpack`
 
