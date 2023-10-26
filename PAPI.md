@@ -612,9 +612,9 @@ Service that handles webview-related operations. The parts of this service that 
 Register a web view provider to serve webViews for a specified type of webViews
 
 
-# Components
+# `papi-components`
 
-These components allow developers of Platform.Bible extensions to have the same look and feel as the main application. Some are wrapped from Material UI, and others are unique to Platform.Bible. These will have style and functionality presets so that standalone extensions can mimic bundled extensions and the core. The component files are located in [this](https://github.com/paranext/paranext-core/tree/main/lib/papi-components) folder. The currently offered components are:
+`papi-components` is a library that provides some React components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible. You can import and use these components in your extension's WebViews like any other component library. These will have style and functionality presets so that standalone extensions can mimic bundled extensions and the core. The component source files are located in [this](https://github.com/paranext/paranext-core/tree/main/lib/papi-components) folder. The currently offered components are:
 
 
 ## Button 
