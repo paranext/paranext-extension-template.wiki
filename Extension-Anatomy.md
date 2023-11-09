@@ -292,32 +292,18 @@ There are a number of React hooks exposed on the PAPI that make interacting with
 
 
 
-1. Import PAPI
+1. Import hooks
 
-    PAPI hooks are only available through `papi-frontend`. 
-
-
-    ```typescript
-    import papi from "papi-frontend";
-    ```
-
-
-2. Destructure hooks
-
-    You can get any PAPI hooks that you want to use in your web view in the PAPI react hooks object. 
+    PAPI hooks are available through `papi-frontend/react`. 
 
 
     ```typescript
-    const {
-       react: {
-          hooks: { useData, useDataProvider, ... },
-       },
-       logger, 
-    } = papi
+    import papi, { logger } from "papi-frontend";
+    import { useData, useDataProvider, ... } from "papi-frontend/react";
     ```
 
 
-3. Use hooks 
+2. Use hooks 
 
     The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI#hooks).
 
