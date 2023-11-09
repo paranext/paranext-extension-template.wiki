@@ -122,7 +122,7 @@ const reactWebViewProvider: IWebViewProvider = {
 There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
 
 ```typescript
-import papi from 'papi-backend';
+import papi, { logger } from 'papi-backend';
 import type { ExecutionActivationContext } from 'extension-host/extension-types/extension-activation-context.model';
 
 export async function activate(context: ExecutionActivationContext) {
@@ -210,16 +210,10 @@ export async function activate(context: ExecutionActivationContext) {
 In our webview file `src/your-extension.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
 
 ```typescript
-import papi from 'papi-frontend';
+import papi, { logger } from 'papi-frontend';
+import { useEvent } from 'papi-frontend/react';
 import type { DoStuffEvent } from 'paranext-extension-template-hello-world';
 import { useCallback, useState } from 'react';
-
-const {
-  react: {
-    hooks: { useEvent },
-  },
-  logger,
-} = papi;
 
 globalThis.webViewComponent = function ExtensionTemplate() {
   const [clicks, setClicks] = useState(0);
@@ -286,6 +280,7 @@ In the main entry file, and outside of `activate()`, create your data provider c
 
 ```typescript
 import { VerseRef } from '@sillsdev/scripture';
+import { logger } from 'papi-backend'
 import type IDataProviderEngine from 'shared/models/data-provider-engine.model';
 import type {
   DoStuffEvent,
@@ -296,7 +291,6 @@ import type { UsfmDataProvider } from 'usfm-data-provider';
 import type { DataProviderUpdateInstructions } from 'shared/models/data-provider.model';
 
 const {
-  logger,
   dataProvider: { DataProviderEngine },
 } = papi;
 
@@ -460,13 +454,8 @@ import type {
   ExtensionVerseDataProvider,
   ExtensionVerseDataTypes,
 } from 'paranext-extension-template-hello-world';
-
-const {
-  react: {
-    hooks: { useData, useDataProvider, useEvent },
-  },
-  logger,
-} = papi;
+import { useData, useDataProvider, useEvent } from 'papi-frontend/react';
+import papi, { logger } from 'papi-frontend';
 
 const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(
     'paranextExtensionTemplate.quickVerse',
