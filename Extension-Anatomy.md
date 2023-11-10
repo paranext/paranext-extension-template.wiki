@@ -103,7 +103,7 @@ When you create and register your data provider engine, you must use a specific 
 
 const engine = new QuickVerseDataProviderEngine(warning.trim());
 
-const quickVerseDataProviderPromise = papi.dataProvider.registerEngine<ExtensionVerseDataTypes>(
+const quickVerseDataProviderPromise = papi.dataProvider.registerEngine(
     'paranextExtensionTemplate.quickVerse',
     engine,
   );
@@ -221,7 +221,9 @@ class QuickVerseDataProviderEngine
 { }
 ```
 
+### Data Provider TypeScript Support
 
+You must add your data provider to the `papi-shared-types` shared interface `DataProviders` to enable TypeScript support for your data provider. See [Your First Extension](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension#types-file) for an example.
 
 ### Get
 
@@ -309,15 +311,11 @@ There are a number of React hooks exposed on the PAPI that make interacting with
 
 
     ```typescript
-    const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(
-    'paranextExtensionTemplate.quickVerse',
-    );
+    const extensionVerseDataProvider = useDataProvider('paranextExtensionTemplate.quickVerse');
 
-    const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>(
-    extensionVerseDataProvider,
-    'latest',
-    'Loading latest Scripture text from extension template...',
-    );
+    const [latestExtensionVerseText] = useData<'paranextExtensionTemplate.quickVerse'>(
+      extensionVerseDataProvider,
+    ).Verse('latest', 'Loading latest Scripture text from extension template...');
     ```
 
 
