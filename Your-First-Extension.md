@@ -261,26 +261,37 @@ Inside of the types file, declare the types of data the provider will use and sh
 - Chapter: get a whole chapter of Scripture by book name and chapter number. Read-only
 
 ```typescript
-import type { DataProviderDataType } from 'shared/models/data-provider.model';
-import type IDataProvider from 'shared/models/data-provider.interface';
+// Only showing additions. Command, events, etc. that were already added are not included
+declare module 'paranext-extension-template-hello-world' {
+  import type { DataProviderDataType } from 'shared/models/data-provider.model';
+  import type IDataProvider from 'shared/models/data-provider.interface';
 
-export type ExtensionVerseSetData = string | { text: string; isHeresy: boolean };
+  export type ExtensionVerseSetData = string | { text: string; isHeresy: boolean };
 
-export type ExtensionVerseDataTypes = {
+  export type ExtensionVerseDataTypes = {
     Verse: DataProviderDataType<string, string | undefined, ExtensionVerseSetData>;
     Heresy: DataProviderDataType<string, string | undefined, string>;
     Chapter: DataProviderDataType<[book: string, chapter: number], string | undefined, never>;
-};
+  };
 
-export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
+  export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
+}
+
+declare module 'papi-shared-types' {
+  import type { ExtensionVerseDataProvider } from 'paranext-extension-template-hello-world';
+
+  export interface DataProviders {
+    'paranextExtensionTemplate.quickVerse': ExtensionVerseDataProvider;
+  }
+}
 ```
 
 #### Create data provider
-In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `dataProvider` in the `papi` object. Create your data provider, declare any variables, and add a constructor. 
+In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `papi-backend` import. Create your data provider, declare any variables, and add a constructor. 
 
 ```typescript
 import { VerseRef } from '@sillsdev/scripture';
-import { logger } from 'papi-backend'
+import { logger, DataProviderEngine } from 'papi-backend'
 import type IDataProviderEngine from 'shared/models/data-provider-engine.model';
 import type {
   DoStuffEvent,
@@ -289,10 +300,6 @@ import type {
 } from 'paranext-extension-template-hello-world';
 import type { UsfmDataProvider } from 'usfm-data-provider';
 import type { DataProviderUpdateInstructions } from 'shared/models/data-provider.model';
-
-const {
-  dataProvider: { DataProviderEngine },
-} = papi;
 
 class QuickVerseDataProviderEngine
   extends DataProviderEngine<ExtensionVerseDataTypes>
@@ -436,7 +443,7 @@ Inside of `activate()`, we define an instance of our data provider engine and se
 ```typescript
 const engine = new QuickVerseDataProviderEngine('heresyCount =');
 
-const quickVerseDataProviderPromise = papi.dataProvider.registerEngine<ExtensionVerseDataTypes>('paranextExtensionTemplate.quickVerse', engine);
+const quickVerseDataProviderPromise = papi.dataProvider.registerEngine('paranextExtensionTemplate.quickVerse', engine);
 
 context.registrations.add(
     await quickVerseDataProviderPromise,
@@ -444,28 +451,20 @@ context.registrations.add(
 ```
 
 #### Use data provider in webview
-Update the imports to include the data types and provider from the types declaration file. Update the `papi` object to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
+Update the imports to include the data types and provider from the types declaration file. Update the `papi-frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
 
 Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
 
 ```typescript
-import type {
-  DoStuffEvent,
-  ExtensionVerseDataProvider,
-  ExtensionVerseDataTypes,
-} from 'paranext-extension-template-hello-world';
+import type { DoStuffEvent } from 'paranext-extension-template-hello-world';
 import { useData, useDataProvider, useEvent } from 'papi-frontend/react';
 import papi, { logger } from 'papi-frontend';
 
-const extensionVerseDataProvider = useDataProvider<ExtensionVerseDataProvider>(
-    'paranextExtensionTemplate.quickVerse',
-);
+const extensionVerseDataProvider = useDataProvider('paranextExtensionTemplate.quickVerse');
 
-const [latestExtensionVerseText] = useData.Verse<ExtensionVerseDataTypes, 'Verse'>(
-    extensionVerseDataProvider,
-    'latest',
-    'Loading latest Scripture text from extension template...',
-);
+const [latestExtensionVerseText] = useData<'paranextExtensionTemplate.quickVerse'>(
+  extensionVerseDataProvider,
+).Verse('latest', 'Loading latest Scripture text from extension template...');
 
 return (
     <>
