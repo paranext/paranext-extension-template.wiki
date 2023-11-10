@@ -309,6 +309,8 @@ There are a number of React hooks exposed on the PAPI that make interacting with
 
     The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI#hooks).
 
+    Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
+
 
     ```typescript
     const extensionVerseDataProvider = useDataProvider('paranextExtensionTemplate.quickVerse');
