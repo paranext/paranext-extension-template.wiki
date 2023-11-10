@@ -73,7 +73,7 @@ src/renderer/services/papi-frontend.service.ts
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/main/src/renderer/services/papi-frontend.service.ts)
 
-This is a unified module for accessing PAPI features in the web view. This module exports all of the shared services as well as the PAPI React context and React hooks. These two features are for use inside of React web views.
+This is a unified module for accessing PAPI features in the web view. This module exports all of the shared services as well as the PAPI React-related APIs like hooks. These two features are for use inside of React web views.
 
 You can import the papi-frontend into your extension like:
 
@@ -82,7 +82,11 @@ You can import the papi-frontend into your extension like:
 import papi from "papi-frontend";
 ```
 
+You can import papi-related React hooks via `papi-frontend/react`:
 
+```typescript
+import { useData, useDataProvider, ... } from "papi-frontend/react";
+```
 
 ## Backend
 
@@ -449,7 +453,11 @@ This file contains a mismatch of utility functions. Currently, the functions inc
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/ac1dbfa1937e7d3bc59a4c91e7bbc4453f97c46c/src/renderer/hooks/papi-hooks/index.ts)
 
-React hooks let you use state and other React features without writing a class. There are built-in hooks that come with React or you may build your own. You can read more about React hooks in the [React docs](https://react.dev/reference/react). The PAPI has exposed hooks for you to use in your React web views. 
+React hooks let you use state and other React features without writing a class. There are built-in hooks that come with React or you may build your own. You can read more about React hooks in the [React docs](https://react.dev/reference/react). The PAPI has exposed hooks for you to use in your React web views. You can import papi-related React hooks via `papi-frontend/react`:
+
+```typescript
+import { useData, useDataProvider, ... } from "papi-frontend/react";
+```
 
 
 ## useDataProvider
