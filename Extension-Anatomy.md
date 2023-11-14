@@ -87,6 +87,12 @@ You can find the definition of `package.json` fields [here](https://docs.npmjs.c
 
 The extension entry file holds the “back-end” of your extension. One of the requirements of building extensions for Platform.Bible is that this file **must** remain named `main.ts`. This file is where you can define your data provider engine. It also exports two important functions: `activate` and `deactivate`. 
 
+## Restrictions
+
+The extension entry file is limited by Platform.Bible in a few important ways:
+- The `require` function is monkey-patched to serve only [a few specific modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/extension-host/services/extension.service.ts#L401). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack.
+- Static and dynamic imports are forbidden, so you cannot use ES Modules. You can use a bundler like webpack to transpile ES Module code to CommonJS to use `require`.
+  - Note: Dynamic imports currently work, but [they *will* be removed soon](https://github.com/paranext/paranext-core/issues/641). Do not use them, or your extension will break.
 
 ## Extension `activate` function
 
@@ -283,10 +289,17 @@ Though there are some cons to this method as well, two are:
 * You must specify parameters and return types because they are not inferred.
 
 
-# Frontend Webview File 
+# Frontend WebView File 
 
 WebViews are iframes in the Platform.Bible UI into which extensions load frontend code, either HTML or React components. Your extension's frontend code can be either an HTML document or a React component. The following sections will mainly talk about TypeScript/React.
 
+## Restrictions
+
+WebView files are limited by Platform.Bible in a few important ways:
+- WebView iframes' [Content Security Policy](https://github.com/paranext/paranext/wiki/Content-Security-Policy-Design) is fairly strict to attempt to prevent unintended code execution.
+- WebView iframes' sandbox includes `allow-same-origin` and `allow-scripts` at most.
+- The `require` function is added as a global variable to serve [a few modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/renderer/global-this.model.ts#L30). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack.
+- Static and dynamic imports are *not* monkey-patched to match the functionality of `require`, so you practically cannot use ES Modules. You can use a bundler like webpack to transpile ES Module code to CommonJS to use `require`.
 
 ## Import and use PAPI hooks
 
