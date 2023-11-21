@@ -344,7 +344,7 @@ class QuickVerseDataProviderEngine
   /** Latest updated verse reference */
   latestVerseRef = 'JHN 11:35';
 
-  usfmDataProviderPromise = papi.dataProvider.get<UsfmDataProvider>('usfm');
+  usfmDataProviderPromise = papi.dataProviders.get<UsfmDataProvider>('usfm');
 
   /** Number of times any verse has been modified by a user this session */
   heresyCount = 0;
@@ -362,10 +362,10 @@ class QuickVerseDataProviderEngine
 }
 ```
 
-Now that the data provider is created, you can begin adding functions. The `setInternal()` function is not required, its purpose in this class is to have an internal set method that doesn't send updates, so that the `setVerse()` and `setHeresy()` functions can use it. The ignore decorator- `@papi.dataProvider.decorators.ignore` tells the PAPI to ignore that method. They have also declared a `getSelector()` function that is preceded with `#` making it a private function that can not be called on the network. See the hello world template for [full function descriptions](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts).
+Now that the data provider is created, you can begin adding functions. The `setInternal()` function is not required, its purpose in this class is to have an internal set method that doesn't send updates, so that the `setVerse()` and `setHeresy()` functions can use it. The ignore decorator- `@papi.dataProviders.decorators.ignore` tells the PAPI to ignore that method. They have also declared a `getSelector()` function that is preceded with `#` making it a private function that can not be called on the network. See the hello world template for [full function descriptions](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts).
 
 ```typescript
-  @papi.dataProvider.decorators.ignore
+  @papi.dataProviders.decorators.ignore
   async setInternal(
     selector: string,
     data: ExtensionVerseSetData,
@@ -476,12 +476,12 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
 
 #### Activate data provider
 
-Inside of `activate()`, we define an instance of our data provider engine and send it a starter string. Then, using the `dataProvider` service, register the engine with an id. At the end of `activate()`, as to not hold everything else up, await the data provider promise.
+Inside of `activate()`, we define an instance of our data provider engine and send it a starter string. Then, using the `dataProviders` service, register the engine with an id. At the end of `activate()`, as to not hold everything else up, await the data provider promise.
 
 ```typescript
 const engine = new QuickVerseDataProviderEngine("heresyCount =");
 
-const quickVerseDataProviderPromise = papi.dataProvider.registerEngine(
+const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 	"paranextExtensionTemplate.quickVerse",
 	engine
 );

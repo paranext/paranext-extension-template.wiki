@@ -32,12 +32,12 @@ const papi = {
 
 	//Services/Workspaces
 	commands: commandService,
-	util: papiUtil,
+	utils: papiUtil,
 	webViews: papiWebViewService,
 	network: papiNetworkService,
 	logger,
 	internet: internetService,
-	dataProvider: dataProviderService,
+	dataProviders: dataProviderService,
 	dialogs: dialogService,
 };
 ```

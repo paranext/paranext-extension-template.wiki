@@ -113,7 +113,7 @@ When you create and register your data provider engine, you must use a specific 
 
 const engine = new QuickVerseDataProviderEngine(warning.trim());
 
-const quickVerseDataProviderPromise = papi.dataProvider.registerEngine(
+const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 	"paranextExtensionTemplate.quickVerse",
 	engine
 );
@@ -241,7 +241,7 @@ If the engine is defined by an object:
 Some cons to this method are that:
 
 - You must specify all properties and methods in the object type
-- It becomes difficult to apply `papi.dataProvider.decorators.ignore` to tell the PAPI to ignore methods
+- It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
 - When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
 
 #### Class
@@ -253,7 +253,7 @@ If the engine is defined by a class you can:
 - Freely add properties and methods without specifying them in an extra type
 - Use private methods
   - These are automatically ignored by PAPI, but you must prefix them with `#`.
-- Use `@papi.dataProvider.decorators.ignore` to tell PAPI to ignore certain methods
+- Use `@papi.dataProviders.decorators.ignore` to tell PAPI to ignore certain methods
 - Extend `DataProviderEngine`
   - This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
 - Easily create multiple data providers from the same engine
