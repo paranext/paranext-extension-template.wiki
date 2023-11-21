@@ -11,26 +11,33 @@ Note that besides this template there is also a [fully functional 'hello world' 
 Another helpful resource might be [this recording](https://drive.google.com/file/d/17CM4PlL_OikCP1lvBlAp01nDoAJnPoYw/view) of a presentation on how to build extensions that was held at the Paratext Summit in September 2023.
 
 ## Template Contents
-The `paranext-extension-template` contains only the parts necessary to run the extension, this section will describe the minimal parts. You can see [Extension Anatomy](Extension-Anatomy) for a full description of the parts that make up an extension. 
+
+The `paranext-extension-template` contains only the parts necessary to run the extension, this section will describe the minimal parts. You can see [Extension Anatomy](Extension-Anatomy) for a full description of the parts that make up an extension.
 
 The three main directories are:
 
 ### /public
+
 Inside of `/public` is the [`manifest.json`](Extension-Anatomy#extension-manifest). This is where you will declare details of your extension like name, description, version, and more. The contents of this folder are copied directly into the extension's build folder.
 
 ### /src
+
 `/src` contains the [main entry file](Extension-Anatomy#extension-entry-file) and a directory for types that contains the [.d.ts file](Extension-Anatomy#type-declaration-files-dts) for your extension. Inside of `main.ts` we import the PAPI backend service, and from it, the logger service to output logs to the console. Each extension must contain a main entry file, and within it `activate()` and `deactivate()` functions. In this template, these functions only include a line outputting a message to the console. The types file declares a module which can be filled with types that describe the APIs provided by the extension on the PAPI.
 
 ### /webpack
+
 The `/webpack` directory contains the webpack configuration files. The only changes required in this directory happen in `webpack.config.main.ts`, which is described in the next section.
 
 ## Turn the Minimal into hello world
-In this section, we will take the minimal extension template and turn it into the [hello world extension template](https://github.com/paranext/paranext-extension-template-hello-world). 
+
+In this section, we will take the minimal extension template and turn it into the [hello world extension template](https://github.com/paranext/paranext-extension-template-hello-world).
 
 ### Details
+
 The first step is to replace the details of `paranext-extension-template` with your extension's details. The list below are all the files that need to be updated. The search & replace action covers everything except the [extension manifest](Extension-Anatomy#extension-manifest) files (`package.json` and `manifest.json`) and the types file name.
 
 #### Files to be edited:
+
 - `README.md`
 - `package-lock.json`
 - `package.json`
@@ -39,6 +46,7 @@ The first step is to replace the details of `paranext-extension-template` with y
 - `webpack/webpack.config.main.ts`
 
 #### Search and replace:
+
 - Search for: paranext-extension-template
   Replace with: your-extension-name
 - Next manually edit the `package.json` and `public/manifest.json`
@@ -46,6 +54,7 @@ The first step is to replace the details of `paranext-extension-template` with y
 Once your details are changed save and `npm start` your extension to make sure that it still runs as expected.
 
 ### Web Views
+
 The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so that we can see our extension inside of Platform.Bible. In order to add a webview we need a few things- the content to display in the webview and styles for that content, a webview provider, and to register, get, and resolve the webview inside of our `activate()` function.
 
 #### Webview content
@@ -53,21 +62,21 @@ The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so 
 First, we will create a React webview. Create a new file `src/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [PAPI components library](Extension-Anatomy#import-and-use-papi-components).
 
 ```typescript
-import { Button } from 'papi-components';
+import { Button } from "papi-components";
 
 globalThis.webViewComponent = function ExtensionTemplate() {
-  return (
-    <>
-      <div className="title">
-        Extension Template Hello World <span className="framework">React</span>
-      </div>
-      <Button>Our first button</Button>
-    </>
-  );
+	return (
+		<>
+			<div className="title">
+				Extension Template Hello World <span className="framework">React</span>
+			</div>
+			<Button>Our first button</Button>
+		</>
+	);
 };
 ```
 
-<!-- Now let's create an HTML webview. Create a new file `src/your-extension.web-view.html`. 
+<!-- Now let's create an HTML webview. Create a new file `src/your-extension.web-view.html`.
 
 ```typescript
 ``` -->
@@ -78,11 +87,11 @@ Create a new file `src/your-extension.web-view.css` (or .scss). The code below a
 
 ```scss
 .title {
-  color: blue;
+	color: blue;
 
-  .framework {
-    font-weight: 900;
-  }
+	.framework {
+		font-weight: 900;
+	}
 }
 ```
 
@@ -91,29 +100,34 @@ Create a new file `src/your-extension.web-view.css` (or .scss). The code below a
 This tutorial will only walk through creating a React WebView provider. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`. First, import the definition types from `shared/data/web-view.model` and the webview provider interface from `shared/models/web-view-provider.model`. Declare an instance of the `IWebViewProvider` interface and inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
-import type { SavedWebViewDefinition, WebViewDefinition } from 'shared/data/web-view.model';
-import type { IWebViewProvider } from 'shared/models/web-view-provider.model';
-import extensionTemplateReact from './extension-template.web-view?inline';
-import extensionTemplateReactStyles from './extension-template.web-view.scss?inline';
+import type {
+	SavedWebViewDefinition,
+	WebViewDefinition,
+} from "shared/data/web-view.model";
+import type { IWebViewProvider } from "shared/models/web-view-provider.model";
+import extensionTemplateReact from "./extension-template.web-view?inline";
+import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
 
-const reactWebViewType = 'paranextExtensionTemplate.react';
+const reactWebViewType = "paranextExtensionTemplate.react";
 
 /**
  * Simple web view provider that provides React web views when papi requests them
  */
 const reactWebViewProvider: IWebViewProvider = {
-  async getWebView(savedWebView: SavedWebViewDefinition): Promise<WebViewDefinition | undefined> {
-    if (savedWebView.webViewType !== reactWebViewType)
-      throw new Error(
-        `${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`,
-      );
-    return {
-      ...savedWebView,
-      title: 'Extension Template Hello World React',
-      content: extensionTemplateReact,
-      styles: extensionTemplateReactStyles,
-    };
-  },
+	async getWebView(
+		savedWebView: SavedWebViewDefinition
+	): Promise<WebViewDefinition | undefined> {
+		if (savedWebView.webViewType !== reactWebViewType)
+			throw new Error(
+				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`
+			);
+		return {
+			...savedWebView,
+			title: "Extension Template Hello World React",
+			content: extensionTemplateReact,
+			styles: extensionTemplateReactStyles,
+		};
+	},
 };
 ```
 
@@ -122,58 +136,62 @@ const reactWebViewProvider: IWebViewProvider = {
 There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
 
 ```typescript
-import papi, { logger } from 'papi-backend';
-import type { ExecutionActivationContext } from 'extension-host/extension-types/extension-activation-context.model';
+import papi, { logger } from "papi-backend";
+import type { ExecutionActivationContext } from "extension-host/extension-types/extension-activation-context.model";
 
 export async function activate(context: ExecutionActivationContext) {
-  logger.info('Extension template is activating!');
+	logger.info("Extension template is activating!");
 
-  const reactWebViewProviderPromise = papi.webViewProviders.register(
-    reactWebViewType,
-    reactWebViewProvider,
-  );
+	const reactWebViewProviderPromise = papi.webViewProviders.register(
+		reactWebViewType,
+		reactWebViewProvider
+	);
 
-  papi.webViews.getWebView(reactWebViewType, undefined, { existingId: '?' });
+	papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
 
-  context.registrations.add(await reactWebViewProviderPromise);
+	context.registrations.add(await reactWebViewProviderPromise);
 
-  logger.info('Extension template is finished activating!');
+	logger.info("Extension template is finished activating!");
 }
 ```
+
 `npm start` your extension and you should now see a webview with our basic `<Button>`.
 
 ### PAPI Commands and Using Events
+
 Next we can make our basic button do stuff using commands. Let's create a counter that counts the total number of times the user clicks the button on any instance of our WebView. We need to hook up our button to run a command to increment a click counter and hook up an event to announce when our click count changes so all WebViews know about the new click count.
 
 #### Types (.d.ts) file
+
 We need to define the event and command that we want to use to count and save the `<Button>` clicks. First we declare our event inside of the module that was already made for us. `DoStuffEvent` contains a variable `count` to track the number of times the extension runs the command. Inside of `papi-shared-types` we declare a `CommandHandler` so that the PAPI knows about our command and its function type and so other extensions can have access to our command. Our command is going to accept a `string` and return a `string` and `number`.
 
 ```typescript
-declare module 'paranext-extension-template-hello-world' {
-  /** Network event that informs subscribers when the command `extensionTemplateHelloWorld.doStuff` is run */
-  export type DoStuffEvent = {
-    /** How many times the extension template has run the command `extensionTemplateHelloWorld.doStuff` */
-    count: number;
-  };
+declare module "paranext-extension-template-hello-world" {
+	/** Network event that informs subscribers when the command `extensionTemplateHelloWorld.doStuff` is run */
+	export type DoStuffEvent = {
+		/** How many times the extension template has run the command `extensionTemplateHelloWorld.doStuff` */
+		count: number;
+	};
 }
 
-declare module 'papi-shared-types' {
-  export interface CommandHandlers {
-    'extensionTemplateHelloWorld.doStuff': (message: string) => {
-      response: string;
-      occurrence: number;
-    };
-  }
+declare module "papi-shared-types" {
+	export interface CommandHandlers {
+		"extensionTemplateHelloWorld.doStuff": (message: string) => {
+			response: string;
+			occurrence: number;
+		};
+	}
 }
 ```
 
 #### Activate commands
+
 In `activate()` we need to declare a network emitter using the network service and the `DoStuffEvent` we declared in the types file. Next we [register the command](Extension-Anatomy#register-commands) with the command service. At the end we need to await the command registration promise, and add all of our resources to the context `registrations` so they will be automatically unregistered when our extension is deactivated.
 
-```typescript 
+```typescript
 import type { DoStuffEvent } from 'paranext-extension-template-hello-world';
 
-export async function activate(context: ExecutionActivationContext) { 
+export async function activate(context: ExecutionActivationContext) {
     ...
 
     // Emitter to tell subscribers how many times we have done stuff
@@ -202,92 +220,108 @@ export async function activate(context: ExecutionActivationContext) {
     onDoStuffEmitter,
     await doStuffCommandPromise,
     )
-    ... 
+    ...
 }
 ```
 
 #### Using commands in webviews
+
 In our webview file `src/your-extension.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
 
 ```typescript
-import papi, { logger } from 'papi-frontend';
-import { useEvent } from 'papi-frontend/react';
-import type { DoStuffEvent } from 'paranext-extension-template-hello-world';
-import { useCallback, useState } from 'react';
+import papi, { logger } from "papi-frontend";
+import { useEvent } from "papi-frontend/react";
+import type { DoStuffEvent } from "paranext-extension-template-hello-world";
+import { useCallback, useState } from "react";
 
 globalThis.webViewComponent = function ExtensionTemplate() {
-  const [clicks, setClicks] = useState(0);
+	const [clicks, setClicks] = useState(0);
 
-  useEvent<DoStuffEvent>(
-    'extensionTemplateHelloWorld.doStuff',
-    useCallback(({ count }) => setClicks(count), []),
-  );
+	useEvent<DoStuffEvent>(
+		"extensionTemplateHelloWorld.doStuff",
+		useCallback(({ count }) => setClicks(count), [])
+	);
 
-  return (
-    <>
-      <div className="title">
-        Extension Template Hello World <span className="framework">React</span>
-      </div>
-      <Button
-        onClick={async () => {
-          const start = performance.now();
-          const result = await papi.commands.sendCommand(
-            'extensionTemplateHelloWorld.doStuff',
-            'Extension Template Hello World React Component',
-          );
-          logger.info(
-            `command:extensionTemplateHelloWorld.doStuff '${result.response}' took ${
-              performance.now() - start
-            } ms`,
-          );
-        }}
-      >
-        Hi {clicks}
-      </Button>
-    </>
-  );
+	return (
+		<>
+			<div className="title">
+				Extension Template Hello World <span className="framework">React</span>
+			</div>
+			<Button
+				onClick={async () => {
+					const start = performance.now();
+					const result = await papi.commands.sendCommand(
+						"extensionTemplateHelloWorld.doStuff",
+						"Extension Template Hello World React Component"
+					);
+					logger.info(
+						`command:extensionTemplateHelloWorld.doStuff '${
+							result.response
+						}' took ${performance.now() - start} ms`
+					);
+				}}
+			>
+				Hi {clicks}
+			</Button>
+		</>
+	);
 };
 ```
 
 `npm start` the extension and you should now see a button that says 'Hi' and displays the number of clicks that is calculated by using our command and event.
 
 ### Data provider
-Finally, let's add and use a [data provider class](Extension-Anatomy#data-provider-engine) in our extension. 
+
+Finally, let's add and use a [data provider class](Extension-Anatomy#data-provider-engine) in our extension.
 
 #### Types file
-Inside of the types file, declare the types of data the provider will use and share. This data provider has three data types: 
+
+Inside of the types file, declare the types of data the provider will use and share. This data provider has three data types:
+
 - Verse: get a portion of Scripture by its reference. You can also change the Scripture at a reference, but you have to clarify that you are heretical because you really shouldn't change published Scriptures like this
 - Heresy: get or set Scripture freely. It automatically marks the verse as heretical if changed
 - Chapter: get a whole chapter of Scripture by book name and chapter number. Read-only
 
 ```typescript
 // Only showing additions. Command, events, etc. that were already added are not included
-declare module 'paranext-extension-template-hello-world' {
-  import type { DataProviderDataType } from 'shared/models/data-provider.model';
-  import type IDataProvider from 'shared/models/data-provider.interface';
+declare module "paranext-extension-template-hello-world" {
+	import type { DataProviderDataType } from "shared/models/data-provider.model";
+	import type IDataProvider from "shared/models/data-provider.interface";
 
-  export type ExtensionVerseSetData = string | { text: string; isHeresy: boolean };
+	export type ExtensionVerseSetData =
+		| string
+		| { text: string; isHeresy: boolean };
 
-  export type ExtensionVerseDataTypes = {
-    Verse: DataProviderDataType<string, string | undefined, ExtensionVerseSetData>;
-    Heresy: DataProviderDataType<string, string | undefined, string>;
-    Chapter: DataProviderDataType<[book: string, chapter: number], string | undefined, never>;
-  };
+	export type ExtensionVerseDataTypes = {
+		Verse: DataProviderDataType<
+			string,
+			string | undefined,
+			ExtensionVerseSetData
+		>;
+		Heresy: DataProviderDataType<string, string | undefined, string>;
+		Chapter: DataProviderDataType<
+			[book: string, chapter: number],
+			string | undefined,
+			never
+		>;
+	};
 
-  export type ExtensionVerseDataProvider = IDataProvider<ExtensionVerseDataTypes>;
+	export type ExtensionVerseDataProvider =
+		IDataProvider<ExtensionVerseDataTypes>;
 }
 
-declare module 'papi-shared-types' {
-  import type { ExtensionVerseDataProvider } from 'paranext-extension-template-hello-world';
+declare module "papi-shared-types" {
+	import type { ExtensionVerseDataProvider } from "paranext-extension-template-hello-world";
 
-  export interface DataProviders {
-    'paranextExtensionTemplate.quickVerse': ExtensionVerseDataProvider;
-  }
+	export interface DataProviders {
+		"paranextExtensionTemplate.quickVerse": ExtensionVerseDataProvider;
+	}
 }
 ```
 
 #### Create data provider
-In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `papi-backend` import. Create your data provider, declare any variables, and add a constructor. 
+
+In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `papi-backend` import. Create your data provider, declare any variables, and add a constructor.
 
 ```typescript
 import { VerseRef } from '@sillsdev/scripture';
@@ -366,9 +400,11 @@ Now that the data provider is created, you can begin adding functions. The `setI
 ```
 
 #### Getters and setters
-For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) and a [`set<data_type>`](Extension-Anatomy#set). 
+
+For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) and a [`set<data_type>`](Extension-Anatomy#set).
 
 ##### Verse get and set
+
 ```typescript
   async setVerse(verseRef: string, data: ExtensionVerseSetData) {
     return this.setInternal(verseRef, data);
@@ -437,42 +473,49 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
     return this.getVerse(`${book} ${chapter}`);
   }
 ```
+
 #### Activate data provider
-Inside of `activate()`, we define an instance of our data provider engine and send it a starter string. Then, using the `dataProvider` service, register the engine with an id. At the end of `activate()`, as to not hold everything else up, await the data provider promise. 
+
+Inside of `activate()`, we define an instance of our data provider engine and send it a starter string. Then, using the `dataProvider` service, register the engine with an id. At the end of `activate()`, as to not hold everything else up, await the data provider promise.
 
 ```typescript
-const engine = new QuickVerseDataProviderEngine('heresyCount =');
+const engine = new QuickVerseDataProviderEngine("heresyCount =");
 
-const quickVerseDataProviderPromise = papi.dataProvider.registerEngine('paranextExtensionTemplate.quickVerse', engine);
-
-context.registrations.add(
-    await quickVerseDataProviderPromise,
+const quickVerseDataProviderPromise = papi.dataProvider.registerEngine(
+	"paranextExtensionTemplate.quickVerse",
+	engine
 );
+
+context.registrations.add(await quickVerseDataProviderPromise);
 ```
 
 #### Use data provider in webview
+
 Update the imports to include the data types and provider from the types declaration file. Update the `papi-frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
 
 Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
 
 ```typescript
-import type { DoStuffEvent } from 'paranext-extension-template-hello-world';
-import { useData, useDataProvider, useEvent } from 'papi-frontend/react';
-import papi, { logger } from 'papi-frontend';
+import type { DoStuffEvent } from "paranext-extension-template-hello-world";
+import { useData, useDataProvider, useEvent } from "papi-frontend/react";
+import papi, { logger } from "papi-frontend";
 
-const extensionVerseDataProvider = useDataProvider('paranextExtensionTemplate.quickVerse');
+const extensionVerseDataProvider = useDataProvider(
+	"paranextExtensionTemplate.quickVerse"
+);
 
-const [latestExtensionVerseText] = useData<'paranextExtensionTemplate.quickVerse'>(
-  extensionVerseDataProvider,
-).Verse('latest', 'Loading latest Scripture text from extension template...');
+const [latestExtensionVerseText] =
+	useData<"paranextExtensionTemplate.quickVerse">(
+		extensionVerseDataProvider
+	).Verse("latest", "Loading latest Scripture text from extension template...");
 
 return (
-    <>
-        <div className="title">
-            Extension Template Hello World <span className="framework">React</span>
-        </div>
-        <div>{latestExtensionVerseText}</div>
-    </>
+	<>
+		<div className="title">
+			Extension Template Hello World <span className="framework">React</span>
+		</div>
+		<div>{latestExtensionVerseText}</div>
+	</>
 );
 ```
 
