@@ -27,7 +27,37 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (\*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that the Platform.Bible core and other extensions can interact with it.
+Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense.
+
+If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the extension name or the extension's type declaration file name if the type declaration file is named the extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
+
+For example, if an extension is named `my-extension`, its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
+
+```typescript
+// In `my-extension-v2.d.ts`
+
+declare module 'my-extension-v2' {
+  export type MySharedType = { thing: number };
+}
+```
+
+Another extension could use types shared from `my-extension` by importing from `my-extension-v2` as in the following:
+
+```typescript
+import type { MySharedType } from 'my-extension-v2';
+```
+
+However, if `my-extension`'s declaration file is named `index.d.ts` or some other name that does not start with `my-extension`, its module must be named `my-extension`:
+
+```typescript
+// In `index.d.ts` for `my-extension`
+
+declare module `my-extension` {
+  export type MySharedType = { thing: number };
+}
+```
+
+When Platform.Bible is running in development, each installed extension's type declaration file is automatically cached and shared so you can see other extensions' types in Intellisense. When Platform.Bible is not running, however, changes to type declaration files in installed extensions are not applied to the cache, so the latest type declaration files from the last time Platform.Bible ran in development will be used. If you need latest type declaration files even when Platform.Bible is not running, like when developing multiple extensions in different repos, for example, you need to add the other extensions' types in your extension's `tsconfig.json`'s `typeRoots`. More instructions can be found inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
 
 ## `/webpack`
 
@@ -35,9 +65,11 @@ The `webpack` folder contains all the files to configure web pack for your exten
 
 # Extension Manifest
 
-One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to the Platform.Bible core and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `types` and `scripts`. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
+One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to Platform.Bible and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `scripts` and `dependencies` that list the other NPM packages it depends on. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
 
 ## `manifest.json`
+
+An extension's `manifest.json` contains information about the extension and its interaction with Platform.Bible.
 
 ### Example from extension template
 
@@ -54,19 +86,33 @@ One of the first changes to be made to the extension template are the `manifest.
 
 ### Definition of fields
 
-#### Name
+#### `name`
 
 Name of the extension
 
-#### Version
+#### `version`
 
-Version of the extension
+Version of the extension - expected to be [semver](https://semver.org/) like `"0.1.3"`.
 
-#### Main
+Note: semver may become a hard requirement in the future, so we recommend using it now.
 
-The JavaScript file to run in the extension host. Must be specified or null if the extension has no JavaScript to run. The extension template has webpack installed with it. Webpack is configured to take your `main.ts` file and transform it into the appropriately-named final extension file in the `dist` folder. That's the file that the `manifest.json` is pointing to.
+#### `main`
+
+Path to the JavaScript file to run in the extension host. Relative to the extension's root folder. Must be specified or null if the extension has no JavaScript to run. The extension template has webpack installed with it. Webpack is [configured](https://github.com/paranext/paranext-extension-template/blob/cf799ec85fc0f2115f6672a99e766e04dae94cb4/webpack/webpack.config.main.ts#L43) to take your `main.ts` file and transform it into the appropriately-named final extension file in the `dist` folder. That's the file that the `manifest.json` is pointing to.
+
+### `types`
+
+Path to the TypeScript type declaration file that describes this extension and its interactions on the PAPI. Relative to the extension's root folder.
+
+If not provided, Platform.Bible will look in the following locations:
+
+1. `<extension_name>.d.ts`
+2. `<extension_name><other_stuff>.d.ts`
+3. `index.d.ts`
 
 ## `package.json`
+
+An extension's `package.json` contains information about the extension and its interaction with NPM.
 
 ### Example from extension template
 
