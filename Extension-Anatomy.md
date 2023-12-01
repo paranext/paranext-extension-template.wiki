@@ -27,7 +27,7 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (\*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense.
+Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
 If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the extension name or the extension's type declaration file name if the type declaration file is named the extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
 
@@ -109,6 +109,8 @@ If not provided, Platform.Bible will look in the following locations:
 1. `<extension_name>.d.ts`
 2. `<extension_name><other_stuff>.d.ts`
 3. `index.d.ts`
+
+See [Extension Anatomy - Type Declaration Files](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#type-declaration-files-dts) for more information about extension type declaration files.
 
 ## `package.json`
 
