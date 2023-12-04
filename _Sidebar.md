@@ -12,3 +12,6 @@
 * [PAPI](PAPI)  
 * [System Architecture](System-Architecture)  
 * [Troubleshooting Guide](Troubleshooting-Guide)    
+
+### Platform.Bible APIs
+* [Data Providers](Data-Providers)
