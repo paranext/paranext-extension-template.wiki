@@ -8,6 +8,8 @@ You can call these workspaces in your extension like:
 papi.<workspace_name>.<member_name>
 ```
 
+See [the PAPI's TypeScript type declaration file (`papi.d.ts`)](https://github.com/paranext/paranext-core/blob/main/lib/papi-dts/papi.d.ts) for the latest details about the PAPI.
+
 # Services
 
 The services are unified modules that make importing the tools of the PAPI easy. There are frontend, backend, and a shared service. An extension file should either use papi-frontend or papi-backend, but not both.
