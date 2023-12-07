@@ -10,6 +10,8 @@ Note that besides this template there is also a [fully functional 'hello world' 
 
 Another helpful resource might be [this recording](https://drive.google.com/file/d/17CM4PlL_OikCP1lvBlAp01nDoAJnPoYw/view) of a presentation on how to build extensions that was held at the Paratext Summit in September 2023.
 
+As you develop your extension and to understand what some of the capabilities of extensions are you may find this [documentation on the PAPI](https://paranext.github.io/paranext-core/) helpful.
+
 ## Template Contents
 
 The `paranext-extension-template` contains only the parts necessary to run the extension, this section will describe the minimal parts. You can see [Extension Anatomy](Extension-Anatomy) for a full description of the parts that make up an extension.

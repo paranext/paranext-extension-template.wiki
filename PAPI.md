@@ -8,7 +8,7 @@ You can call these workspaces in your extension like:
 papi.<workspace_name>.<member_name>
 ```
 
-See [the PAPI's TypeScript type declaration file (`papi.d.ts`)](https://github.com/paranext/paranext-core/blob/main/lib/papi-dts/papi.d.ts) for the latest details about the PAPI.
+Explore [the automatically generated documentation of the PAPI](https://paranext.github.io/paranext-core/) on Github Pages or look at [the PAPI's TypeScript type declaration file (`papi.d.ts`)](https://github.com/paranext/paranext-core/blob/main/lib/papi-dts/papi.d.ts) for the latest details about the PAPI.
 
 # Services
 
@@ -553,7 +553,7 @@ Register a web view provider to serve webViews for a specified type of webViews
 
 # `papi-components`
 
-`papi-components` is a library that provides some React components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible. You can import and use these components in your extension's WebViews like any other component library. These will have style and functionality presets so that standalone extensions can mimic bundled extensions and the core. The component source files are located in [this](https://github.com/paranext/paranext-core/tree/main/lib/papi-components) folder. The currently offered components are:
+`papi-components` is a library that provides some React components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible. You can import and use these components in your extension's WebViews like any other component library. These will have style and functionality presets so that standalone extensions can mimic bundled extensions and the core. The component source files are located in [this](https://github.com/paranext/paranext-core/tree/main/lib/papi-components) folder. You can also see generated documentation of these components [here](https://paranext.github.io/paranext-core/papi-components). The currently offered components are:
 
 ## Button
 
