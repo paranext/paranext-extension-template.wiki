@@ -37,6 +37,8 @@ This should resolve any breaking changes. Of course a number of basic operations
 * Resolving any merge conflicts
 * Running `npm i` from the root of your repo
 
+**Note:** The merge/squash commits created when updating your repo from the template are important; Git uses them to compare the files for future updates. If you edit your repo's Git history, please preserve these commits (do not squash them, for example) to avoid duplicated merge conflicts in the future.
+
 ***
 
 For more information on merging changes from one repo to the other, refer to [this StackOverflow page](https://stackoverflow.com/questions/56577184/github-pull-changes-from-a-template-repository/66948475#66948475).
