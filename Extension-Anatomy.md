@@ -420,3 +420,13 @@ return (
     </>
   );
 ```
+
+# Running Platform.Bible with your extension
+
+## Working with extensions in ZIP files
+
+To have Platform.Bible recognize your extension ZIP files, run it with the `--extensions` or `--extensionDirs` command line argument. For example:
+
+- `--extensionDirs C:\my-extensions` if you have your packaged extension ZIP files inside of the `C:\my-extensions` directory on your local computer
+- `--extensions C:\path\to\my\extension.zip` if you want to load a specific extension from a ZIP file in a known location on your local computer
+
