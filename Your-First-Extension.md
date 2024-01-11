@@ -61,10 +61,10 @@ The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so 
 
 #### Webview content
 
-First, we will create a React webview. Create a new file `src/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [PAPI components library](Extension-Anatomy#import-and-use-papi-components).
+First, we will create a React webview. Create a new file `src/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
-import { Button } from "papi-components";
+import { Button } from "platform-bible-react";
 
 globalThis.webViewComponent = function ExtensionTemplate() {
 	return (

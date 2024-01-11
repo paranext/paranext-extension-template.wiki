@@ -370,17 +370,17 @@ globalThis.webViewComponent = function ExtensionTemplate() { ... }
 
 React WebView components have a few props available to them that are provided by the application. The props available to WebView components are of type [`WebViewProps`](https://github.com/paranext/paranext-core/blob/main/lib/papi-dts/papi.d.ts#L197)
 
-### Import and Use `papi-components`
+### Import and Use `platform-bible-react` Components
 
-`papi-components` is a library that provides some React components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible. You can see more information about the PAPI components in [PAPI Docs](PAPI#papi-components).
+`platform-bible-react` is a library that provides some React hooks and components that follow the theming of Platform.Bible to help you to make your extension look and feel like the rest of Platform.Bible.
 
-To import any PAPI components use this format:
+To import any component use this format:
 
 ```typescript
 import { Component1-Name-Here,
          Component2-Name-Here,
          ...,
-} from "papi-components";
+} from "platform-bible-react";
 ```
 
 See the next section to see how to use the Button component.
