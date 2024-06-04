@@ -61,7 +61,7 @@ The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so 
 
 #### Webview content
 
-First, we will create a React webview. Create a new file `src/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+First, we will create a React webview. Create a new file `src/web-views/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
 import { Button } from "platform-bible-react";
@@ -78,14 +78,14 @@ globalThis.webViewComponent = function ExtensionTemplate() {
 };
 ```
 
-<!-- Now let's create an HTML webview. Create a new file `src/your-extension.web-view.html`.
+<!-- Now let's create an HTML webview. Create a new file `src/web-views/your-extension.web-view.html`.
 
 ```typescript
 ``` -->
 
 #### Webview styles
 
-Create a new file `src/your-extension.web-view.css` (or .scss). The code below applies to the `<div>` in our React web view.
+Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The code below applies to the `<div>` in our React web view.
 
 ```scss
 .title {
@@ -99,7 +99,7 @@ Create a new file `src/your-extension.web-view.css` (or .scss). The code below a
 
 #### Webview provider
 
-This tutorial will only walk through creating a React WebView provider. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`. First, import the definition types from `shared/data/web-view.model` and the webview provider interface from `shared/models/web-view-provider.model`. Declare an instance of the `IWebViewProvider` interface and inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+This tutorial will only walk through creating a React WebView provider. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`. First, import the definition types from `src/main.ts`. Declare an instance of the `IWebViewProvider` interface and inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
 import type {
@@ -135,7 +135,7 @@ const reactWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
+There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file. You will need to add the `context: ExcutionActivationConext` function parameter to the `activate` function declaration. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
 
 ```typescript
 import papi, { logger } from "papi-backend";
