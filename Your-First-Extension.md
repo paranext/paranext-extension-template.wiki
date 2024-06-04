@@ -135,7 +135,7 @@ const reactWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file. You will need to add the `context: ExcutionActivationConext` function parameter to the `activate` function declaration. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
+There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file, although it will need to be modified. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
 
 ```typescript
 import papi, { logger } from "papi-backend";
