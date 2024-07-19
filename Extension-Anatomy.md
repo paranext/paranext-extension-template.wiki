@@ -75,12 +75,20 @@ An extension's `manifest.json` contains information about the extension and its 
 
 ```json
 {
-	"name": "paranext-extension-template",
-	"version": "0.0.1",
-	"description": "Extension template for Paranext. Powered by webpack",
-	"author": "Paranext",
-	"license": "MIT",
-	"main": "paranext-extension-template.ts"
+  "name": "paranext-extension-template",
+  "version": "0.0.1",
+  "displayData": "assets/displayData.json",
+  "author": "Paranext",
+  "license": "MIT",
+  "main": "src/main.ts",
+  "extensionDependencies": {},
+  "elevatedPrivileges": [],
+  "types": "src/types/paranext-extension-template.d.ts",
+  "menus": "contributions/menus.json",
+  "settings": "contributions/settings.json",
+  "projectSettings": "contributions/projectSettings.json",
+  "localizedStrings": "contributions/localizedStrings.json",
+  "activationEvents": []
 }
 ```
 
@@ -96,9 +104,29 @@ Version of the extension - expected to be [semver](https://semver.org/) like `"0
 
 Note: semver may become a hard requirement in the future, so we recommend using it now.
 
+#### `displayData`
+
+Path to JSON file that contains data shown to users about this extension in the extension marketplace.
+
+#### `author`
+
+Name of the person, people, or team who wrote this extension.
+
+#### `license`
+
+[SPDX license identifier](https://spdx.org/licenses/) that represents the type of license that covers this extension.
+
 #### `main`
 
 Path to the JavaScript file to run in the extension host. Relative to the extension's root folder. Must be specified or null if the extension has no JavaScript to run. The extension template has webpack installed with it. Webpack is [configured](https://github.com/paranext/paranext-extension-template/blob/cf799ec85fc0f2115f6672a99e766e04dae94cb4/webpack/webpack.config.main.ts#L43) to take your `main.ts` file and transform it into the appropriately-named final extension file in the `dist` folder. That's the file that the `manifest.json` is pointing to.
+
+#### `extensionDependencies`
+
+Object whose keys are the names of other extensions this extension depends on. The values of the keys provide the version requirements for the extension.
+
+#### `elevatedPrivileges`
+
+List of strings representing special permissions required by this extension. For each permission required, an object will be provided in the `ExecutionActivationContext` object passed into the extension in the `activate` function.
 
 ### `types`
 
@@ -111,6 +139,24 @@ If not provided, Platform.Bible will look in the following locations:
 3. `index.d.ts`
 
 See [Extension Anatomy - Type Declaration Files](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#type-declaration-files-dts) for more information about extension type declaration files.
+
+#### `menus`
+
+Path to the JSON file containing data about menus that should be added to the application for this extension.
+
+#### `settings`
+
+Path to the JSON file containing data about settings that should be added to the application for this extension.
+
+#### `projectSettings`
+
+Path to the JSON file containing data about settings that should be added for this extension to all projects that are opened by the application.
+
+#### `localizedStrings`
+
+Path to the JSON file containing localization strings used by the application.
+
+Note that an extension could contain only localization data if it was just trying to provide localized UI information for users who want to use Platform.Bible in a language other than English. This includes, but is not limited to, UI elements like labels, buttons, menu items, and dialogs.
 
 ## `package.json`
 
