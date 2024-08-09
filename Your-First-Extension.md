@@ -16,11 +16,7 @@ As you develop your extension and to understand what some of the capabilities of
 
 The `paranext-extension-template` contains only the parts necessary to run the extension, this section will describe the minimal parts. You can see [Extension Anatomy](Extension-Anatomy) for a full description of the parts that make up an extension.
 
-The three main directories are:
-
-### /public
-
-Inside of `/public` is the [`manifest.json`](Extension-Anatomy#extension-manifest). This is where you will declare details of your extension like name, description, version, and more. The contents of this folder are copied directly into the extension's build folder.
+The main directories are:
 
 ### /src
 
