@@ -4,9 +4,8 @@ In this section, you will learn more about specific parts of the extension and h
 
 ```
 /paranext-extension-template
-  /public
-    /assets
-    manifest.json
+  /assets
+  /contributions
   /src
     /types
       paranext-extension-template.d.ts
@@ -17,9 +16,13 @@ In this section, you will learn more about specific parts of the extension and h
   package.json
 ```
 
-## `/public`
+## `/assets`
 
-The `public` folder contains static files that are transferred to the build folder (`dist`). Included here are the files that define the extension manifest (described below) and a folder for assets.
+The `assets` folder contains static asset files (js, css, images, etc.) that need to be accessible for the extension to work correctly when deployed in Platform.Bible. This includes minimally a json file (referenced in the `displayData` key in the manifest.json file) with information that will be shown in the extension marketplace.
+
+## `/contributions`
+
+The `contributions` folder contains files of various predetermined types (reference din the manifest.json file) that indicate menus items, settings, localized strings, etc. that this extension contributes. _More details (or a link to a full explanation) needed here._
 
 ## `/src`
 
@@ -61,7 +64,7 @@ When Platform.Bible is running in development, each installed extension's type d
 
 ## `/webpack`
 
-The `webpack` folder contains all the files to configure web pack for your extension.
+The `webpack` folder contains all the files to configure webpack for your extension.
 
 # Extension Manifest
 
