@@ -41,7 +41,7 @@ The first step is to replace the details of `paranext-extension-template` with y
 - `package.json`
 - `public/manifest.json`
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
-- `webpack/webpack.config.main.ts`
+- `src/main.ts` (see below starting with [Webview provider](#webviewProviderHeading) section)
 
 #### Search and replace:
 
@@ -93,9 +93,11 @@ Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The co
 }
 ```
 
-#### Webview provider
+#### <a name="webviewProviderHeading"></a>Webview provider
 
-This tutorial will only walk through creating a React WebView provider. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`. First, import the definition types from `src/main.ts`. Declare an instance of the `IWebViewProvider` interface and inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+In this section and the follow one, you will fill out the contents of `src/main.ts`. This tutorial will walk through creating a React WebView provider only. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`.
+
+First, import the web view definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
 import type {
@@ -131,7 +133,7 @@ const reactWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-There are two new imports- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file, although it will need to be modified. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
+There are two new imports to add- the PAPI backend service, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file, although it will need to be modified. Inside we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
 
 ```typescript
 import papi, { logger } from "papi-backend";
