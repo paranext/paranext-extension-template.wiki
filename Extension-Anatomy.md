@@ -22,7 +22,7 @@ The `assets` folder contains static asset files (js, css, images, etc.) that nee
 
 ## `/contributions`
 
-The `contributions` folder contains files of various predetermined types (reference din the manifest.json file) that indicate menus items, settings, localized strings, etc. that this extension contributes. _More details (or a link to a full explanation) needed here._
+The `contributions` folder contains files of various predetermined types (referenced in the manifest.json file) that indicate menus items, settings, localized strings, etc. that this extension contributes. _More details (or a link to a full explanation) needed here._
 
 ## `/src`
 
