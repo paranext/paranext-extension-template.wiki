@@ -18,11 +18,11 @@ In this section, you will learn more about specific parts of the extension and h
 
 ## `/assets`
 
-The `assets` folder contains static asset files (js, css, images, etc.) that need to be accessible for the extension to work correctly when deployed in Platform.Bible. This includes minimally a json file (referenced in the `displayData` key in the manifest.json file) with information that will be shown in the extension marketplace.
+The `assets` folder contains static asset files (js, css, images, etc.) that need to be accessible for the extension to work correctly when deployed in Platform.Bible. This includes minimally a json file (referenced in the `displayData` key in the `manifest.json` file) with information that will be shown in the extension marketplace.
 
 ## `/contributions`
 
-The `contributions` folder contains files of various predetermined types (referenced in the manifest.json file) that indicate menus items, settings, localized strings, etc. that this extension contributes. _More details (or a link to a full explanation) needed here._
+The `contributions` folder contains files of various predetermined types (referenced in the `manifest.json`n file) that indicate menus items, settings, localized strings, etc. that this extension contributes. [More details](Contributions).
 
 ## `/src`
 
