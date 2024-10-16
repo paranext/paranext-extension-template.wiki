@@ -12,13 +12,13 @@ To run an extension against a release build of the software, put it in:
 # On Windows, replace `~` with `%USERPROFILE%`
 ```
 
-Alternatively for repos from the extension template, you can specify a path or paths to an extension while running the app using 
+Alternatively for repos from the extension template, you can specify a path or paths to an extension while running the app by specifying the following command-line arguments:
 
   ```
   --extensions pathToExtension1 pathToExtension2 ...
   ```
 
-Or for repos from the multi extension template, you can specify a path or paths to a directory in which each file or directory is an extension using
+Or for repos from the multi extension template, you can specify a path or paths to a directory in which each file or directory is an extension by specifying the following command-line arguments:
  
   ```
   --extensionDirs pathToExtensionDir1 pathToExtensionDir2 ...
