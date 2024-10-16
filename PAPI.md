@@ -1,4 +1,4 @@
-Platform.Bible API (PAPI) is a set of TypeScript APIs that you can use in your extension.
+**Platform API (PAPI)** is a set of TypeScript APIs that you can use in your extension.
 
 Each workspace contains a set of functions and variables provided to extensions for communicating across the PAPI and performing various tasks.
 
