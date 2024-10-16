@@ -1,4 +1,28 @@
-This page assumes you have already created your extension. If not, head over to [[Your First Extension|Your-First-Extension]].
+> [!NOTE]
+> This page assumes you have already created your extension. If not, head over to [[Your First Extension|Your-First-Extension]].
+
+
+## Running your extension in an app
+To run an extension against a release build of the software, put it in:
+
+```
+~/.platform.bible/installed-extensions     # Platform
+~/.paratext-10-studio/installed-extensions # Paratext 10 Studio
+
+# On Windows, replace `~` with `%USERPROFILE%`
+```
+
+Alternatively for repos from the extension template, you can specify a path or paths to an extension while running the app using 
+
+  ```
+  --extensions pathToExtension1 pathToExtension2 ...
+  ```
+
+Or for repos from the multi extension template, you can specify a path or paths to a directory in which each file or directory is an extension using
+ 
+  ```
+  --extensionDirs pathToExtensionDir1 pathToExtensionDir2 ...
+  ``` 
 
 ## Debug the Backend
 
