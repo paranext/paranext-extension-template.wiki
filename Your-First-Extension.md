@@ -525,3 +525,7 @@ return (
 ```
 
 `npm start` and now we are collecting and displaying data from a provider in the webview.
+
+
+## Further Reading
+* [[Debugging Your Extension in the Production Application]]
