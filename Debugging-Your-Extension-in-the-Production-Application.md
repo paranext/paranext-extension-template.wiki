@@ -1,5 +1,5 @@
 > [!NOTE]
-> This page assumes you have already created your extension. If not, head over to [[Your First Extension|Your-First-Extension]].
+> This page assumes you have already created [[Your First Extension]].
 
 
 ## Running your extension in an app
