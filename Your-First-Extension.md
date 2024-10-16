@@ -1,5 +1,5 @@
-NOTE: This page is still under construction. The ['paranext-extension-template-hello-world' Wiki page](https://github.com/paranext/paranext-extension-template-hello-world/wiki/Your-First-Extension-%E2%80%90-An-Easy-Start) contains complete and helpful documentation.
-
+> [!WARNING]
+> **Under construction**. Read [Your First Extension ‐ An Easy Start](https://github.com/paranext/paranext-extension-template-hello-world/wiki/Your-First-Extension-%E2%80%90-An-Easy-Start) (`repo:hello-world`) for more complete and helpful documentation.
 ---
 
 ## Introduction
