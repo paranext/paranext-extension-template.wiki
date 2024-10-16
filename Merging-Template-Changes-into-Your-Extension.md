@@ -1,5 +1,5 @@
 ## Why merge?
-As explained on the [`Your First Extension` wiki page](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension), the best-supported and easiest way to create an extension is to use the [`paranext-extension-template` repo](https://github.com/paranext/paranext-extension-template).
+As explained in [[Your First Extension]], the best-supported and easiest way to create an extension is to use the [`paranext-extension-template`](https://github.com/paranext/paranext-extension-template) repo.
 
 Merging the `paranext-extension-template` repo into your extension's repo allows you to receive the latest updates and improvements to `paranext-extension-template` in your extension.
 
