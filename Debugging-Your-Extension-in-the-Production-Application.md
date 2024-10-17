@@ -19,11 +19,7 @@ Alternatively for repos made with the extension template, you can specify paths 
   RUN-APP --extensionDirs PATH-TO-DIR-1 PATH-TO-DIR-1 ...            # to directories containing extensions
   ```
 to whatever command `RUN-APP` you'd usually use to run Platform or Paratext Studio.
-
  
-  ```
-
-  ``` 
 
 ## Debug the Backend
 
