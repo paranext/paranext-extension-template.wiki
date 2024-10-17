@@ -12,16 +12,17 @@ To run an extension against a release build of the software, put it in:
 # On Windows, replace `~` with `%USERPROFILE%`
 ```
 
-Alternatively for repos from the extension template, you can specify a path or paths to an extension while running the app by specifying the following command-line arguments:
+Alternatively for repos made with the extension template, you can specify paths to extensions by appending arguments
 
   ```
-  --extensions pathToExtension1 pathToExtension2 ...
+  RUN-APP --extensions PATH-TO-EXTENSION-1 PATH-TO-EXTENSION-2 ...   # to specific extensions
+  RUN-APP --extensionDirs PATH-TO-DIR-1 PATH-TO-DIR-1 ...            # to directories containing extensions
   ```
+to whatever command `RUN-APP` you'd usually use to run Platform or Paratext Studio.
 
-Or for repos from the multi extension template, you can specify a path or paths to a directory in which each file or directory is an extension by specifying the following command-line arguments:
  
   ```
-  --extensionDirs pathToExtensionDir1 pathToExtensionDir2 ...
+
   ``` 
 
 ## Debug the Backend
