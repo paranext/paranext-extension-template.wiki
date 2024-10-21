@@ -485,19 +485,19 @@ Note: Tailwind CSS makes applying theme colors much easier. If you plan to use T
 
 ### Tailwind CSS in Web Views
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, simply import your extension's `./src/tailwind.scss` file into your web view's style `.scss` file:
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, simply import your extension's `./src/tailwind.css` file into your web view's style `.scss` file (note that you should not add the `.css` extension when importing local CSS files into `.scss` files):
 
 ```scss
-@import './path/to/src/tailwind.scss';
+@import './path/to/src/tailwind';
 ```
 
 For example, if your web view style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your web view:
 
 ```scss
-@import '../tailwind.scss';
+@import '../tailwind';
 ```
 
-Adding this import to your WebView's styles enables Tailwind CSS in the WebView. This means you can use Tailwind CSS like you would in any other frontend project.
+Adding this import to your WebView's styles enables Tailwind CSS in the WebView. This means you can use Tailwind CSS like you would in any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
 
 #### Tailwind CSS configuration notes
 
