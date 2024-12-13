@@ -38,4 +38,4 @@ _Add details here._
 
 # Localized Strings
 
-_Add details here._
+In order to add localizations, you will need to create a localizedStrings.json file inside of your contributions folder. The json schema for that file is described in (insert link). Basically, the localizations are grouped by language in objects that are named by their BCP 47 two letter code. The guidelines for creating keys for localized strings is described in the [code style guide](https://github.com/paranext/paranext/wiki/Code-Style-Guide#localized-strings-guidelines).
