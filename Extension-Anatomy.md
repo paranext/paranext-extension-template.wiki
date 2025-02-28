@@ -193,7 +193,7 @@ The extension entry file holds the “back-end” of your extension. One of the 
 
 The extension entry file is limited by Platform.Bible in a few important ways:
 
-- The `require` function is monkey-patched to serve only [a few specific modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/extension-host/services/extension.service.ts#L401). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack.
+- The `require` function is monkey-patched to serve only [a few specific modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/extension-host/services/extension.service.ts#L401). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack. See [Module import restrictions](https://github.com/paranext/paranext/wiki/Module-import-restrictions) for more information.
 - Static and dynamic imports are forbidden, so you cannot use ES Modules. You can use a bundler like webpack to transpile ES Module code to CommonJS to use `require`.
   - Note: Dynamic imports currently work, but [they _will_ be removed soon](https://github.com/paranext/paranext-core/issues/641). Do not use them, or your extension will break.
 
@@ -371,7 +371,7 @@ WebView files are limited by Platform.Bible in a few important ways:
 
 - WebView iframes' [Content Security Policy](https://github.com/paranext/paranext/wiki/Content-Security-Policy-Design) is fairly strict to attempt to prevent unintended code execution.
 - WebView iframes' sandbox includes `allow-same-origin` and `allow-scripts` at most.
-- The `require` function is added as a global variable to serve [a few modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/renderer/global-this.model.ts#L30). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack.
+- The `require` function is added as a global variable to serve [a few modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/renderer/global-this.model.ts#L30). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack. See [Module import restrictions](https://github.com/paranext/paranext/wiki/Module-import-restrictions) for more information.
 - Static and dynamic imports are _not_ monkey-patched to match the functionality of `require`, so you practically cannot use ES Modules. You can use a bundler like webpack to transpile ES Module code to CommonJS to use `require`.
 
 ## Import and use PAPI hooks
