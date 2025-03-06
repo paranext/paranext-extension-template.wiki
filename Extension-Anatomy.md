@@ -32,9 +32,9 @@ The `src` folder contains source code for the extension. Included here are the m
 
 Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
-If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the extension name or the extension's type declaration file name if the type declaration file is named the extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
+If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the kebab-case version of the extension name or the extension's type declaration file name if the type declaration file is named the kebab-case extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
 
-For example, if an extension is named `my-extension`, its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
+For example, if an extension is named `myExtension` (according to the `manifest.json`'s `name` field), its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
 
 ```typescript
 // In `my-extension-v2.d.ts`
@@ -44,13 +44,13 @@ declare module 'my-extension-v2' {
 }
 ```
 
-Another extension could use types shared from `my-extension` by importing from `my-extension-v2` as in the following:
+Another extension could use types shared from `myExtension` by importing from `my-extension-v2` as in the following:
 
 ```typescript
 import type { MySharedType } from 'my-extension-v2';
 ```
 
-However, if `my-extension`'s declaration file is named `index.d.ts` or some other name that does not start with `my-extension`, its module must be named `my-extension`:
+However, if `myExtension`'s declaration file is named `index.d.ts` or some other name that does not start with `my-extension`, its module must be named `my-extension`:
 
 ```typescript
 // In `index.d.ts` for `my-extension`
