@@ -32,7 +32,7 @@ The `src` folder contains source code for the extension. Included here are the m
 
 Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
-If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the kebab-case version of the extension name or the extension's type declaration file name if the type declaration file is named the kebab-case extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
+If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name or the extension's type declaration file name if the type declaration file is named the `kebab-case` extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
 
 For example, if an extension is named `myExtension` (according to the `manifest.json`'s `name` field), its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
 
@@ -78,7 +78,7 @@ An extension's `manifest.json` contains information about the extension and its 
 
 ```json
 {
-  "name": "paranext-extension-template",
+  "name": "paranextExtensionTemplate",
   "version": "0.0.1",
   "displayData": "assets/displayData.json",
   "author": "Paranext",
@@ -99,7 +99,7 @@ An extension's `manifest.json` contains information about the extension and its 
 
 #### `name`
 
-Name of the extension
+Name of the extension ([`lowerCamelCase`](https://developer.mozilla.org/en-US/docs/Glossary/Camel_case))
 
 #### `version`
 
@@ -137,8 +137,8 @@ Path to the TypeScript type declaration file that describes this extension and i
 
 If not provided, Platform.Bible will look in the following locations:
 
-1. `<extension_name>.d.ts`
-2. `<extension_name><other_stuff>.d.ts`
+1. `<extension-name>.d.ts` ([`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name)
+2. `<extension-name><other_stuff>.d.ts` (`kebab-case` version of the extension name)
 3. `index.d.ts`
 
 See [Extension Anatomy - Type Declaration Files](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#type-declaration-files-dts) for more information about extension type declaration files.
