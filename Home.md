@@ -1,3 +1,5 @@
+# Extensions of Platform Bible
+
 This documentation is for extensions of [Platform Bible](https://platform.paratext.org/) and [Paratext Studio](https://studio.paratext.org/).
 
 For more general information, user guides, and developer guides, see the [Paranext wiki](https://github.com/paranext/paranext/wiki).
