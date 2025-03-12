@@ -8,7 +8,18 @@ Additionally, the way in which [`paranext-core`](https://github.com/paranext/par
 If breaking changes are introduced, relevant code will be updated in `paranext-extension-template` to make sure it stays functional. The easiest first step to updating your own extension's repo to make sure it continues to work with `paranext-core` is to merge the `paranext-extension-template` repo into your own extension's repo. Then you may need to make further adjustments to your extension code to make it work with `paranext-core`.
 
 ## How to merge
-Use the following commands to merge the `paranext-extension-template` repo into your extension's repo.
+
+Merging is different between the [multi-extension template](https://github.com/paranext/paranext-multi-extension-template?tab=readme-ov-file#to-update-this-repo-and-extensions-from-the-templates) and the [individual extension template](https://github.com/paranext/paranext-extension-template?tab=readme-ov-file#to-update-this-extension-from-the-template). Follow the steps corresponding to the template your repository is based on.
+
+**Note:** The merge/squash commits created when updating this repo and its extensions from the templates are important; Git uses them to compare the files for future updates. If you edit this repo's Git history, please preserve these commits (do not squash them, for example) to avoid duplicated merge conflicts in the future.
+
+### In repos based on the multi-extension template
+
+Follow the steps in the [`paranext-multi-extension-template`'s "To update this repo and extensions from the templates" section](https://github.com/paranext/paranext-multi-extension-template?tab=readme-ov-file#to-update-this-repo-and-extensions-from-the-templates) to merge changes into your multi-extension repo.
+
+### In repos based on the individual extension template
+
+Use the following commands to merge the [`paranext-extension-template`](https://github.com/paranext/paranext-extension-template?tab=readme-ov-file#to-update-this-extension-from-the-template) repo into your extension's repo.
 These commands should be run from the root of your extension's repo.
 
 1. Add the `paranext-extension-template` as a remote.
