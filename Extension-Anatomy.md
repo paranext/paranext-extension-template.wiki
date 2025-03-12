@@ -472,7 +472,7 @@ return (
 
 ## Styling Web Views
 
-Platform is mostly styled TailwindCSS using Shadcn/ui components, which we recommend for you to use to build and style your extension. You can get Shadcn/ui components packaged for Platform in `platform-bible-react` and use them as-is or append your own TailwindCSS styles. 
+Platform is mostly styled using [TailwindCSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components, which we recommend for you to use to build and style your extension. You can get shadcn/ui components packaged for Platform in `platform-bible-react` and use them as-is or append your own TailwindCSS styles. You can also include shadcn/ui components directly in your extension code, but they will not be modified to match the Platform UI.
 
 You can also style your web view by creating a `.scss` file and adding CSS or [SCSS](https://sass-lang.com/documentation/syntax/#scss) to it like you would in any other frontend project. However, importing your styles is different in Platform.Bible extensions than in typical frontend projects. See [Register Web Views](#register-web-views) for information on importing your styles into your web view.
 
@@ -485,11 +485,13 @@ Note: Tailwind CSS makes applying theme colors much easier. If you plan to use T
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
 ![image](https://github.com/user-attachments/assets/75f0962b-9fb7-41d9-a060-985cb0e2ee9c)
 
-When a web view's version of TailwindCSS or Shadcn/ui definitions differ from `platform-bible-react`, the web view's definition takes precedence. If you want to keep up-to-date with Platform's styling, you'll need to update your extension templates and `platform-bible-react` in your extension. 
+When a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, the WebView's definition takes precedence. If you want to keep up-to-date with Platform's styling, you'll need to [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you include shadcn/ui components directly in your extension code instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
+
+**\*Note**: `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
 
 ### Tailwind CSS in Web Views
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file. (Note: Omit the `.css` extension when providing paths to CSS files in `SCSS`):
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file. (Note: Omit the `.css` extension when providing paths to local CSS files in `SCSS`):
 
 ```scss
 @use './path/to/src/tailwind';
