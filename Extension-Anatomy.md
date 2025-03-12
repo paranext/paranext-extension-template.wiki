@@ -165,7 +165,9 @@ The extension entry file is limited by Platform.Bible in a few important ways:
 
 - The `require` function is monkey-patched to serve only [a few specific modules](https://github.com/paranext/paranext-core/blob/c9bcd9009bef1b1a4e1c67ead47ee385fe529710/src/extension-host/services/extension.service.ts#L401). This means you must bundle the entry file and any imported code other than the modules served by `require` together with a bundler like webpack. See [Module import restrictions](https://github.com/paranext/paranext/wiki/Module-import-restrictions) for more information.
 - Static and dynamic imports are forbidden, so you cannot use ES Modules. You can use a bundler like webpack to transpile ES Module code to CommonJS to use `require`.
-  - Note: Dynamic imports currently work, but [they _will_ be removed soon](https://github.com/paranext/paranext-core/issues/641). Do not use them, or your extension will break.
+
+> [!WARNING]
+> Dynamic imports currently work, but [they _will_ be removed soon](https://github.com/paranext/paranext-core/issues/641). Do not use them, or your extension will break.
 
 ## Extension `activate` function
 
@@ -361,7 +363,7 @@ There are a number of React hooks exposed on the PAPI that make interacting with
 
    The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI#hooks).
 
-   Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
+    (To get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.)
 
    ```typescript
    const extensionVerseDataProvider = useDataProvider(
@@ -450,7 +452,8 @@ You can also style your web view by creating a `.scss` file and adding CSS or [S
 
 Users may apply various themes (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
 
-Note: Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your web views, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
+> [!NOTE]
+> Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your web views, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
 
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
 ![image](https://github.com/user-attachments/assets/75f0962b-9fb7-41d9-a060-985cb0e2ee9c)
@@ -461,12 +464,14 @@ When a WebView's version of TailwindCSS definitions differ from the definitions 
 
 ### Tailwind CSS in Web Views
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file. (Note: Omit the `.css` extension when providing paths to local CSS files in `SCSS`):
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file.
 
-```scss
-@use './path/to/src/tailwind';
-```
-
+> [!WARNING]
+> Omit the `.css` extension when providing paths to local CSS files in `SCSS`.
+> ```scss
+> @use './path/to/src/tailwind';
+> ```
+> 
 For example, if your web view style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your web view:
 
 ```scss
