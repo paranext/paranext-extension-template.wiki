@@ -1,4 +1,4 @@
-# Extensions of Platform Bible
+## Extensions of Platform Bible
 
 This documentation is for extensions of [Platform Bible](https://platform.paratext.org/) and [Paratext Studio](https://studio.paratext.org/).
 
