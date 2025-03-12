@@ -460,7 +460,8 @@ Users may apply various themes (e.g. dark or light theme) in Platform.Bible. In 
 
 When a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, the WebView's definition takes precedence. If you want to keep up-to-date with Platform's styling, you'll need to [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you include shadcn/ui components directly in your extension code instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
 
-**\*Note**: `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
+> [!NOTE]
+> `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
 
 ### Tailwind CSS in Web Views
 
