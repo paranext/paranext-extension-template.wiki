@@ -1,7 +1,10 @@
 # As an extension developer, how do I ...
 
+***
+
+### Create a new process
 <details>
-<summary>Create a new process</summary>
+<summary><i>Click here for details</i></summary>
 
 1. Modify your [`manifest.json`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson) file to add `createProcess` to the `elevatedPrivileges` array.
 
@@ -25,4 +28,14 @@
 **Note: Any process directly created using `elevatedPrivileges.createProcess` will be terminated when the application closes. If you create any additional processes from within these process, those "second level processes" will not be automatically terminated.**
 </details>
 
-Are there other things you would like to see in this list? Feel free to [create a new issue](https://github.com/paranext/paranext-extension-template/issues) and describe what you think would be helpful!
+***
+
+### Add a new setting
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
+*Are there other things you would like to see in this list? Feel free to [create a new issue](https://github.com/paranext/paranext-extension-template/issues) and describe what you think would be helpful!*
