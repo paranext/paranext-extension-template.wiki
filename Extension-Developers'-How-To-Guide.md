@@ -2,7 +2,39 @@
 
 ***
 
-### Create a new process
+### Add a new application setting
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
+### Add a new project setting
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
+### Localize strings to another language in the application UI
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
+### Add menu items to the application
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
+### Launch a new process
 <details>
 <summary><i>Click here for details</i></summary>
 
@@ -32,7 +64,7 @@
 
 ***
 
-### Add a new setting
+### Manage other extensions in the application
 <details>
 <summary><i>Click here for details</i></summary>
 1. TBD
