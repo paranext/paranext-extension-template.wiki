@@ -18,7 +18,7 @@
     export async function activate(context: ExecutionActivationContext) {
     ```
 
-3. Update your `activate` function to call [`fork`](https://nodejs.org/api/child_process.html#child_processforkmodulepath-args-options) or [`spawn`](https://nodejs.org/api/child_process.html#child_processspawncommand-args-options). Note that if `createProcess` is not included in your `manifest.json` file, then `context.elevatedPrivileges.createProcess` will be `undefined`.
+3. Update your `activate` function to call [`fork`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_create-process-privilege.model.PlatformFork.html) or [`spawn`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_create-process-privilege.model.PlatformSpawn.html). Note that if `createProcess` is not included in your `manifest.json` file, then `context.elevatedPrivileges.createProcess` will be `undefined`.
 
     ```ts
     if (context.elevatedPrivileges.createProcess)
@@ -26,6 +26,8 @@
     ```
 
 **Note: Any process directly created using `elevatedPrivileges.createProcess` will be terminated when the application closes. If you create any additional processes from within these process, those "second level processes" will not be automatically terminated.**
+
+**Note: Remember that the application runs on Windows, macOS, and Linux. If you need to differentiate what you run based on OS, you can use [`createProcess.osData`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_create-process-privilege.model.OperatingSystemData.html) to determine which OS you are running on.**
 </details>
 
 ***
