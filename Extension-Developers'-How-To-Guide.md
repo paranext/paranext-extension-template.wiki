@@ -34,6 +34,14 @@
 
 ***
 
+### Add a new type of data to the application
+<details>
+<summary><i>Click here for details</i></summary>
+1. TBD
+</details>
+
+***
+
 ### Launch a new process
 <details>
 <summary><i>Click here for details</i></summary>
