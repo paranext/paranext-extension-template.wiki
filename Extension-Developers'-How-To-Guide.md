@@ -41,7 +41,7 @@
     }
     ```
 
-**NOTE: Localized strings are all part of a global namespace in the application. If you provide a localization value for a given `LocalizeKey`, that localization value will be used everywhere in the application that uses the same `LocalizeKey`. It doesn't matter what code (e.g., the core platform, your extension, a different extension, etc.) is displaying the string.
+**NOTE: Localized strings are all part of a global namespace in the application. If you provide a localization value for a given `LocalizeKey`, that localization value will be used everywhere in the application that uses the same `LocalizeKey`. It doesn't matter what code (e.g., the core platform, your extension, a different extension, etc.) is displaying the string.**
 </details>
 
 ***
