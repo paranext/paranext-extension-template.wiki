@@ -40,7 +40,7 @@
     }
     ```
 
-3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#Localize strings to another language in the application UI) for more information.
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information.
 </details>
 
 ***
