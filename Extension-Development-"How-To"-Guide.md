@@ -74,7 +74,7 @@
     }
     ```
 
-    For example, the following could be the data for a setting called "colorScheme" in an extension named "myExtension":
+    For example, the following could be the data for a project setting called "specialFeatureEnabled" in an extension named "myExtension":
     ```json
     {
       "label": "%myExtension_project_setting_group_name%",
