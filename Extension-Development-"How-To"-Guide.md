@@ -5,7 +5,41 @@
 ### Add a new application setting
 <details>
 <summary><i>Click here for details</i></summary>
-1. TBD
+
+1. Locate the settings contribution file for your extension. This is identified by the [`settings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`settings.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+
+2. Add an object for each setting that you want to add. Here is the general format to use:
+
+    ```json
+    {
+      "label": "%localizeKey_for_settings_group_name_to_display_in_settings_ui%",
+      "description": "%localizeKey_for_settings_group_description_to_display_in_settings_ui%",
+      "properties": {
+        "<my extension name>.<my setting name>": {
+          "label": "%localizeKey_for_setting_name_to_display_in_settings_ui%",
+          "description": "%localizeKey_for_setting_description_to_display_in_settings_ui%",
+          "default": <default value for this setting>
+          "derivesFrom": <optional name of other setting that will be used as the starting value of this setting the first time it is loaded>
+        }
+      }
+    }
+    ```
+
+    For example, this might be:
+    ```json
+    {
+      "label": "%myExtension_setting_group_name%",
+      "description": "%myExtension_setting_group_description%",
+      "properties": {
+        "myExtension.colorScheme": {
+          "label": "%myExtension_setting_color_scheme%",
+          "description": "%myExtension_setting_color_scheme_user_description%",
+          "default": "standard"
+        }
+      }
+    }
+    ```
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and description from your `settings.json` file. See [the How To about localizing strings](#Localize strings to another language in the application UI) for more information.
 </details>
 
 ***
@@ -24,9 +58,9 @@
 
 1. Select the target locale for localizing values. The locale will need to be identified as a [BCP 47 language tag](https://en.wikipedia.org/wiki/IETF_language_tag). Normally a 2 letter language code (e.g., `pt` for Portuguese) would be a good choice. However, if you are trying to localize for a particular language variant that could meaningfully different between members of the same language community, you might want to be more specific (e.g., `pt-BR` for Brazilian Portuguese).
 
-2. Identify the `LocalizeKey` values that you want to localize. These will all be of the form `%_____%`. That is, they all start and end with a percentage sign (`%`). Values from the core platform will mostly be defined in the [`en.json` file in `paranext-core`](https://github.com/paranext/paranext-core/blob/main/assets/localization/en.json).
+2. Identify the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values that you want to localize. These will all be of the form `%_____%`. That is, they all start and end with a percentage sign (`%`). Values from the core platform will mostly be defined in the [`en.json` file in `paranext-core`](https://github.com/paranext/paranext-core/blob/main/assets/localization/en.json).
 
-3. Locate the localized string contribution file for your extension. This is identified by the [`localizedStrings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically it is `localizedStrings.json` in your `contributions` folder.
+3. Locate the localized string contribution file for your extension. This is identified by the [`localizedStrings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is `localizedStrings.json` in your `contributions` folder.
 
 4. Create a section in the `localizedStrings` file for your selected locale. Enter the localized values. For example:
 
@@ -41,7 +75,7 @@
     }
     ```
 
-**NOTE: Localized strings are all part of a global namespace in the application. If you provide a localization value for a given `LocalizeKey`, that localization value will be used everywhere in the application that uses the same `LocalizeKey`. It doesn't matter what code (e.g., the core platform, your extension, a different extension, etc.) is displaying the string.**
+**NOTE: Localized strings are all part of a global namespace in the application. If you provide a localization value for a given [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html), that localization value will be used everywhere in the application that uses the same [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html). It doesn't matter what code (e.g., the core platform, your extension, a different extension, etc.) is displaying the string.**
 </details>
 
 ***
@@ -85,7 +119,7 @@
       context.elevatedPrivileges.createProcess.spawn(context.executionToken, 'commandToRun', ['arg1', 'arg2'], { stdio: ['pipe', 'pipe', 'pipe'] });
     ```
 
-**Note: Any process directly created using `elevatedPrivileges.createProcess` will be terminated when the application closes. If you create any additional processes from within these process, those "second level processes" will not be automatically terminated.**
+**Note: Any process directly created using `elevatedPrivileges.createProcess` will be terminated when the application closes. If you create any additional processes from within these processes, those "second level processes" will not be automatically terminated.**
 
 **Note: Remember that the application runs on Windows, macOS, and Linux. If you need to differentiate what you run based on OS, you can use [`createProcess.osData`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_create-process-privilege.model.OperatingSystemData.html) to determine which OS you are running on.**
 </details>
