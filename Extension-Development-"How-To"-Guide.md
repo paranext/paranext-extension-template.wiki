@@ -18,7 +18,7 @@
         "<my extension name>.<my setting name>": {
           "label": "%localizeKey_for_setting_name_to_display_in_settings_ui%",
           "description": "%localizeKey_for_setting_description_to_display_in_settings_ui%",
-          "default": <default value for this setting>
+          "default": <default value for this setting>,
           "derivesFrom": <optional name of other setting that will be used as the starting value of this setting the first time it is loaded>
         }
       }
@@ -40,7 +40,10 @@
     }
     ```
 
-3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information.
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
+
+**NOTE: Settings apply to your extension regardless of what project a user has open. If you want a different value to be configurable on a per project basis, use a [project setting](#add-a-new-project-setting) instead.**
+
 </details>
 
 ***
@@ -48,7 +51,55 @@
 ### Add a new project setting
 <details>
 <summary><i>Click here for details</i></summary>
-1. TBD
+
+1. Locate the project settings contribution file for your extension. This is identified by the [`projectSettings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`projectSettings.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+
+2. Add an object into the array for each project setting that you want to add. Here is the general format to use:
+
+    ```json
+    {
+      "label": "%localizeKey_for_project_settings_group_name_to_display_in_settings_ui%",
+      "description": "%localizeKey_for_project_settings_group_description_to_display_in_settings_ui%",
+      "properties": {
+        "<my extension name>.<my setting name>": {
+          "label": "%localizeKey_for_project_setting_name_to_display_in_settings_ui%",
+          "description": "%localizeKey_for_project_setting_description_to_display_in_settings_ui%",
+          "default": <default value for this setting>,
+          "includeProjectInterfaces": <optional regular expressions identifying which projects this setting applies to>,
+          "excludeProjectInterfaces": <optional regular expressions identifying which projects this setting does not apply to>,
+          "includePdpFactoryIds": <optional regular expressions identifying which projects this setting applies to>,
+          "excludePdpFactoryIds": <optional regular expressions identifying which projects this setting does not apply to>
+        }
+      }
+    }
+    ```
+
+    For example, the following could be the data for a setting called "colorScheme" in an extension named "myExtension":
+    ```json
+    {
+      "label": "%myExtension_project_setting_group_name%",
+      "description": "%myExtension_project_setting_group_description%",
+      "properties": {
+        "myExtension.specialFeatureEnabled": {
+          "label": "%myExtension_project_setting_special_feature%",
+          "description": "%myExtension_project_setting_special_feature_user_description%",
+          "default": false,
+          "includeProjectInterfaces": ["Paratext", "Scripture"]
+        }
+      }
+    }
+    ```
+
+    Here is more information about:
+    - [`includeProjectInterfaces`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#includeprojectinterfaces)
+    - [`excludeProjectInterfaces`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#excludeprojectinterfaces)
+    - [`includePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#includepdpfactoryids)
+    - [`excludePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#excludepdpfactoryids)
+
+    Using `includePdpFactoryIds`, `excludePdpFactoryIds`, and `excludeProjectInterfaces` values is advanced and not necessary in many cases. If you are working with [custom project types you created](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.ProjectDataProviderInterfaces.html), then you will need to understand these in more detail. If you are only intending to have settings for scripture projects, using these is probably not important.
+ 
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `projectSettings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
+
 </details>
 
 ***
