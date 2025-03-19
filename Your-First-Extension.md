@@ -2,12 +2,6 @@
 
 This template is designed to help you create Platform.Bible extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
 
-The template is actively maintained to reflect ongoing changes in Platform.Bible. Not only can you use it as a starting point for your extensions, which you can configure freely, but you can also [merge](Merging-Template-Changes-into-Your-Extension) future updates from the template into your extensions.
-
-As you develop your extension, you will probably frequently refer to the [Platform API Documentation](https://paranext.github.io/paranext-core/) to see React components and utilities available to use in your extentions and to better understand the capabilities of extensions.
-
-Additionally, [this recorded presentation](https://drive.google.com/file/d/17CM4PlL_OikCP1lvBlAp01nDoAJnPoYw/view) from the Paratext Summit in September 2023 provides an overview of building extensions. (Note that some details will change as development progresses.)
-
 ## Template Contents
 
 The `paranext-extension-template` includes only the essential components needed to run an extension. This section describes these minimal parts. For a full breakdown of an extension's structure, see [Extension Anatomy](Extension-Anatomy).
@@ -26,11 +20,21 @@ The types file declares a module that can be populated with type declarations de
 
 The `/webpack` directory contains the Webpack configuration files. The only modifications required in this directory are in `webpack.config.main.ts`, which is described in the next section.
 
+## Prerequisites - getting your environment set up
+
+Before you begin to follow the steps to create a "Hello World" extension, if you have not already done so, do the following:
+
+1. Follow the [`To install`](https://github.com/paranext/paranext-extension-template#to-install) instructions to set up an environment in which you will be able to build and run this Hello World extension inside Platform.Bible.	
+
+2. Navigate to the [paranext-extension-template repo](https://github.com/paranext/paranext-extension-template).
+
+3. Select the “Use this template” option. It will ask you to create a new repo for your extension.
+
+4. Clone your extension repo into the same parent directory as paranext-core. (This means you will not have to reconfigure paths to paranext-core.)
+
 ## Creating a "Hello World" Extension
 
 In this section, we will guide you through the steps to transform this extension template into a "Hello World" extension.
-
-Before you begin to follow these steps, if you have not already done so, follow the [`To install`](https://github.com/paranext/paranext-extension-template#to-install) instructions to set up an environment in which you will be able to build and run this Hello World extension inside Platform.Bible.
 
 ### Details
 
@@ -137,7 +141,9 @@ const reactWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-There are three new imports to add- the PAPI backend service, the PAPI logger, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function which should already exist inside the `src/main.ts` file, although it will need to be modified. Inside `activate()` we use the webview provider service on the PAPI to register the provider we just created with the type of our webview. Next we use the webview service to create or get a webview. We are using `{ existingId: "?" }` to indicate that we do not want to create a new webview if one already exists. We add the awaited promises to the list of registrations at the end, so that it doesn't hold up everything else.
+To integrate with the PAPI backend service, you'll need to add three new imports: the PAPI backend service itself, the PAPI logger, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
+
+Inside `activate()`, use the PAPI webview provider service to register the provider you’ve just created, specifying the type of webview. Then, use the webview service to either create a new webview or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new webview should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
 import papi, { logger } from "papi-backend";
@@ -529,7 +535,6 @@ return (
 ```
 
 `npm start` and now we are collecting and displaying data from a provider in the webview.
-
 
 ## Further Reading
 * [[Debugging Your Extension in the Production Application]]
