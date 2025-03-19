@@ -1,38 +1,42 @@
-> [!WARNING]
-> **Under construction**. Read [Your First Extension ‐ An Easy Start](https://github.com/paranext/paranext-extension-template-hello-world/wiki/Your-First-Extension-%E2%80%90-An-Easy-Start) (`repo:hello-world`) for more complete and helpful documentation.
----
-
 ## Introduction
 
-To help you get started with building an extension we have created this template. It is an empty shell that can you can configure freely. This page explains what the contents of the template look like, and provides instructions to turn this empty extension into a fully function 'hello world' extension.
+This template is designed to help you create Platform.Bible extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
 
-Note that besides this template there is also a [fully functional 'hello world' extension template](https://github.com/paranext/paranext-extension-template-hello-world) available for you to use, along with a [Wiki page that explains the contents of this template](https://github.com/paranext/paranext-extension-template-hello-world/wiki/Your-First-Extension-%E2%80%90-An-Easy-Start). If this is your first time building an extension, you may find it helpful to look at the 'hello world' template too.
+The template is actively maintained to reflect ongoing changes in Platform.Bible. Not only can you use it as a starting point for your extensions, which you can configure freely, but you can also [merge](Merging-Template-Changes-into-Your-Extension) future updates from the template into your extensions.
 
-Another helpful resource might be [this recording](https://drive.google.com/file/d/17CM4PlL_OikCP1lvBlAp01nDoAJnPoYw/view) of a presentation on how to build extensions that was held at the Paratext Summit in September 2023.
+As you develop your extension, you will probably frequently refer to the [Platform API Documentation](https://paranext.github.io/paranext-core/) to see React components and utilities available to use in your extentions and to better understand the capabilities of extensions.
 
-As you develop your extension and to understand what some of the capabilities of extensions are you may find this [documentation on the PAPI](https://paranext.github.io/paranext-core/) helpful.
+Additionally, [this recorded presentation](https://drive.google.com/file/d/17CM4PlL_OikCP1lvBlAp01nDoAJnPoYw/view) from the Paratext Summit in September 2023 provides an overview of building extensions. (Note that some details will change as development progresses.)
 
 ## Template Contents
 
-The `paranext-extension-template` contains only the parts necessary to run the extension, this section will describe the minimal parts. You can see [Extension Anatomy](Extension-Anatomy) for a full description of the parts that make up an extension.
+The `paranext-extension-template` includes only the essential components needed to run an extension. This section describes these minimal parts. For a full breakdown of an extension's structure, see [Extension Anatomy](Extension-Anatomy).
 
 The main directories are:
 
 ### /src
 
-`/src` contains the [main entry file](Extension-Anatomy#extension-entry-file) and a directory for types that contains the [.d.ts file](Extension-Anatomy#type-declaration-files-dts) for your extension. Inside of `main.ts` we import the PAPI backend service, and from it, the logger service to output logs to the console. Each extension must contain a main entry file, and within it `activate()` and `deactivate()` functions. In this template, these functions only include a line outputting a message to the console. The types file declares a module which can be filled with types that describe the APIs provided by the extension on the PAPI.
+`/src` contains the [main entry file](Extension-Anatomy#extension-entry-file) and a directory for types that contains the [.d.ts file](Extension-Anatomy#type-declaration-files-dts) for your extension.
+
+Inside `main.ts` the PAPI backend service is imported, and from it, the logger service to output logs to the console. Each extension must contain a main entry file with `activate()` and `deactivate()` functions. In this template, these functions simply log a message to the console.
+
+The types file declares a module that can be populated with type declarations describing the APIs your extension provides to PAPI.
 
 ### /webpack
 
-The `/webpack` directory contains the webpack configuration files. The only changes required in this directory happen in `webpack.config.main.ts`, which is described in the next section.
+The `/webpack` directory contains the Webpack configuration files. The only modifications required in this directory are in `webpack.config.main.ts`, which is described in the next section.
 
-## Turn the Minimal into hello world
+## Creating a "Hello World" Extension
 
-In this section, we will take the minimal extension template and turn it into the [hello world extension template](https://github.com/paranext/paranext-extension-template-hello-world).
+In this section, we will guide you through the steps to transform this extension template into a "Hello World" extension.
+
+Before you begin to follow these steps, if you have not already done so, follow the [`To install`](https://github.com/paranext/paranext-extension-template#to-install) instructions to set up an environment in which you will be able to build and run this Hello World extension inside Platform.Bible.
 
 ### Details
 
-The first step is to replace the details of `paranext-extension-template` with your extension's details. The list below are all the files that need to be updated. The search & replace action covers everything except the [extension manifest](Extension-Anatomy#extension-manifest) files (`package.json` and `manifest.json`) and the types file name.
+The first step in customizing the template is to replace instances of `paranext-extension-template` with your extension's details. Below is a list of all the files that need to be edited.
+
+Most of these changes can be made using a **search and replace** operation, except for the [extension manifest](Extension-Anatomy#extension-manifest) files (`package.json` and `manifest.json`), which require manual edits, as well as the types file name.
 
 #### Files to be edited:
 
@@ -41,15 +45,15 @@ The first step is to replace the details of `paranext-extension-template` with y
 - `package.json`
 - `public/manifest.json`
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
-- `src/main.ts` (see below starting with [Webview provider](#webviewProviderHeading) section)
+- `src/main.ts` (see details in the [Webview provider](#webviewProviderHeading) section below)
 
 #### Search and replace:
 
-- Search for: paranext-extension-template
-  Replace with: your-extension-name
+- **Search for:** paranext-extension-template
+  **Replace with:** hello-world
 - Next manually edit the `package.json` and `public/manifest.json`
 
-Once your details are changed save and `npm start` your extension to make sure that it still runs as expected.
+Finally, save your changes and run `npm start` to ensure the extension works as expected.
 
 ### Web Views
 
