@@ -84,7 +84,7 @@
           "label": "%myExtension_project_setting_special_feature%",
           "description": "%myExtension_project_setting_special_feature_user_description%",
           "default": false,
-          "includeProjectInterfaces": ["Paratext", "Scripture"]
+          "includeProjectInterfaces": ["Scripture"]
         }
       }
     }
@@ -96,7 +96,9 @@
     - [`includePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#includepdpfactoryids)
     - [`excludePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#excludepdpfactoryids)
 
-    Using `includePdpFactoryIds`, `excludePdpFactoryIds`, and `excludeProjectInterfaces` values is advanced and not necessary in many cases. If you are working with [custom project types you created](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.ProjectDataProviderInterfaces.html), then you will need to understand these in more detail. If you are only intending to have settings for scripture projects, using these is probably not important.
+    Normally, you will want to specify a value for `includeProjectInterfaces` if you want to limit your extension to working with `Scripture` projects. If you don't want to limit your extension, then you don't need to specify a value. Using `includePdpFactoryIds`, `excludePdpFactoryIds`, and `excludeProjectInterfaces` values is advanced and not necessary in many cases.
+
+    If you are working with [custom project types you created](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.ProjectDataProviderInterfaces.html), then you will need to understand project interfaces in more detail.
  
 3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `projectSettings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
 
