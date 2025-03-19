@@ -8,7 +8,7 @@
 
 1. Locate the settings contribution file for your extension. This is identified by the [`settings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`settings.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
 
-2. Add an object for each setting that you want to add. Here is the general format to use:
+2. Add an object into the array for each setting that you want to add. Here is the general format to use:
 
     ```json
     {
@@ -25,7 +25,7 @@
     }
     ```
 
-    For example, this might be:
+    For example, the following could be the data for a setting called "colorScheme" in an extension named "myExtension":
     ```json
     {
       "label": "%myExtension_setting_group_name%",
@@ -39,7 +39,8 @@
       }
     }
     ```
-3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and description from your `settings.json` file. See [the How To about localizing strings](#Localize strings to another language in the application UI) for more information.
+
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#Localize strings to another language in the application UI) for more information.
 </details>
 
 ***
