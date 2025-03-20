@@ -90,13 +90,13 @@
     }
     ```
 
+    If you want to limit your extension to working with `Scripture` projects, you will want to specify that as a value for `includeProjectInterfaces`. If you don't want to limit your extension to particular types of projects, then you don't need to specify a value. Using `includePdpFactoryIds`, `excludePdpFactoryIds`, and `excludeProjectInterfaces` values is advanced and not necessary in most cases.
+
     Here is more information about:
     - [`includeProjectInterfaces`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#includeprojectinterfaces)
     - [`excludeProjectInterfaces`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#excludeprojectinterfaces)
     - [`includePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#includepdpfactoryids)
     - [`excludePdpFactoryIds`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ModifierProject.html#excludepdpfactoryids)
-
-    Normally, you will want to specify a value for `includeProjectInterfaces` if you want to limit your extension to working with `Scripture` projects. If you don't want to limit your extension, then you don't need to specify a value. Using `includePdpFactoryIds`, `excludePdpFactoryIds`, and `excludeProjectInterfaces` values is advanced and not necessary in many cases.
 
     If you are working with [custom project types you created](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.ProjectDataProviderInterfaces.html), then you will need to understand project interfaces in more detail.
  
@@ -137,7 +137,34 @@
 ### Add menu items to the application
 <details>
 <summary><i>Click here for details</i></summary>
-1. TBD
+
+1. Locate the menu contribution file for your extension. This is identified by the [`menus` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`menus.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+
+2. Update the menu contribution file with the menu items you want to add.
+
+    Here is a default, empty contribution:
+    ```json
+    {
+      "mainMenu": {
+        "columns": {},
+        "groups": {},
+        "items": []
+      },
+      "defaultWebViewTopMenu": {
+        "columns": {},
+        "groups": {},
+        "items": []
+      },
+      "defaultWebViewContextMenu": {
+        "groups": {},
+        "items": []
+      },
+      "webViewMenus": {}
+    }
+    ```
+
+**TODO: UPDATE THIS SECTION ONCE WE HAVE SETTLED ON EXTENSIBILITY POINTS FOR MENUS.**
+
 </details>
 
 ***
@@ -183,7 +210,21 @@
 ### Manage other extensions in the application
 <details>
 <summary><i>Click here for details</i></summary>
-1. TBD
+
+1. Modify your [`manifest.json`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson) file to add `manageExtensions` to the `elevatedPrivileges` array.
+
+    ```json
+    "elevatedPrivileges": ["manageExtensions"],
+    ```
+
+2. Make sure you declare the `ExecutionActivationContext` parameter of your [`activate()`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#extension-activate-function) function. This should be in your `main.ts` file (or whatever other file you defined as ["main" in your `manifest.json`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template)).
+
+    ```ts
+    export async function activate(context: ExecutionActivationContext) {
+    ```
+
+3. Add code to manage extensions using [`context.elevatedPrivileges.manageExtensions` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_manage-extensions-privilege.model.ManageExtensions.html) as appropriate.
+
 </details>
 
 ***
