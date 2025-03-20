@@ -44,7 +44,7 @@
 
 4. In your extension's `d.ts` file, declare all of the settings you defined in step 2.
 
-    ```
+    ```ts
     export interface SettingTypes {
       /** Color scheme used by myExtension */
       'myExtension.colorScheme': string;
@@ -124,7 +124,7 @@
 
 4. In your extension's `d.ts` file, declare all of the settings you defined in step 2.
 
-    ```
+    ```ts
     export interface ProjectSettingTypes {
       /** Determines whether "special feature" is enabled within myExtension */
       'myExtension.specialFeatureEnabled': boolean;
