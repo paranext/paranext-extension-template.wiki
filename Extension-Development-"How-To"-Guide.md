@@ -172,7 +172,73 @@
 ### Add a new type of data to the application
 <details>
 <summary><i>Click here for details</i></summary>
-1. TBD
+
+If you want extensions (yours and others) to be able to call [`useData`](https://paranext.github.io/paranext-core/papi-dts/modules/renderer_hooks_papi-hooks_use-data.hook.html) to read/write data that your extension controls, you need to create a [`DataProvider`](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.DataProviders.html) and register it with the application when it starts up.
+
+Here is an example of how you could do this for a service in an extension named `myExtension` that defines a data type called `Footnote` that is an array of strings tied to a [`ScriptureReference`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ScriptureReference.html).
+
+1. In your extension's `d.ts` file, create a type that defines the named data types you want to expose.
+
+    ```ts
+    /**
+     * Data types for reading and writing custom footnote data
+     */
+    export type FootnoteProviderDataTypes = {
+      Footnote: DataProviderDataType<ScriptureReference, string[], string[]>;
+    };
+    ```
+
+The first generic parameter of [`DataProviderDataType`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderDataType.html) is the "selector". It is some sort of identifier for getting and setting the data in your `DataProvider`. The second generic parameter is the data type you will return via a `get` method. The third generic parameter is the data type you will accept via a `set` method. If your data provider won't allow getting or setting a particular data type, you can specify the parameter as `never`.
+
+2. In the same `d.ts` file, create a type uses the new type from the previous step with the `IDataProvider` interface and includes any documentation you want users to see.
+
+    ```ts
+    /**
+     * Service that reads and writes custom footnote data.
+     *
+     * Use the "myExtension.footnotes" data provider name to access the service.
+     */
+    export type IFootnoteEnhancementService = IDataProvider<FootnoteProviderDataTypes>;
+    ```
+
+3. In the same `d.ts` file, declare your data provider name.
+
+    ```ts
+    export interface DataProviders {
+      /** Use this to work with custom footnotes */
+      'myExtension.footnotes': IFootnoteEnhancementService;
+    }
+    ```
+
+3. Create a class that derives from [`DataProviderEngine`](https://paranext.github.io/paranext-core/papi-dts/classes/shared_models_data-provider-engine.model.DataProviderEngine.html) and implements the type from step 1. The [return values of your `set` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderUpdateInstructions.html) indicate whether subscribers need to call `get` again to refresh to the latest data.
+
+    ```ts
+    class FootnotesDataProviderEngine
+      extends DataProviderEngine<FootnoteProviderDataTypes>
+      implements IDataProviderEngine<FootnoteProviderDataTypes>
+    {
+      async getFootnotes(scriptureReference: ScriptureReference): Promise<string[]> {
+        // body of function
+      }
+
+      async setFootnotes(scriptureReference: ScriptureReference, footnotesToSave: string[]): Promise<DataProviderUpdateInstructions<FootnoteProviderDataTypes>> {
+        // body of function
+      }
+    }
+    ```
+
+4. [Register the data provider engine](https://paranext.github.io/paranext-core/papi-dts/interfaces/shared_services_data-provider.service.DataProviderService.html#registerengine) using the same name as declared in step 3.
+
+    ```ts
+    const dataProvider = await papi.dataProviders.registerEngine('myExtension.footnotes', new FootnotesDataProviderEngine());
+    ```
+
+5. Ensure that when your extension is deactivated, your data provider is disposed. This can be done easily by adding it to `context.registrations` in your [`activate()`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#extension-activate-function) function.
+
+    ```ts
+    context.registrations.add(dataProvider);
+    ```
+
 </details>
 
 ***
