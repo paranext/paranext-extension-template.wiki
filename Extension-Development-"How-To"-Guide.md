@@ -42,6 +42,26 @@
 
 3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `settings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
 
+4. In your extension's `d.ts` file, declare all of the settings you defined in step 2.
+
+    ```
+    export interface SettingTypes {
+      /** Color scheme used by myExtension */
+      'myExtension.colorScheme': string;
+    }
+    ```
+
+5. In your extension's [`activate()`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#extension-activate-function) function, [add a validator for each setting](https://paranext.github.io/paranext-core/papi-dts/interfaces/shared_services_project-settings.service-model.IProjectSettingsService.html#registervalidator) to determine whether a new value is valid. Also, add the validator to `context.registrations` so it will be removed if your extension is deactivated.
+
+    ```ts
+    const colorSchemeValidationPromise = papi.settings.registerValidator(
+      'myExtension.colorScheme',
+      async (newValue) => typeof newValue === 'string' && (newValue as string).length > 0,
+    );
+
+    context.registrations.add(await colorSchemeValidationPromise);
+    ```
+
 **NOTE: Settings apply to your extension regardless of what project a user has open. If you want a different value to be configurable on a per project basis, use a [project setting](#add-a-new-project-setting) instead.**
 
 </details>
@@ -101,6 +121,26 @@
     If you are working with [custom project types you created](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.ProjectDataProviderInterfaces.html), then you will need to understand project interfaces in more detail.
  
 3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels and descriptions from your `projectSettings.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
+
+4. In your extension's `d.ts` file, declare all of the settings you defined in step 2.
+
+    ```
+    export interface ProjectSettingTypes {
+      /** Determines whether "special feature" is enabled within myExtension */
+      'myExtension.specialFeatureEnabled': boolean;
+    }
+    ```
+
+5. In your extension's [`activate()`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#extension-activate-function) function, [add a validator for each project setting](https://paranext.github.io/paranext-core/papi-dts/interfaces/shared_services_project-settings.service-model.IProjectSettingsService.html#registervalidator) to determine whether a new value is valid. Also, add the validator to `context.registrations` so it will be removed if your extension is deactivated.
+
+    ```ts
+    const specialFeaturePromise = papi.projectSettings.registerValidator(
+      'myExtension.specialFeatureEnabled',
+      async (newValue) => typeof newValue === 'boolean',
+    );
+
+    context.registrations.add(await specialFeaturePromise);
+    ```
 
 </details>
 
@@ -188,7 +228,7 @@ Here is an example of how you could do this for a service in an extension named 
     };
     ```
 
-The first generic parameter of [`DataProviderDataType`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderDataType.html) is the "selector". It is some sort of identifier for getting and setting the data in your `DataProvider`. The second generic parameter is the data type you will return via a `get` method. The third generic parameter is the data type you will accept via a `set` method. If your data provider won't allow getting or setting a particular data type, you can specify the parameter as `never`.
+The first generic parameter of [`DataProviderDataType`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderDataType.html) is the "selector". It is some sort of identifier for indexing into the data in your `DataProvider`. The second generic parameter is the data type you will return via a `get` method. The third generic parameter is the data type you will accept via a `set` method. If your data provider won't allow getting or setting a particular data type, you can specify the parameter as `never`.
 
 2. In the same `d.ts` file, create a type uses the new type from the previous step with the `IDataProvider` interface and includes any documentation you want users to see.
 
@@ -210,7 +250,7 @@ The first generic parameter of [`DataProviderDataType`](https://paranext.github.
     }
     ```
 
-3. Create a class that derives from [`DataProviderEngine`](https://paranext.github.io/paranext-core/papi-dts/classes/shared_models_data-provider-engine.model.DataProviderEngine.html) and implements the type from step 1. The [return values of your `set` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderUpdateInstructions.html) indicate whether subscribers need to call `get` again to refresh to the latest data.
+3. Create a class that derives from [`DataProviderEngine`](https://paranext.github.io/paranext-core/papi-dts/classes/shared_models_data-provider-engine.model.DataProviderEngine.html) and implements the type from step 1. The [return values of your `set` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderUpdateInstructions.html) indicate whether subscribers need to call `get` again to refresh to the latest data. If your data provider doesn't allow `set` or `get` calls, you can throw an error in the body of the function. However, you must define a `get` and `set` call for each data type.
 
     ```ts
     class FootnotesDataProviderEngine
