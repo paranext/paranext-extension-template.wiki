@@ -6,13 +6,14 @@
 * [Your First Extension](Your-First-Extension)  
 * [Debugging Your Extension in the Production Application](Debugging-Your-Extension-in-the-Production-Application)  
 
-### Learn About Extensions  
+### Learn About Extensions
 * [Extension Anatomy](Extension-Anatomy)
     * [Contributions](Contributions)
 * [Generated API Documentation](https://paranext.github.io/paranext-core/)
 * [Merging Template Changes into Your Extension](Merging-Template-Changes-into-Your-Extension)  
 * [PAPI](PAPI)  
 * [System Architecture](System-Architecture)  
+* ["How To" Guide](Extension-Development-%22How-To%22-Guide)
 * [Troubleshooting Guide](Troubleshooting-Guide)    
 
 ### Platform.Bible APIs
