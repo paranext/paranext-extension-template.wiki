@@ -5,7 +5,7 @@
 ### Get Started  
 * [Your First Extension](Your-First-Extension)  
 * [Debugging Your Extension in the Production Application](Debugging-Your-Extension-in-the-Production-Application)  
-* ["How To" Guide](Extension-Development-%22How-To%22-Guide)
+* ["How To" Guide](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide)
 
 ### Learn About Extensions
 * [Extension Anatomy](Extension-Anatomy)
