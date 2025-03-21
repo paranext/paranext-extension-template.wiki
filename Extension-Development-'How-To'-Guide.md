@@ -187,7 +187,20 @@
 
 1. Select the target locale for localizing values. The locale will need to be identified as a [BCP 47 language tag](https://en.wikipedia.org/wiki/IETF_language_tag). Normally a 2 letter language code (e.g., `pt` for Portuguese) would be a good choice. However, if you are trying to localize for a particular language variant that could meaningfully different between members of the same language community, you might want to be more specific (e.g., `pt-BR` for Brazilian Portuguese).
 
-2. Identify the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values that you want to localize. These will all be of the form `%_____%`. That is, they all start and end with a percentage sign (`%`). Values from the core platform will mostly be defined in the [`en.json` file in `paranext-core`](https://github.com/paranext/paranext-core/blob/main/assets/localization/en.json).
+2. Identify the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values that you want to localize. These will all be of the form `%_____%`. That is, they all start and end with a percentage sign (`%`). If you are adding UI in your extension, the values will be used in your code. If you want to see all `LocalizeKey` values currently loaded by the application and their associated localized strings, do the following:
+    - Select `Help` > `Open Developer Documentation` in the application menu. A web browser should open to "Live PAPI documentation".
+    - Click on the `INSPECTOR` to open a pane at the bottom of the browser.
+    - Paste the following in the box on left side:
+      ```js
+      {
+        "jsonrpc": "2.0",
+        "method": "object:platform.localizationDataServiceDataProvider-data.retrieveCurrentLocalizedStringData",
+        "params": [],
+        "id": 1000
+      }
+      ```
+    - Click the "Play" button immediately above the box where you pasted the JSON value in the previous step.
+    - Copy value of `result` in the returned payload.
 
 3. Locate the localized string contribution file for your extension. This is identified by the [`localizedStrings` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is `localizedStrings.json` in your `contributions` folder.
 
