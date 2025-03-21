@@ -224,7 +224,7 @@ Here is an example of how you could do this for a service in an extension named 
      * Data types for reading and writing custom footnote data
      */
     export type FootnoteProviderDataTypes = {
-      Footnote: DataProviderDataType<ScriptureReference, string[], string[]>;
+      Footnotes: DataProviderDataType<ScriptureReference, string[], string[]>;
     };
     ```
 
@@ -234,7 +234,7 @@ The first generic parameter of [`DataProviderDataType`](https://paranext.github.
 
     ```ts
     /**
-     * Service that reads and writes custom footnote data.
+     * Service that reads and writes custom footnote data
      *
      * Use the "myExtension.footnotes" data provider name to access the service.
      */
