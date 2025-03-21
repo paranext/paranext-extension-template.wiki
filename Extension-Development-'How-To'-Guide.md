@@ -329,7 +329,7 @@ The first generic parameter of [`DataProviderDataType`](https://paranext.github.
     export async function activate(context: ExecutionActivationContext) {
     ```
 
-3. Add code to manage extensions using [`context.elevatedPrivileges.manageExtensions` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_manage-extensions-privilege.model.ManageExtensions.html) as appropriate.
+3. Add code to manage extensions using [`context.elevatedPrivileges.manageExtensions` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_manage-extensions-privilege.model.ManageExtensions.html) as appropriate. Note that if `manageExtensions` is not included in your `manifest.json` file, then `context.elevatedPrivileges.manageExtensions` will be `undefined`.
 
 </details>
 
