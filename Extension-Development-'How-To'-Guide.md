@@ -243,7 +243,7 @@ Here is an example of how you could do this for a service in an extension named 
 
 The first generic parameter of [`DataProviderDataType`](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_data-provider.model.DataProviderDataType.html) is the "selector". It is some sort of identifier for indexing into the data in your `DataProvider`. The second generic parameter is the data type you will return via a `get` method. The third generic parameter is the data type you will accept via a `set` method. If your data provider won't allow getting or setting a particular data type, you can specify the parameter as `never`.
 
-2. In the same `d.ts` file, create a type uses that the new type from the previous step with the `IDataProvider` interface and includes any documentation you want users to see.
+2. In the same `d.ts` file, create a type that uses the new type from the previous step with the `IDataProvider` interface and includes any documentation you want users to see.
 
     ```ts
     /**
