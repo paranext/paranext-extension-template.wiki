@@ -226,7 +226,7 @@
 <details>
 <summary><i>Click here for details</i></summary>
 
-If you want extensions (yours and others) to be able to call [`useData`](https://paranext.github.io/paranext-core/papi-dts/modules/renderer_hooks_papi-hooks_use-data.hook.html) to read/write data that your extension controls, you need to create a [`DataProvider`](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.DataProviders.html) and register it with the application when it starts up.
+If you want extensions (yours and others) to be able to call [`useData`](https://paranext.github.io/paranext-core/papi-dts/functions/renderer_hooks_papi-hooks_use-data.hook.useData.html) to read/write data that your extension controls, you need to create a [`DataProvider`](https://paranext.github.io/paranext-core/papi-dts/interfaces/papi-shared-types.DataProviders.html) and register it with the application when it starts up.
 
 Here is an example of how you could do this for a service in an extension named `myExtension` that defines a data type called `Footnote` that is an array of strings tied to a [`ScriptureReference`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ScriptureReference.html).
 
