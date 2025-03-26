@@ -30,9 +30,9 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (\*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
+Type declaration files describe the types of a module and only contain type information. In Platform.Bible extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
-If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name or the extension's type declaration file name if the type declaration file is named the `kebab-case` extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
+If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name or the extension's type declaration file name if the type declaration file is named the `kebab-case` extension name with a suffix like `some-extension-v1.d.ts`. Extensions can import types from other extensions using this module name.
 
 For example, if an extension is named `myExtension` (according to the `manifest.json`'s `name` field), its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
 
@@ -60,7 +60,7 @@ declare module `my-extension` {
 }
 ```
 
-When Platform.Bible is running in development, each installed extension's type declaration file is automatically cached and shared so you can see other extensions' types in Intellisense. When Platform.Bible is not running, however, changes to type declaration files in installed extensions are not applied to the cache, so the latest type declaration files from the last time Platform.Bible ran in development will be used. If you need latest type declaration files even when Platform.Bible is not running, like when developing multiple extensions in different repos, for example, you need to add the other extensions' types in your extension's `tsconfig.json`'s `typeRoots`. More instructions can be found inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
+When Platform.Bible is running in development, each installed extension's type declaration file is automatically cached and shared so you can see other extensions' types in Intellisense. When Platform.Bible is not running, however, changes to type declaration files in installed extensions are not applied to the cache, so the latest type declaration files from the last time Platform.Bible ran in development will be used. If you need latest type declaration files even when Platform.Bible is not running—such as when developing multiple extensions in different repos—you must add the other extensions' types in your extension's `tsconfig.json`'s `typeRoots`. More instructions can be found inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
 
 ## `/webpack`
 
@@ -68,7 +68,7 @@ The `webpack` folder contains all the files to configure webpack for your extens
 
 # Extension Manifest
 
-One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to Platform.Bible and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `scripts` and `dependencies` that list the other NPM packages it depends on. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
+When developing a new extension, one of the first changes to make to the extension template is updating the `manifest.json` and `package.json` files. These files describe the identity of your extension to Platform.Bible and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `scripts` and `dependencies` that list the other NPM packages it depends on. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
 
 ## `manifest.json`
 
@@ -190,7 +190,7 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 
 ### Register Web Views
 
-Web views can be HTML or React. The `paranext-extension-template-hello-world` shows you how to do both.
+Web views can be HTML or React. The [example `Hello World` extension](Your-First-Extension#webview-content) shows you how to do both.
 
 You can import your `<>.web-view.html/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
@@ -199,10 +199,10 @@ import extensionTemplateReact from "./extension-template.web-view?inline";
 import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
 ```
 
-Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` and provides the React web views when the PAPI requests them.
+Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` function and provides the React web views when the PAPI requests them.
 
 ```typescript
-const reactWebViewType = "paranext-extension-template.react";
+const reactWebViewType = "hello-world.react";
 
 /**
 * Simple web view provider that provides React web views when 
@@ -218,9 +218,9 @@ const reactWebViewProvider: IWebViewProvider = {
 			);
 		return {
 			...savedWebView,
-			title: "Extension Template Hello World React",
-			content: extensionTemplateReact,
-			styles: extensionTemplateReactStyles,
+			title: "Hello World React",
+			content: helloWorldReact,
+			styles: helloWorldReactStyles,
 		};
 	},
 };
@@ -315,7 +315,7 @@ Some cons to this method are that:
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the [`quick-verse`](https://github.com/paranext/paranext-core/blob/main/extensions/src/quick-verse/quick-verse.ts#L54) internal extension and [`paranext-extension-template-hello-world`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts#L70).
+Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, as demonstrated  in the [Hello World example extension](Your-First-Extension#create-data-provider).
 
 If the engine is defined by a class you can:
 
@@ -408,14 +408,14 @@ See the next section to see how to use the Button component.
 
 ### Return JSX
 
-From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible web view. In the following excerpt, you can see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
+From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible web view. In the following excerpt from the Hello World example, you can see one use case for a PAPI Button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
 
 ```typescript
 ...
 return (
     <>
       <div className="title">
-        Extension Template Hello World <span className="framework">React</span>
+        Hello World <span className="framework">React</span>
       </div>
       <div>{latestExtensionVerseText}</div>
       <div>{latestQuickVerseText}</div>
@@ -424,12 +424,12 @@ return (
           onClick={async () => {
             const start = performance.now();
             const result = await papi.commands.sendCommand(
-              'extensionTemplateHelloWorld.doStuff',
-              'Extension Template Hello World React Component',
+              'helloWorld.doStuff',
+              'Hello World React Component',
             );
             setClicks(clicks + 1);
             logger.info(
-              `command:extensionTemplateHelloWorld.doStuff '${result.response}' took ${
+              `command:helloWorld.doStuff '${result.response}' took ${
                 performance.now() - start
               } ms`,
             );
