@@ -32,6 +32,8 @@ Before you begin to follow the steps to create a "Hello World" extension, if you
 
 4. Clone your extension repo into the same parent directory as paranext-core. (This means you will not have to reconfigure paths to paranext-core.)
 
+5. If you want to keep your "Hello World" extension updated as Platform.Bible evolves, follow the one-time setup instructions—including fetching from the template and performing an initial merge—in [To update this extension from the template](https://github.com/paranext/paranext-extension-template#to-update-this-extension-from-the-template) to enable your extension to receive updates from the template. If this is just a throwaway exercise, you can skip this step—but since it's quick and easy, it's best to set it up if you're unsure.
+
 ## Creating a "Hello World" Extension
 
 In this section, we will guide you through the steps to transform this extension template into a "Hello World" extension.

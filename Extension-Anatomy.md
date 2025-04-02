@@ -202,7 +202,7 @@ import extensionTemplateReactStyles from "./extension-template.web-view.scss?inl
 Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` function and provides the React web views when the PAPI requests them.
 
 ```typescript
-const reactWebViewType = "hello-world.react";
+const reactWebViewType = "helloWorld.react";
 
 /**
 * Simple web view provider that provides React web views when 
