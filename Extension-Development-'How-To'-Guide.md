@@ -68,6 +68,87 @@
 
 ***
 
+### Use application settings in React frontend
+<details>
+<summary><i>Click here for details</i></summary>
+
+1. In your `web-view.tsx` file, import the `useSetting` hook from the PAPI.
+
+    ```ts
+    import { useSetting } from '@papi/frontend/react'
+    ```
+
+2. Call the hook with the setting key of the setting you want to retrieve or set and a default value. The hook returns `[setting, setSetting, resetSetting, isLoading]`. 
+    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror)
+    - `setSetting` is a Function that updates the setting to a new value.
+    - `resetSetting` is a Function that removes the setting and resets the value to `defaultState` from the settings contribution.
+    - `isLoading` is a boolean that tells you if the value of the setting is still loading, so you can wait for the setting to load and create responsive UI's.
+
+
+    ```ts
+    const [setting, setSetting, resetSetting, isLoading] = useSetting(
+        'helloWorld.personName',
+        'Kathy',
+    );
+    ```
+
+Now you can use and manipulate the application setting with `setting`, `setSetting`, and `resetSetting`.
+
+</details>
+
+***
+
+### Use application settings (non-React)
+<details>
+<summary><i>Click here for details</i></summary>
+
+We can use and change application settings throughout the platform with the following functions, and a setting key, which is the string id of the setting for which the value is being get, set, or subscribed to.
+
+1. Import the papi object.
+    - In HTML web-view:
+    ```ts
+    const papi = require('@papi/frontend');
+    ```
+
+    - In backend: 
+    ```ts
+    import { papi } from '@papi/backend';
+    ```
+
+2. To get a setting value, call `papi.settings.get` with the relevant setting key. This Function returns the value of the specified setting, parsed to an object. Returns default setting if setting does not exist.
+    ```ts
+       const settingValue = await papi.settings.get('helloWorld.personName');
+    ```
+
+3. To set a setting value, call `papi.settings.set` with the relevant setting key, and the value you would like to set it to. This Function returns information that the PAPI uses to interpret whether to send out updates. Defaults to `true` (meaning send updates only for this data type). 
+
+    ```ts
+       const updateInstructions = await papi.settings.set('helloWorld.personName', 'Ben');
+    ```
+
+4. To reset a setting to its default value, call `papi.settings.reset` with the relevant setting key. This Function returns `true` if successfully reset the project setting. `false` otherwise.
+
+    ```ts
+       const isResetSuccessful = await papi.settings.reset('helloWorld.personName');
+    ```
+
+5. To subscribe to a setting, call `papi.settings.subscribe`. You need to pass it the setting key, a callback function that will be called whenever the specified setting is updated, and optional subscriber options that adjust how the subscriber emits updates. If there is an error while retrieving the updated data, the callback will run with a `PlatformError` instead of the data. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror). This Function returns an `Unsubscriber` that should be called whenever the subscription should be deleted.
+
+    ```ts
+       let name;
+       const unsubscriber = await papi.settings.subscribe(
+          'helloWorld.personName', 
+          (newValue: string | PlatformError) => { 
+             if (!isPlatformError(newValue)) name = newValue;
+          },
+          { retrieveDataImmediately: false, whichUpdates: '*' }
+       )
+    ```
+
+</details>
+
+***
+
 ### Add a new project setting
 <details>
 <summary><i>Click here for details</i></summary>
@@ -141,6 +222,37 @@
 
     context.registrations.add(await specialFeaturePromise);
     ```
+
+</details>
+
+***
+
+### Use project settings in React frontend
+<details>
+<summary><i>Click here for details</i></summary>
+
+1. In your `web-view.tsx` file, import the `useProjectSetting` hook from the PAPI.
+
+    ```ts
+    import { useProject } from '@papi/frontend/react'
+    ```
+
+2. Call the hook with the project data provider source of the project (relevant `projectId`), the setting key of the setting you want to retrieve or set, and a default value. The hook returns `[setting, setSetting, resetSetting, isLoading]`. 
+    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror)
+    - `setSetting` is a Function that updates the setting to a new value.
+    - `resetSetting` is a Function that removes the setting and resets the value to `defaultState` from the settings contribution.
+    - `isLoading` is a boolean that tells you if the value of the setting is still loading, so you can wait for the setting to load and create responsive UI's.
+
+
+    ```ts
+    const [setting, setSetting, resetSetting, isLoading] = useProjectSetting(
+        projectId,
+        'helloWorld.headerColor',
+        'Red',
+    );
+    ```
+
+Now you can use and manipulate the project setting with `setting`, `setSetting`, and `resetSetting`.
 
 </details>
 
@@ -343,6 +455,29 @@ The first generic parameter of [`DataProviderDataType`](https://paranext.github.
     ```
 
 3. Add code to manage extensions using [`context.elevatedPrivileges.manageExtensions` functions](https://paranext.github.io/paranext-core/papi-dts/types/shared_models_manage-extensions-privilege.model.ManageExtensions.html) as appropriate. Note that if `manageExtensions` is not included in your `manifest.json` file, then `context.elevatedPrivileges.manageExtensions` will be `undefined`.
+
+</details>
+
+***
+
+### Tell if a value is of type `PlatformError`
+<details>
+<summary><i>Click here for details</i></summary>
+
+`PlatformError` is an error type with stronger typing of properties than `Error`. It is used to represent errors that are returned by the platform. You can see this error when subscribing to data from various sources including project data and settings. You can check if a value is a `PlatformError` object using `isPlatformError()`. This Function accepts a value and returns `true` if the value is a `PlatformError` and `false` otherwise.
+
+1. Import `isPlatformError()` from the `platform-bible-utils` library.
+
+    ```ts
+       import { isPlatformError } from 'platform-bible-utils`;
+    ```
+
+2. Check if a value is a `PlatformError`, in this example we use a setting value.
+
+    ```ts
+       const [setting, setSetting] = useSetting('helloWorld.personName', 'Kathy');
+       if (isPlatformError(setting)) return '';
+    ```
 
 </details>
 
