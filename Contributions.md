@@ -28,121 +28,19 @@ For each file in the contributions folder, there is key-value pair in the `manif
 
 _Add details here._
 
-# Settings and Project Settings
+# Application Settings and Project Settings
 
+Extensions can define configurable settings that users can view and edit through the app's UI. Application settings can be defined in the `settings.json` contribution file. Project settings can be defined in the `projectSettings.json` contribution file. These settings can be accessed in your extension code using custom React hooks, and validated using `papi.settings.registerValidator()`.
 
-Extensions can define configurable settings that users can view and edit through the app's UI. These settings can be accessed in your extension code using custom React hooks, and validated using `papi.settings.registerValidator()`.
+See [How to add a new application setting](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-application-setting)
 
-This section covers:
-- How to define settings in `settings.json` and `projectSettings.json`
-- How to access settings in the frontend via `useSetting` and `useProjectSetting`
-- How to register validators
+See [How to use application settings with React](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#use-application-settings-in-react-frontend)
 
-## Defining Settings
-Settings can be stored in two places depending on their scope:
-- `settings.json` – for global/user-level settings
-- `projectSettings.json` – for project-scoped settings
+See [How to use applications settings non-React](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#use-application-settings-non-react)
 
-Both files use the same structure: an array of settings groups. Each group includes a label and a set of properties, where each property defines a single setting.
+See [How to add a new project setting](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-project-setting)
 
-Example: `settings.json`
-```json
-[
-  {
-    "label": "%settings_hello_world_group1_label%", // Group label, usually localized
-    "properties": {
-      "helloWorld.personName": {
-        "label": "%settings_hello_world_personName_label%", // Setting label
-        "default": "Bill" // Default value shown if user has not customized
-      }
-    }
-  }
-]
-```
-- Each setting is defined under a unique key (e.g. helloWorld.personName)
-- Use localized strings for labels and descriptions (%...%)
-- Default is the default value to use when the setting has not been changed.
-
-Example: `projectSettings.json`
-```json
-[
-  {
-    "label": "%project_settings_helloWorld_group1_label%",
-    "properties": {
-      "helloWorld.headerSize": {
-        "label": "%project_settings_helloWorld_headerSize_label%",
-        "description": "%project_settings_helloWorld_headerSize_description%",
-        "default": 15,
-        "includeProjectInterfaces": ["^helloWorld$"],
-        "excludeProjectInterfaces": [],
-        "includePdpFactoryIds": [],
-        "excludePdpFactoryIds": [],
-      },
-      "helloWorld.headerColor": {
-        "label": "%project_settings_helloWorld_headerColor_label%",
-        "description": "%project_settings_helloWorld_headerColor_description%",
-        "default": "Black",
-        "includeProjectInterfaces": ["^helloWorld$"],
-        "excludeProjectInterfaces": [],
-        "includePdpFactoryIds": [],
-        "excludePdpFactoryIds": [],
-      }
-    }
-  }
-]
-```
-Differences between general settings and project settings contributions are that project settings contain:
-- Optional `includeProjectInterfaces` and `excludeProjectInterfaces` to include or exclude specific project interfaces that this setting applies to.
-- Optional `includePdpFactoryIds` and `excludePdpFactoryIds` to include or exclude specific project factories that this setting applies to.
-
-## Accessing Settings in Code
-To use settings inside your extension frontend, use the appropriate custom hook:
-- `useSetting` for `settings.json` (General and user settings)
-- `useProjectSetting` for `projectSettings.json` (Project settings)
-
-These hooks return a tuple value of `[value, setter, resetter]`. 
-
-Example: `useSetting`
-```typescript
-const [name, setName, resetName] = useSetting('helloWorld.personName', 'Kathy');
-// `name` will be the saved value (or 'Kathy' as fallback if unset)
-// `setName` can be used to update the setting
-// `resetName` can be used to restore the setting to its default
-```
-
-Example: `useProjectSetting`
-```typescript
-const [headerSizePossiblyError, setHeaderSize, resetHeaderSize] = useProjectSetting(
-    projectDataProviderSource,
-    'helloWorld.headerSize',
-    HEADER_SIZE_DEFAULT,
-  );
-```
-- The difference between the two hooks is that with `useProjectSetting` you need to pass a `projectId` to get or set the setting for.
-
-## Validators
-You can attach custom validators to any setting using `papi.settings.registerValidator()`. This helps ensure that user input meets your extension's requirements.
-
-Example: Registering a Validator
-```typescript
-const helloWorldPersonNamePromise = papi.settings.registerValidator(
-  'helloWorld.personName', // Key of the setting being validated
-  (value) => {
-    // Return a string message if invalid, or undefined/null if valid
-    if (typeof value !== 'string' || value.trim() === '') {
-      return '%settings_hello_world_personName_required%'; // Localized error message
-    }
-    return undefined;
-  }
-);
-```
-- Validators run automatically when settings are edited
-- Return a string to signal a validation error (typically a localized key)
-- Return `undefined` or `null` if the value is valid
-- You can await this promise in your extensions `context.registrations` at the end of the `activate` function
-
-> [!NOTE]  
-> Validation errors will be surfaced to the user in the settings UI.
+See [How to use project settings with React](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#use-project-settings-in-react-frontend)
 
 # Localized Strings
 
