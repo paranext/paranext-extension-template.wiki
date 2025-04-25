@@ -79,7 +79,7 @@
     ```
 
 2. Call the hook with the setting key of the setting you want to retrieve or set and a default value. If the default value is not a `boolean`, `integer`, or `string` it should be wrapped in a `useMemo` to be made stable. The hook returns `[setting, setSetting, resetSetting, isLoading]`. 
-    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror)
+    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [Determine if a value is of type PlatformError](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#determine-if-a-value-is-of-type-platformerror)
     - `setSetting` is a function that updates the setting to a new value.
     - `resetSetting` is a function that removes the setting and resets the value to `defaultState` from the settings contribution.
     - `isLoading` is a boolean that tells you if the value of the setting is still loading, so you can wait for the setting to load and create responsive UI's.
@@ -132,7 +132,7 @@ We can use and change application settings throughout the platform with the foll
        const isResetSuccessful = await papi.settings.reset('helloWorld.personName');
     ```
 
-5. To subscribe to a setting, call `papi.settings.subscribe`. You need to pass it the setting key, a callback function that will be called whenever the specified setting is updated, and optional subscriber options that adjust how the subscriber emits updates. If there is an error while retrieving the updated data, the callback will run with a `PlatformError` instead of the data. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror). This function returns an `Unsubscriber` that should be called whenever the subscription should be deleted.
+5. To subscribe to a setting, call `papi.settings.subscribe`. You need to pass it the setting key, a callback function that will be called whenever the specified setting is updated, and optional subscriber options that adjust how the subscriber emits updates. If there is an error while retrieving the updated data, the callback will run with a `PlatformError` instead of the data. See [Determine if a value is of type PlatformError](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#determine-if-a-value-is-of-type-platformerror). This function returns an `Unsubscriber` that should be called whenever the subscription should be deleted.
 
     ```ts
        let name;
@@ -238,7 +238,7 @@ We can use and change application settings throughout the platform with the foll
     ```
 
 2. Call the hook with the project data provider source of the project (relevant `projectId`), the setting key of the setting you want to retrieve or set, and a default value. If the default value is not a `boolean`, `integer`, or `string` it should be wrapped in a `useMemo` to be made stable. The hook returns `[setting, setSetting, resetSetting, isLoading]`. 
-    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [How to tell if a value is of type `PlatformError`](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-%27How-To%27-Guide/_edit#tell-if-a-value-is-of-type-platformerror)
+    - `setting` is the current state of the setting, either `defaultState`, the stored value, or a `PlatformError` if loading the value fails. See [Determine if a value is of type PlatformError](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#determine-if-a-value-is-of-type-platformerror).
     - `setSetting` is a function that updates the setting to a new value.
     - `resetSetting` is a function that removes the setting and resets the value to `defaultState` from the settings contribution.
     - `isLoading` is a boolean that tells you if the value of the setting is still loading, so you can wait for the setting to load and create responsive UI's.
