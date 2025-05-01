@@ -258,36 +258,302 @@ Now you can use and manipulate the project setting with `setting`, `setSetting`,
 
 ***
 
-### Add menu items
+### Add a menu column
 <details>
 <summary><i>Click here for details</i></summary>
 
+Menu columns define vertical sections in a menu where groups and items are organized. Columns are most commonly used in the main application menu and web view top menus.
+
+You can define columns in the following places in your `menus.json` contribution file:
+
+- `mainMenu.columns`
+- `defaultWebViewTopMenu`
+- `webViewMenus["webViewId"].topMenu.columns`
+
+Steps to add a menu column:
+
 1. Locate the menu contribution file for your extension. This is identified by the [`menus` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`menus.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+2. Locate or add the `columns` object under the appropriate menu.
+3. Add a new key-value pair where the key is the column ID and the value is an object containing:
+   - `label`: Localize key that represents the text of this menu item to display
+   - `order`: Relative numerical order of this item compared to other columns.
 
-2. Update the menu contribution file with the menu items you want to add.
+Example:
 
-    Here is a default, empty contribution:
-    ```json
-    {
-      "mainMenu": {
-        "columns": {},
+```json
+{
+  "mainMenu": {
+    "columns": {
+      "helloWorld.column": {
+        "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to main menu
+        "order": 3
+      }
+    },
+    "groups": {},
+    "items": []
+  },
+  "defaultWebViewTopMenu": {
+    "columns": {
+      "helloWorld.column": {
+        "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to defaultWebViewTopMenu
+        "order": 3
+      }
+    },
+    "groups": {},
+    "items": []
+  },
+  "webViewMenus": {
+    "helloWorld.helloWorld": {
+      "includeDefaults": true,
+      "topMenu": {
+        "columns": {
+          "helloWorld.column": {
+            "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to a web view menu top menu
+            "order": 3
+          }
+        },
         "groups": {},
         "items": []
       },
-      "defaultWebViewTopMenu": {
-        "columns": {},
-        "groups": {},
-        "items": []
-      },
-      "defaultWebViewContextMenu": {
-        "groups": {},
-        "items": []
-      },
-      "webViewMenus": {}
+      "contextMenu": {}
     }
-    ```
+  }
+}
+```
 
-**TODO: UPDATE THIS SECTION ONCE WE HAVE SETTLED ON EXTENSIBILITY POINTS FOR MENUS.**
+You can now reference `helloWorld.column` when defining groups to control which column they appear in.
+
+</details>
+
+***
+
+### Add a menu group
+<details>
+<summary><i>Click here for details</i></summary>
+
+Menu groups are used to organize related menu items together within a column or context menu. They help you structure the menu visually and logically, especially when multiple actions belong to the same category. Groups can be added to a column or a submenu.
+
+Groups can be added under these menu scopes:
+
+- `mainMenu.groups`
+- `defaultWebViewMenuTopMenu.groups`
+- `defaultWebViewContextMenu.groups`
+- `webViewMenus["webViewId"].topMenu.groups`
+- `webViewMenus["webViewId"].contextMenu.groups`
+
+Steps to add a menu group:
+
+1. Locate the menu contribution file for your extension. This is identified by the [`menus` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`menus.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+2. Locate or create the `groups` object in the relevant menu section.
+3. Add a new key-value pair where the key is the group ID and the value is an object containing:
+   - `column` or `menuItem`: ID of the column or submenu item to add this group to
+   - `isExtensible`: Optional boolean that determines whether other items can be added to this after is has been defined
+   - `order`: Relative numerical order of this item compared to other groups in the same parent/scope
+
+Example:
+
+```json
+{
+  "mainMenu": {
+    "columns": {},
+    "groups": {
+      "helloWorld.helloWorldProjects": {
+        "order": 1.5,
+        "isExtensible": true,
+        "menuItem": "helloWorld.projectSubmenu" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.projectSubmenu' menu item in the main menu
+      }
+    },
+    "items": [],
+  },
+  "defaultWebViewTopMenu": {
+    "columns": {},
+    "groups": {
+      "helloWorld.helloWorldProjects": {
+        "order": 1.5,
+        "isExtensible": true,
+        "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the default web view top menu
+      }
+    },
+    "items": [],
+  },
+  "defaultWebViewContextMenu": {
+    "groups": {
+      "helloWorld.helloWorldProjects": {
+        "order": 1.5,
+        "isExtensible": true,
+        "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the default web view context menu
+      }
+    },
+    "items": []
+  },
+  "webViewMenus": {
+    "helloWorld.helloWorld": {
+      "includeDefaults": true,
+      "topMenu": {
+        "columns": {},
+        "groups": {
+          "helloWorld.helloWorldProjects": {
+            "order": 1.5,
+            "isExtensible": true,
+            "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the `helloWorld.helloWorld` web view top menu
+          }
+        },
+        "items": [],
+      },
+      "contextMenu": {
+        "groups": {
+          "helloWorld.helloWorldProjects": {
+            "order": 1.5,
+            "isExtensible": true,
+            "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the `helloWorld.helloWorld` web view context menu
+          }
+        },
+        "items": [],
+      },
+    }
+  }
+}
+```
+
+</details>
+
+***
+
+### Add a menu item
+<details>
+<summary><i>Click here for details</i></summary>
+
+Menu items define the actual clickable entries that users see and interact with. Each item is placed inside a group (and optionally, a column), and triggers a command or built-in behavior. Menu items can contain a command to run when the item is clicked OR host a submenu.
+
+You can add menu items in any of the following:
+- `mainMenu.items`
+- `defaultWebViewTopMenu.items`
+- `defaultWebViewContextMenu.items`
+- `webViewMenus["webViewId"].topMenu.items`
+- `webViewMenus["webViewId"].contextMenu.items`
+
+Steps to add a menu item:
+1. Locate the menu contribution file for your extension. This is identified by the [`menus` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`menus.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+2. Locate or add the `items` array under the appropriate menu.
+3. Add a new menu item object containing:
+  - `order`: Relative numerical order of this item compared to other menu items in the same parent
+  - `group`: ID of the menu group to add this item to
+  - `label`: Localize key that represents the text of this menu item to display
+  - `searchTerms`: Optional localize key that represents words the platform should reference when users are searching for menu items
+  - `tooltip`: Optional localize key that represents text to display if a mouse pointer hovers over the menu item
+  - `localizeNotes`: Additional information provided by developers to help people who perform localization
+
+  IF this menu item contains a submenu, your item object needs to contain:
+  - `id`: ID for this menu item that holds a submenu, so that it can be referenced
+ 
+  IF this menu item contains a command, your item object needs to contain:
+  - `command`: The name of the PAPI command to run when the item is selected
+  - `iconPathAfter`: Optional string uri path to an icon to display after the item text
+  - `iconPathBefore`: Optional string uri path to an icon to display before the item text
+
+Example:
+```json
+{
+  "mainMenu": {
+    "columns": {},
+    "groups": {
+      "helloWorld.group": {
+        "order": 1,
+        "column": "helloWorld.column"
+      }
+    },
+    "items": [
+      {
+        "order": 1,
+        "group": "helloWorld.group",
+        "label": "%mainMenu_item_helloWorld%",
+        "command": "helloWorld.sayHello",
+        "tooltip": "%mainMenu_item_helloWorld_tooltip%",
+        "localizeNotes": "Main menu item that triggers the sayHello command"
+      } // This adds a menu item to the 'helloWorld.group' of the main application menu
+    ]
+  },
+  "defaultWebViewTopMenu": {
+    "columns": {},
+    "groups": {
+      "helloWorld.group": {
+        "order": 1,
+        "column": "helloWorld.column"
+      }
+    },
+    "items": [
+      {
+        "order": 1,
+        "group": "helloWorld.group",
+        "label": "%topMenu_item_helloWorld%",
+        "command": "helloWorld.sayHello",
+        "tooltip": "%topMenu_item_helloWorld_tooltip%",
+        "localizeNotes": "Top menu item in default web view that triggers the sayHello command"
+      } // This adds a menu item to the 'helloWorld.group' of the default web view top menu 
+    ]
+  },
+  "defaultWebViewContextMenu": {
+    "groups": {
+      "helloWorld.group": {
+        "order": 1,
+        "column": "helloWorld.column"
+      }
+    },
+    "items": [
+      {
+        "order": 1,
+        "group": "helloWorld.group",
+        "label": "%contextMenu_item_helloWorld%",
+        "command": "helloWorld.sayHello",
+        "tooltip": "%contextMenu_item_helloWorld_tooltip%",
+        "localizeNotes": "Context menu item in default web view that triggers the sayHello command"
+      } // This adds a menu item to the 'helloWorld.group' of the default web view context menu 
+    ]
+  },
+  "webViewMenus": {
+    "helloWorld.helloWorld": {
+      "includeDefaults": true,
+      "topMenu": {
+        "columns": {},
+        "groups": {
+          "helloWorld.group": {
+            "order": 1,
+            "column": "helloWorld.column"
+          }
+        },
+        "items": [
+          {
+            "order": 1,
+            "group": "helloWorld.group",
+            "label": "%webViewTop_item_helloWorld%",
+            "command": "helloWorld.sayHello",
+            "tooltip": "%webViewTop_item_helloWorld_tooltip%",
+            "localizeNotes": "Top menu item in helloWorld web view that triggers the sayHello command"
+          } // This adds a menu item to the 'helloWorld.helloWorld' web view top menu 
+        ]
+      },
+      "contextMenu": {
+        "groups": {
+          "helloWorld.group": {
+            "order": 1,
+            "column": "helloWorld.column"
+          }
+        },
+        "items": [
+          {
+            "order": 1,
+            "group": "helloWorld.group",
+            "label": "%webViewContext_item_helloWorld%",
+            "command": "helloWorld.sayHello",
+            "tooltip": "%webViewContext_item_helloWorld_tooltip%",
+            "localizeNotes": "Context menu item in helloWorld web view that triggers the sayHello command"
+          } // This adds a menu item to the 'helloWorld.helloWorld' web view context menu 
+        ]
+      }
+    }
+  }
+}
+```
 
 </details>
 
