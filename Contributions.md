@@ -26,7 +26,40 @@ For each file in the contributions folder, there is key-value pair in the `manif
 
 # Menus
 
-_Add details here._
+Extensions can define menu columns, groups, and items for the application main menu and web view menus. Menus can be defined in the `menus.json` contribution file. The Hello World extension has a good example of a [menus.json](https://github.com/paranext/paranext-core/blob/349a770d5b1c7d14c33dc213004c60003f6d71ab/extensions/src/hello-world/contributions/menus.json) file. To understand more about the JSON structure you can look at the [menus model](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-utils/src/menus.model.ts). 
+
+There are objects for each type of menu:
+- `mainMenu`: Top level menu for the application
+- `webViewMenus`: Menus that apply per web view in the application
+- `defaultWebViewContextMenu`: Default context menu for web views that don't specify their own
+- `defaultWebViewTopMenu`: Default top menu for web views that don't specify their own
+
+Example of a default, empty contribution:
+```json
+{
+  "mainMenu": {
+    "columns": {},
+    "groups": {},
+    "items": []
+  },
+  "defaultWebViewTopMenu": {
+    "columns": {},
+    "groups": {},
+    "items": []
+  },
+  "defaultWebViewContextMenu": {
+    "groups": {},
+    "items": []
+  },
+  "webViewMenus": {}
+}
+```
+
+See [How to add a column to the main menu](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-menu-column)
+
+See [How to add a group to the main menu](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-menu-group)
+
+See [How to add an item to the main menu](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-menu-item)
 
 # Application Settings and Project Settings
 
