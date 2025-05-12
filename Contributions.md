@@ -26,7 +26,7 @@ For each file in the contributions folder, there is key-value pair in the `manif
 
 # Menus
 
-Extensions can define menu columns, groups, and items for the application main menu and web view menus. Menus can be defined in the `menus.json` contribution file. The Hello World extension has a good example of a [menus.json](https://github.com/paranext/paranext-core/blob/349a770d5b1c7d14c33dc213004c60003f6d71ab/extensions/src/hello-world/contributions/menus.json) file. To understand more about the JSON structure you can look at the [menus model](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-utils/src/menus.model.ts). 
+Extensions can define menu columns, groups, and items for the application main menu and web view menus. It is important to note, columns, groups, and items can only be added to places that were marked as extensible. If you try adding something to a non-extensible location, it won't work. Menus can be defined in the `menus.json` contribution file. The Hello World extension has a good example of a [menus.json](https://github.com/paranext/paranext-core/blob/349a770d5b1c7d14c33dc213004c60003f6d71ab/extensions/src/hello-world/contributions/menus.json) file. To understand more about the JSON structure you can look at the [menus model](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-utils/src/menus.model.ts). 
 
 There are objects for each type of menu:
 - `mainMenu`: Top level menu for the application
