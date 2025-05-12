@@ -285,37 +285,32 @@ Example:
   "mainMenu": {
     "columns": {
       "helloWorld.column": {
-        "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to main menu
+        "label": "%mainMenu_column_helloWorld%",
         "order": 3
       }
     },
     "groups": {},
     "items": []
   },
-  "defaultWebViewTopMenu": {
-    "columns": {
-      "helloWorld.column": {
-        "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to defaultWebViewTopMenu
-        "order": 3
-      }
-    },
-    "groups": {},
-    "items": []
-  },
+  "defaultWebViewTopMenu": {},
+  "defaultWebViewContextMenu": {},
   "webViewMenus": {
     "helloWorld.helloWorld": {
       "includeDefaults": true,
       "topMenu": {
         "columns": {
           "helloWorld.column": {
-            "label": "%mainMenu_column_helloWorld%", // Adds 'helloWorld.column' to a web view menu top menu
+            "label": "%mainMenu_column_helloWorld%",
             "order": 3
           }
         },
         "groups": {},
         "items": []
       },
-      "contextMenu": {}
+      "contextMenu": {
+        "groups": {},
+        "items": []
+      }
     }
   }
 }
@@ -360,10 +355,10 @@ Example:
       "helloWorld.helloWorldProjects": {
         "order": 1.5,
         "isExtensible": true,
-        "menuItem": "helloWorld.projectSubmenu" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.projectSubmenu' menu item in the main menu
+        "menuItem": "helloWorld.projectSubmenu"
       }
     },
-    "items": [],
+    "items": []
   },
   "defaultWebViewTopMenu": {
     "columns": {},
@@ -371,17 +366,17 @@ Example:
       "helloWorld.helloWorldProjects": {
         "order": 1.5,
         "isExtensible": true,
-        "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the default web view top menu
+        "column": "helloWorld.column"
       }
     },
-    "items": [],
+    "items": []
   },
   "defaultWebViewContextMenu": {
     "groups": {
       "helloWorld.helloWorldProjects": {
         "order": 1.5,
         "isExtensible": true,
-        "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the default web view context menu
+        "column": "helloWorld.column"
       }
     },
     "items": []
@@ -395,21 +390,21 @@ Example:
           "helloWorld.helloWorldProjects": {
             "order": 1.5,
             "isExtensible": true,
-            "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the `helloWorld.helloWorld` web view top menu
+            "column": "helloWorld.column"
           }
         },
-        "items": [],
+        "items": []
       },
       "contextMenu": {
         "groups": {
           "helloWorld.helloWorldProjects": {
             "order": 1.5,
             "isExtensible": true,
-            "column": "helloWorld.column" // Adds 'helloWorld.helloWorldProjects' to the 'helloWorld.column' in the `helloWorld.helloWorld` web view context menu
+            "column": "helloWorld.column"
           }
         },
-        "items": [],
-      },
+        "items": []
+      }
     }
   }
 }
@@ -455,7 +450,12 @@ Example:
 ```json
 {
   "mainMenu": {
-    "columns": {},
+    "columns": {
+      "helloWorld.column": {
+        "label": "%helloWorld.mainMenuColumn%",
+        "order": 3
+      }
+    },
     "groups": {
       "helloWorld.group": {
         "order": 1,
@@ -466,11 +466,11 @@ Example:
       {
         "order": 1,
         "group": "helloWorld.group",
-        "label": "%mainMenu_item_helloWorld%",
-        "command": "helloWorld.sayHello",
-        "tooltip": "%mainMenu_item_helloWorld_tooltip%",
-        "localizeNotes": "Main menu item that triggers the sayHello command"
-      } // This adds a menu item to the 'helloWorld.group' of the main application menu
+        "label": "%helloWorld.mainMenuItem%",
+        "command": "helloWorld.helloWorld",
+        "tooltip": "%helloWorld.mainMenuItemTooltip%",
+        "localizeNotes": "Main menu item that triggers the helloWorld command"
+      }
     ]
   },
   "defaultWebViewTopMenu": {
@@ -485,11 +485,11 @@ Example:
       {
         "order": 1,
         "group": "helloWorld.group",
-        "label": "%topMenu_item_helloWorld%",
-        "command": "helloWorld.sayHello",
-        "tooltip": "%topMenu_item_helloWorld_tooltip%",
-        "localizeNotes": "Top menu item in default web view that triggers the sayHello command"
-      } // This adds a menu item to the 'helloWorld.group' of the default web view top menu 
+        "label": "%helloWorld.topMenuItem%",
+        "command": "helloWorld.helloWorld",
+        "tooltip": "%helloWorld.topMenuItemTooltip%",
+        "localizeNotes": "Top menu item in default web view that triggers the helloWorld command"
+      }
     ]
   },
   "defaultWebViewContextMenu": {
@@ -503,11 +503,11 @@ Example:
       {
         "order": 1,
         "group": "helloWorld.group",
-        "label": "%contextMenu_item_helloWorld%",
-        "command": "helloWorld.sayHello",
-        "tooltip": "%contextMenu_item_helloWorld_tooltip%",
-        "localizeNotes": "Context menu item in default web view that triggers the sayHello command"
-      } // This adds a menu item to the 'helloWorld.group' of the default web view context menu 
+        "label": "%helloWorld.contextMenuItem%",
+        "command": "helloWorld.helloWorld",
+        "tooltip": "%helloWorld.contextMenuItemTooltip%",
+        "localizeNotes": "Context menu item in default web view that triggers the helloWorld command"
+      }
     ]
   },
   "webViewMenus": {
@@ -523,13 +523,13 @@ Example:
         },
         "items": [
           {
-            "order": 1,
+            "order": 2,
             "group": "helloWorld.group",
-            "label": "%webViewTop_item_helloWorld%",
-            "command": "helloWorld.sayHello",
-            "tooltip": "%webViewTop_item_helloWorld_tooltip%",
-            "localizeNotes": "Top menu item in helloWorld web view that triggers the sayHello command"
-          } // This adds a menu item to the 'helloWorld.helloWorld' web view top menu 
+            "label": "%helloWorld.webViewTopMenuItem%",
+            "command": "helloWorld.helloWorld",
+            "tooltip": "%helloWorld.webViewTopMenuItemTooltip%",
+            "localizeNotes": "Top menu item in helloWorld web view that triggers the helloWorld command"
+          }
         ]
       },
       "contextMenu": {
@@ -541,13 +541,13 @@ Example:
         },
         "items": [
           {
-            "order": 1,
+            "order": 2,
             "group": "helloWorld.group",
-            "label": "%webViewContext_item_helloWorld%",
-            "command": "helloWorld.sayHello",
-            "tooltip": "%webViewContext_item_helloWorld_tooltip%",
-            "localizeNotes": "Context menu item in helloWorld web view that triggers the sayHello command"
-          } // This adds a menu item to the 'helloWorld.helloWorld' web view context menu 
+            "label": "%helloWorld.webViewContextMenuItem%",
+            "command": "helloWorld.helloWorld",
+            "tooltip": "%helloWorld.webViewContextMenuItemTooltip%",
+            "localizeNotes": "Context menu item in helloWorld web view that triggers the helloWorld command"
+          }
         ]
       }
     }
