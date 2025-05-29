@@ -113,8 +113,8 @@ import type {
 	SavedWebViewDefinition,
 	WebViewDefinition,
 } from '@papi/core';
-import extensionTemplateReact from "./extension-template.web-view?inline";
-import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
+import extensionTemplateReact from "./web-views/your-extension.web-view?inline";
+import extensionTemplateReactStyles from "./web-views/your-extension.web-view.css?inline";
 
 const reactWebViewType = "paranextExtensionTemplate.react";
 
@@ -146,7 +146,7 @@ To integrate with the PAPI backend service, you'll need to add three new imports
 Inside `activate()`, use the PAPI webview provider service to register the provider you’ve just created, specifying the type of webview. Then, use the webview service to either create a new webview or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new webview should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
-import papi, { logger } from "papi-backend";
+import papi, { logger } from "@papi/backend";
 import type {
   ExecutionActivationContext,
   IWebViewProvider,
@@ -216,24 +216,24 @@ export async function activate(context: ExecutionActivationContext) {
 
     let doStuffCount = 0;
     const doStuffCommandPromise = papi.commands.registerCommand(
-    'extensionTemplateHelloWorld.doStuff',
-    (message: string) => {
-      doStuffCount += 1;
-      // Inform subscribers of the update
-      onDoStuffEmitter.emit({ count: doStuffCount });
+      'extensionTemplateHelloWorld.doStuff',
+      (message: string) => {
+        doStuffCount += 1;
+        // Inform subscribers of the update
+        onDoStuffEmitter.emit({ count: doStuffCount });
 
-      // Respond to the sender of the command with the news
-      return {
-        response: `The template did stuff ${doStuffCount} times! ${message}`,
-        occurrence: doStuffCount,
-      };
-    },
+        // Respond to the sender of the command with the news
+        return {
+          response: `The template did stuff ${doStuffCount} times! ${message}`,
+          occurrence: doStuffCount,
+        };
+      },
     );
 
-  context.registrations.add(
-    await reactWebViewProviderPromise,
-    onDoStuffEmitter,
-    await doStuffCommandPromise,
+    context.registrations.add(
+      await reactWebViewProviderPromise,
+      onDoStuffEmitter,
+      await doStuffCommandPromise,
     )
     ...
 }
@@ -244,8 +244,8 @@ export async function activate(context: ExecutionActivationContext) {
 In our webview file `src/your-extension.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
 
 ```typescript
-import papi, { logger } from "papi-frontend";
-import { useEvent } from "papi-frontend/react";
+import papi, { logger } from "@papi/frontend";
+import { Button, useEvent } from 'platform-bible-react';
 import type { DoStuffEvent } from "paranext-extension-template-hello-world";
 import { useCallback, useState } from "react";
 
@@ -253,7 +253,7 @@ globalThis.webViewComponent = function ExtensionTemplate() {
 	const [clicks, setClicks] = useState(0);
 
 	useEvent<DoStuffEvent>(
-		"extensionTemplateHelloWorld.doStuff",
+		papi.network.getNetworkEvent('extensionTemplateHelloWorld.doStuff'),
 		useCallback(({ count }) => setClicks(count), [])
 	);
 
