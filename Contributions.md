@@ -4,24 +4,26 @@ In this section, you will learn more about the way extensions integrate into the
 
 ## `/contributions` folder
 
-The contributions folder contains JSON files with various predetermined schemas that tell Platform.Bible about the menus items, settings, and localized strings that this extension contributes. These files are optional and only need to be included if an extension actually contributes something of the relevant type. The following naming convention is suggested for consistency and human-readability, but the files can be named as desired, as they are referenced by name in manifest.json:
+The contributions folder contains JSON files with various predetermined schemas that tell Platform.Bible about various static elements that this extension contributes like menus items, settings, and localized strings. These files are optional and only need to be included if an extension actually contributes something of the relevant type. The following naming convention is suggested for consistency and human-readability, but the files can be named as desired, as they are referenced by name in manifest.json:
 
 ```
 localizedStrings.json - Strings in one or more languages that will be displayed in the UI according to the language the the user has chosen to use in Platform.Bible.
 menus.json - Information about menu items to be integrated into the various standard menus that appear in Platform.Bible
 projectSettings.json - Information about project-specific settings that this extension stores.
 settings.json - Information about the current user's application settings that this extension stores.
+themes.json - Information about themes this extension provides for the application UI.
 ```
 
 ## `manifest.json` file
 
-For each file in the contributions folder, there is key-value pair in the `manifest.json` file that tells PLatform.Bible how to interpret that file's contents. These keys are optional and only need to be included if an extension actually contributes something of the relevant type:
+For each file in the contributions folder, there is key-value pair in the `manifest.json` file that tells Platform.Bible how to interpret that file's contents. These keys are optional and only need to be included if an extension actually contributes something of the relevant type:
 
 ```
 "menus": "contributions/menus.json",
 "settings": "contributions/settings.json",
 "projectSettings": "contributions/projectSettings.json",
 "localizedStrings": "contributions/localizedStrings.json",
+"themes": "contributions/themes.json",
 ```
 
 # Menus
@@ -80,3 +82,34 @@ See [How to use project settings with React](https://github.com/paranext/paranex
 In order to add localizations, you will need to create a localizedStrings.json file inside of your contributions folder. See [How to localize strings to another language in the UI](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#localize-strings-to-another-language-in-the-ui) for detailed instructions. 
 
 The Word List extension has a good example of a [localizedStrings.json](https://github.com/paranext/paratext-bible-extensions/blob/main/src/paratext-bible-word-list/contributions/localizedStrings.json) file. To understand more about the json structure you can look at the [localized strings model](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-utils/src/localized-strings.model.ts#L113). Basically, the localizations are grouped by language in objects that are named by their BCP 47 two letter code. That language object then holds key value pairs where the key is the localizedStringKey and the value is the translation in the language specified in the language object name. The guidelines for creating keys for localized strings is described in the [code style guide](https://github.com/paranext/paranext/wiki/Code-Style-Guide#localized-strings-guidelines).
+
+# Themes
+
+Extensions can define themes for the application UI to use in a themes file (in the extension template, this file is `contributions/themes.json`). Themes come in families and types. A theme family is a group of themes that are associated together. A theme family has multiple themes, each with its own type. The two special types that can be toggled between are `light` and `dark` theme types, but extensions can define other types if they want.
+
+The themes contribution file is laid out as such:
+
+```json
+{
+  "myThemeFamily": {
+    "light": {
+      "label": "%theme_label_myThemeFamily_light%",
+      "cssVariables": {
+        "background": "0 0% 50%"
+      }
+    },
+    "dark": {
+      "label": "%theme_label_myThemeFamily_dark%",
+      "cssVariables": {
+        "background": "222.2 84% 25%",
+        "foreground": "210 40% 75%"
+      }
+    }
+  },
+  "myOtherThemeFamily": {
+    ...
+  }
+}
+```
+
+You can see the built-in themes [here](https://github.com/paranext/paranext-core/blob/main/src/shared/data/themes.data.json) to get an idea of all the fields you can provide.
