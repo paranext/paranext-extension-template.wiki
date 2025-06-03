@@ -76,10 +76,13 @@ An extension's `manifest.json` contains information about the extension and its 
 
 ### Example from extension template
 
+The [extension template's `manifest.json`](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) has many fields describing the capabilities of the extension. Following is a copy of the manifest.json for ease of reading, but please see [the file in its repository](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) for the most up-to-date version:
+
 ```json
 {
   "name": "paranextExtensionTemplate",
   "version": "0.0.1",
+  "publisher": "paranext",
   "displayData": "assets/displayData.json",
   "author": "Paranext",
   "license": "MIT",
@@ -91,6 +94,7 @@ An extension's `manifest.json` contains information about the extension and its 
   "settings": "contributions/settings.json",
   "projectSettings": "contributions/projectSettings.json",
   "localizedStrings": "contributions/localizedStrings.json",
+  "themes": "contributions/themes.json",
   "activationEvents": []
 }
 ```
@@ -100,6 +104,8 @@ An extension's `manifest.json` contains information about the extension and its 
 * **`name`**: Name of the extension ([`lowerCamelCase`](https://developer.mozilla.org/en-US/docs/Glossary/Camel_case))
 
 * **`version`**: Version of the extension. We expect version to be expressed as [semver](https://semver.org/) (looks like "0.1.3"), which may become a hard requirement in the future, so we recommend using it now.
+
+* **`publisher`**: Id of publisher who published this extension on the extension marketplace.
 
 * **`displayData`**: Path to JSON file that contains data shown to users about this extension in the extension marketplace.
 
@@ -130,6 +136,8 @@ An extension's `manifest.json` contains information about the extension and its 
 * **`projectSettings`**: Path to the JSON file containing data about settings that should be added for this extension to all projects that are opened by the application.
 
 * **`localizedStrings`**: Path to the JSON file containing localization strings used by the application. Note that an extension could contain only localization data if it was just trying to provide localized UI information for users who want to use Platform.Bible in a language other than English. This includes, but is not limited to, UI elements like labels, buttons, menu items, and dialogs.
+
+* **`themes`**: Path to the JSON file containing data about themes that should be added to the application for this extension.
 
 ## `package.json`
 
