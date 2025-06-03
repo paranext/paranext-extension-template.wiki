@@ -749,4 +749,50 @@ The first generic parameter of [`DataProviderDataType`](https://paranext.github.
 
 ***
 
+### Connect and use a SQLite database
+<details>
+<summary><i>Click here for details</i></summary>
+
+Extensions can use the [database service](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_database.service-model.IDatabaseService.html) on the PAPI that allows extensions to connect SQLite databases and run queries on them. Extension can access it via `papi.database`. Following are some particularly important methods on the database service:
+
+- Create a database connection using [`papi.database.openDatabase`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_database.service-model.IDatabaseService.html#:~:text=openDatabase%3A%20function). You receive a nonce that you must use to interact with that database:
+
+```ts
+const databaseNonce = await papi.database.openDatabase(`papi-extension://my-extension/assets/my-database.db`);
+```
+
+- Close a database connection using [`papi.database.closeDatabase`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_database.service-model.IDatabaseService.html#:~:text=closeDatabase%3A%20function). You must close the database at some point. You can close it during extension deactivation or whenever is appropriate:
+
+```ts
+await papi.database.closeDatabase(databaseNonce);
+```
+
+- Query the database and receive rows using [`papi.database.select`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_database.service-model.IDatabaseService.html#:~:text=d.ts%3A6958-,select%3A%20function,-select(%0A%C2%A0%C2%A0%C2%A0%C2%A0 ):
+
+```ts
+const lexicalReferenceTextRows = (await papi.database.select(
+        databaseNonce,
+        `SELECT DISTINCT
+            Id,
+            SomeData,
+            MyNumber
+          FROM
+	          MyTable;`,
+      )) as {
+        Id: string;
+        SomeData: string;
+        MyNumber: number;
+      }[];
+```
+
+- Query the database and receive information about what changed with [`papi.database.run`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_database.service-model.IDatabaseService.html#:~:text=d.ts%3A6896-,run%3A%20function,-run(%0A%C2%A0%C2%A0%C2%A0%C2%A0 )
+
+For now, only database files that are in an extension's assets folder may be connected to the database service, which means they are all read-only. This will [likely be expanded in the near future to include some kind of read/write files](https://paratextstudio.atlassian.net/browse/PT-3231).
+
+[Here is an example](https://github.com/paranext/paranext-core/blob/main/extensions/src/platform-lexical-tools/src/lexical-reference-text-manager.model.ts) of an extension interacting with the database service.
+
+</details>
+
+***
+
 *Are there other things you would like to see in this list? Feel free to [create a new issue](https://github.com/paranext/paranext-extension-template/issues) and describe what you think would be helpful!*
