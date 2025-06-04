@@ -795,4 +795,85 @@ For now, only database files that are in an extension's assets folder may be con
 
 ***
 
+### Add a new theme (theme family or theme type)
+<details>
+<summary><i>Click here for details</i></summary>
+
+See [Themes Contributions](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) for information about theme families and theme types, how partial theme definitions are built into full themes, and more.
+
+1. Locate the themes contribution file for your extension. This is identified by the [`themes` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`themes.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
+
+2. This themes file is laid out as a [`ThemeFamiliesById`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeFamiliesById.html) object in JSON notation. To the top-level object, add a key/value pair representing the theme family you want to add (or add a new theme type to). The keys for this top-level object should be the theme family ID, and the values should be a [ThemeFamily](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeFamily.html) object of key/value pairs representing the theme types you want to add. The keys for this second-level object should be the theme type, and the values should be a [ThemeDefinition](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeDefinition.html) object that contains the information about how the theme should look. Here is the general format to use:
+
+```json
+{
+  "myThemeFamily": {
+    "light": {
+      "label": "%theme_label_myThemeFamily_light%",
+      "cssVariables": {
+        "background": "0 0% 50%"
+      }
+    },
+    "dark": {
+      "label": "%theme_label_myThemeFamily_dark%",
+      "cssVariables": {
+        "background": "222.2 84% 25%",
+        "foreground": "210 40% 75%",
+        ...
+      }
+    },
+    "otherType": {
+      ...
+    }
+  },
+  "myOtherThemeFamily": {
+    ...
+  }
+}
+```
+
+3. Provide localization values for all of the [`LocalizeKey`](https://paranext.github.io/paranext-core/platform-bible-utils/types/LocalizeKey.html) values in the labels from your `themes.json` file. See [the How To about localizing strings](#localize-strings-to-another-language-in-the-application-ui) for more information. You should provide localization values for English (`en`) in addition to any other languages you are targeting.
+
+</details>
+
+***
+
+### Interact with the application theme
+<details>
+<summary><i>Click here for details</i></summary>
+
+An extension can interact with the application theme in many ways using [`papi.themes`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_theme.service-model.IThemeService.html). Following are some notable things you can do:
+
+- `papi.themes.getAllThemes` allows you to get all the available application themes
+
+```ts
+const allThemes = await papi.themes.getAllThemes();
+```
+
+- `papi.themes.getCurrentTheme` allows you to get the current application theme
+
+```ts
+const currentThemeDefinition = await papi.themes.getCurrentTheme();
+```
+
+- `papi.themes.setCurrentTheme` allows you to set the theme to a different available theme
+
+```ts
+await papi.themes.setCurrentTheme({ themeFamilyId: 'paratext', type: 'dark' });
+```
+
+- `papi.themes.getShouldMatchSystem` and `papi.themes.setShouldMatchSystem` allow you to get and set whether the current theme should automatically swap to match the system UI theme (only `light` and `dark` are supported currently). If this is `true` and the current theme family has both `light` and `dark` theme types defined, the theme will stay synced to the system UI theme.
+
+```ts
+const shouldMatchSystem = await papi.themes.getShouldMatchSystem();
+...
+await papi.themes.setShouldMatchSystem(true);
+```
+
+[Here is an example](https://github.com/paranext/platform-bible-sample-extensions/blob/a0bb89e40921eead30d67501f14f0d4a2a3e2f98/src/theme-selector/src/theme-selector.web-view.tsx) of an extension interacting with the theme service.
+
+</details>
+
+***
+
 *Are there other things you would like to see in this list? Feel free to [create a new issue](https://github.com/paranext/paranext-extension-template/issues) and describe what you think would be helpful!*
