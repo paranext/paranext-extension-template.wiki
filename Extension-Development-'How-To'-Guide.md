@@ -799,7 +799,7 @@ For now, only database files that are in an extension's assets folder may be con
 <details>
 <summary><i>Click here for details</i></summary>
 
-See [Themes Contributions](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) for information about theme families and theme types, how partial theme definitions are built into full themes, and more.
+An extension can add new themes using contributions. See [Themes Contributions](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) for information about theme families and theme types, how partial theme definitions are built into full themes, and more.
 
 1. Locate the themes contribution file for your extension. This is identified by the [`themes` value in your `manifest.json` file](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#manifestjson). Typically, it is [`themes.json` in your `contributions` folder](https://github.com/paranext/paranext-extension-template/wiki/Extension-Anatomy#example-from-extension-template).
 
@@ -842,7 +842,7 @@ See [Themes Contributions](https://github.com/paranext/paranext-extension-templa
 <details>
 <summary><i>Click here for details</i></summary>
 
-An extension can interact with the application theme in many ways using [`papi.themes`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_theme.service-model.IThemeService.html). Following are some notable things you can do:
+An extension can interact with the application theme in many ways using [`papi.themes`](https://paranext.github.io/paranext-core/papi-dts/types/shared_services_theme.service-model.IThemeService.html). Following are some notable things you can do with the theme service:
 
 - `papi.themes.getAllThemes` allows you to get all the available application themes
 
@@ -871,6 +871,8 @@ await papi.themes.setShouldMatchSystem(true);
 ```
 
 [Here is an example](https://github.com/paranext/platform-bible-sample-extensions/blob/a0bb89e40921eead30d67501f14f0d4a2a3e2f98/src/theme-selector/src/theme-selector.web-view.tsx) of an extension interacting with the theme service.
+
+See [Themes Contributions](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) for information about theme families and theme types, how partial theme definitions are built into full themes, and more.
 
 </details>
 
