@@ -115,3 +115,7 @@ The themes contribution file is a [`ThemeFamiliesById`](https://paranext.github.
 You can see the [ThemeDefinition](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeDefinition.html) type and [the built-in themes](https://github.com/paranext/paranext-core/blob/main/src/shared/data/themes.data.json) to get an idea of all the fields you can provide. If a `ThemeDefinition` does not contain a value for a specific field, it will be inherited from the default theme for the matching theme type. For example, the `dark` theme in the `myThemeFamily` example above does not provide a value for `secondary-foreground`, so that will be inherited from the default theme's `dark` type `secondary-foreground` value.
 
 In Platform.Bible, [`''` is the default theme family](https://github.com/paranext/paranext-core/blob/main/src/shared/data/platform.data.ts#L11). In Paratext 10 Studio, `paratext` is the default theme family.
+
+See [How to add a new theme (theme family or theme type)](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-theme-theme-family-or-theme-type)
+
+See [How to interact with the application theme](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#interact-with-the-application-theme)
