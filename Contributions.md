@@ -87,7 +87,7 @@ The Word List extension has a good example of a [localizedStrings.json](https://
 
 Extensions can define themes for the application UI to use in a themes file (in the extension template, this file is `contributions/themes.json`). Themes come in families and types. A theme family is a group of themes that are associated together. A theme family has multiple themes, each with its own type. The two special types that can be toggled between are `light` and `dark` theme types, but extensions can define other types if they want.
 
-The themes contribution file is laid out as such:
+The themes contribution file is a [`ThemeFamiliesById`](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeFamiliesById.html) object and is laid out as such:
 
 ```json
 {
@@ -112,4 +112,6 @@ The themes contribution file is laid out as such:
 }
 ```
 
-You can see the built-in themes [here](https://github.com/paranext/paranext-core/blob/main/src/shared/data/themes.data.json) to get an idea of all the fields you can provide.
+You can see the [ThemeDefinition](https://paranext.github.io/paranext-core/platform-bible-utils/interfaces/ThemeDefinition.html) type and [the built-in themes](https://github.com/paranext/paranext-core/blob/main/src/shared/data/themes.data.json) to get an idea of all the fields you can provide. If a `ThemeDefinition` does not contain a value for a specific field, it will be inherited from the default theme for the matching theme type. For example, the `dark` theme in the `myThemeFamily` example above does not provide a value for `secondary-foreground`, so that will be inherited from the default theme's `dark` type `secondary-foreground` value.
+
+In Platform.Bible, [`''` is the default theme family](https://github.com/paranext/paranext-core/blob/main/src/shared/data/platform.data.ts#L11). In Paratext 10 Studio, `paratext` is the default theme family.
