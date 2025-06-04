@@ -458,7 +458,7 @@ You can also style your web view by creating a `.scss` file and adding CSS or [S
 
 ### Matching Application Theme
 
-Users may apply various themes (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
+Users may apply various [themes](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
 
 > [!NOTE]
 > Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your web views, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
@@ -466,7 +466,7 @@ Users may apply various themes (e.g. dark or light theme) in Platform.Bible. In 
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
 ![image](https://github.com/user-attachments/assets/75f0962b-9fb7-41d9-a060-985cb0e2ee9c)
 
-When a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, the WebView's definition takes precedence. If you want to keep up-to-date with Platform's styling, you'll need to [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you include shadcn/ui components directly in your extension code instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
+As of [`v0.4.0`](https://github.com/paranext/paranext-core/commit/9567796488e2bc472e0f5fa03fa4560cff94453d), when a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, `platform-bible-react`'s TailwindCSS definitions takes precedence. This means your extension will automatically stay in sync with the styles of the version of Platform.Bible that is running your extension. However, to make sure you have all the latest style updates while developing your WebView, we recommend that you [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you include shadcn/ui components directly in your extension code instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
 
 > [!NOTE]
 > `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
@@ -475,12 +475,10 @@ When a WebView's version of TailwindCSS definitions differ from the definitions 
 
 The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file.
 
-> [!WARNING]
-> Omit the `.css` extension when providing paths to local CSS files in `SCSS`.
-> ```scss
-> @use './path/to/src/tailwind';
-> ```
-> 
+```scss
+@use './path/to/src/tailwind';
+```
+
 For example, if your web view style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your web view:
 
 ```scss
@@ -495,7 +493,7 @@ Please note the following important points about the way Tailwind CSS is configu
 
 - The extension template's Tailwind's configuration is set up with the [prefix `tw-`](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L14), so all tailwind classes must have `tw-` at the beginning. For example, to set a [background color](https://tailwindcss.com/docs/background-color) to purple, instead of using `bg-purple-500`, you must use `tw-bg-purple-500`. This prefix is important because this Tailwind setup's prefix must match the prefix of the Tailwind setup in `platform-bible-react`. Read more about the significance of the prefix in the [`platform-bible-react` `cn` function documentation](https://paranext.github.io/paranext-core/platform-bible-react/functions/cn.html).
 - [Tailwind's preflight](https://tailwindcss.com/docs/preflight) is enabled by default, meaning some default HTML tag styles are significantly modified. You can [disable it](https://tailwindcss.com/docs/preflight#disabling-preflight) or [restrict its scope](https://www.npmjs.com/package/tailwindcss-scoped-preflight) if desired. However, we generally recommend instead using [`@tailwindcss/typography`](https://github.com/tailwindlabs/tailwindcss-typography), included in the extension template's Tailwind configuration by default, when displaying flowing content.
-- The extension template's Tailwind's configuration has [additional colors](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L25) set up to apply the colors of the currently enabled theme in Platform.Bible (e.g. dark or light theme). You can match to these colors without using Tailwind by [applying the color variables manually in your CSS](#matching-application-theme), but Tailwind makes it easy. Simply apply the class corresponding to the appropriate CSS property and theme color variable name. For example, instead of creating your own class that applies the property `background-color: hsl(var(--primary))`, you can use the class `tw-bg-primary`.
+- The extension template's Tailwind's configuration has [additional colors](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L25) set up to apply the colors of the [currently enabled theme](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#interact-with-the-application-theme) in Platform.Bible (e.g. dark or light theme). You can match to these colors without using Tailwind by [applying the color variables manually in your CSS](#matching-application-theme), but Tailwind makes it easy. Simply apply the class corresponding to the appropriate CSS property and theme color variable name. For example, instead of creating your own class that applies the property `background-color: hsl(var(--primary))`, you can use the class `tw-bg-primary`.
 
 # Running Platform.Bible with your extension
 
