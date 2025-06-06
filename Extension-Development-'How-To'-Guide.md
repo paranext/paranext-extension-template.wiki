@@ -878,4 +878,39 @@ See [Themes Contributions](https://github.com/paranext/paranext-extension-templa
 
 ***
 
+### Add a Tab Toolbar
+<details>
+<summary><i>Click here for details</i></summary>
+
+An extension can choose whether or not to include a toolbar as a part of their extension. If a webview doesn't need an entire toolbar, there is a variant that is just the project menu that can be opened from a floating action buttton. The menu button icon and some of the menu items can be customized. The full toolbar is the default version of the toolbar.
+
+## Enable toolbar in Web View
+
+To see any version of the toolbar, first you will need to set shouldShowToolbar to true in the WebViewTapProps of your web view. See [web view documentation](https://github.com/paranext/paranext-core/blob/365ca8ddaedd553dbc5d6d2e742c6eda23b607e5/src/shared/models/web-view.model.ts#L222) for more information about ShouldShowToolbar.
+
+To actually insert a toolbar into a webview, add a ```TabToolbar``` component. See [Tab Toolbar](https://github.com/paranext/paranext-core/blob/24b40cb1d5f784f8aaa1e62b2e5d5a4739c36007/lib/platform-bible-react/src/components/advanced/tab-toolbar.component.tsx#L8) for more info.
+
+```ts
+shouldShowToolbar: true,
+``` 
+## Anatomy of Default Toolbar
+![image](https://github.com/user-attachments/assets/8b487424-c0ae-4e0c-be0f-bfac6bb03823)
+(Note toolbar items are just random test items to show where the groups are)
+
+Going from the start to the end (left to right in LTR languages):
+1. Project Menu: displayed as a hamburger menu (three horizontal lines) icon at the start of the toolbar. Displays project related menu items (e.g. project inventories or checks that will run on the current project). Extension developers can add custom menu items to this menu by adding them to ```projectMenuData```
+1. Start Area Children: Toolbar items that will be displayed after the project menu in the toolbar item section at the start of the toolbar. This area is recommended for toolbar items related to inner navigation. Toolbar items for this section can be added as ReactNodes to ```startAreaChildren```.
+1. Center Area Children: Toolbar items that will be displayed in the center toolbar item section of the toolbar. This area is recommended for toolbar items related to tools. Toolbar items for this section can be added as ReactNodes to ```centerAreaChildren```.
+1. End Area Children: Toolbar items that will be displayed before the view menu in the toolbar item section at the end of the toolbar. This area is recommended for toolbar items related to secondary tools and view options. Toolbar items for this section can be added as ReactNodes to ```endAreaChildren```.
+1. View Menu: displayed as a kebab menu (three vertical dots) icon at the end of the toolbar. Displays appearance and view related menu items (e.g. zoom). Extension developers can add custom menu items to this menu by adding them to ```tabViewMenuData```.
+
+## Anatomy of Menu Button Variant of the Tab Toolbar
+![image](https://github.com/user-attachments/assets/8e9af10a-f606-44f9-b1be-b1f96f6d7434)
+
+1. Project Menu: displayed as a hamburger menu icon by default at the start of the toolbar. The hamburger menu icon can be replaced by another icon by setting ```menuButtonIcon```. The project menu displays project related menu items (e.g. project inventories or checks that will run on the current project). Extension developers can add custom menu items to this menu by adding them to ```projectMenuData```.
+
+</details>
+
+***
+
 *Are there other things you would like to see in this list? Feel free to [create a new issue](https://github.com/paranext/paranext-extension-template/issues) and describe what you think would be helpful!*
