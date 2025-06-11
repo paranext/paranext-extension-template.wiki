@@ -34,8 +34,8 @@ To debug your extension running in the **Platform.Bible** application:
    * on Windows PowerShell `$env:ELECTRON_IS_DEV=1`.
    * on Linux and macOS `export ELECTRON_IS_DEV=1`.
 4. Run the application:
-   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path\to\my\built\extension>`.
-   * on Linux and macOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path/to/my/built/extension>`.
+   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --remote-allow-origins=http://localhost:9223 --extensions <path\to\my\built\extension>`.
+   * on Linux and macOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --remote-allow-origins=http://localhost:9223 --extensions <path/to/my/built/extension>`.
    * **Note:** Extension paths (using `--extensions` switch) can be absolute or relative to where the app is run from.
    * **Note:** Instead of using the `--extensions` switch, you can build or copy your built extension into the `./release/build/<os>-unpacked/resources/extensions/<my-extension-name>/` folder (where `<os>` is the same as in step 2).
 5. In **VS Code**, add breakpoints in `main.ts` or below, i.e. in your extension backend code.
