@@ -207,7 +207,7 @@ import extensionTemplateReact from "./extension-template.web-view?inline";
 import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
 ```
 
-Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` and provides the React web views when the PAPI requests them.
+Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `openWebView()` and provides the React web views when the PAPI requests them.
 
 ```typescript
 const reactWebViewType = "paranext-extension-template.react";
@@ -217,7 +217,7 @@ const reactWebViewType = "paranext-extension-template.react";
 papi requests them
 */
 const reactWebViewProvider: IWebViewProvider = {
-	async getWebView(
+	async openWebView(
 		savedWebView: SavedWebViewDefinition
 	): Promise<WebViewDefinition | undefined> {
 		if (savedWebView.webViewType !== reactWebViewType)
@@ -242,7 +242,7 @@ const reactWebViewProviderPromise = papi.webViewProviders.register(
 	reactWebViewProvider
 );
 
-papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
+papi.webViews.openWebView(reactWebViewType, undefined, { existingId: "?" });
 ```
 
 ### Register Commands
