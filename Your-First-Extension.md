@@ -157,7 +157,7 @@ import type {
 export async function activate(context: ExecutionActivationContext) {
 	logger.info("Extension template is activating!");
 
-	const reactWebViewProviderPromise = papi.webViewProviders.register(
+	const reactWebViewProviderPromise = papi.webViewProviders.registerWebViewProvider(
 		reactWebViewType,
 		reactWebViewProvider
 	);
