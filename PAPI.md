@@ -517,7 +517,7 @@ Handles registering web view providers and serving web views around the papi. Th
 
 Event that emits with webView info when a webView is added
 
-### getWebView
+### openWebView
 
 Creates a new web view or gets an existing one depending on if you request an existing one and if the web view provider decides to give that existing one to you.
 
