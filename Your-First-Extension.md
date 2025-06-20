@@ -47,7 +47,7 @@ Most of these changes can be made using a **search and replace** operation, exce
 - `README.md`
 - `package-lock.json`
 - `package.json`
-- `public/manifest.json`
+- `manifest.json`
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
 - `src/main.ts` (see details in the [Webview provider](#webviewProviderHeading) section below)
 
@@ -55,7 +55,7 @@ Most of these changes can be made using a **search and replace** operation, exce
 
 - **Search for:** paranext-extension-template
   **Replace with:** hello-world
-- Next manually edit the `package.json` and `public/manifest.json`
+- Next manually edit the `package.json` and `manifest.json`
 
 Finally, save your changes and run `npm start` to ensure the extension works as expected.
 
