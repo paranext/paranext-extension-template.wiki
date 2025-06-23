@@ -178,7 +178,7 @@ Next we can make our basic button do stuff using commands. Let's create a counte
 
 #### Types (.d.ts) file
 
-We need to define the event and command that we want to use to count and save the `<Button>` clicks. First we declare our event inside of the module that was already made for us. `DoStuffEvent` contains a variable `count` to track the number of times the extension runs the command. Inside of `papi-shared-types` we declare a `CommandHandler` so that the PAPI knows about our command and its function type and so other extensions can have access to our command. Our command is going to accept a `string` and return a `string` and `number`.
+We need to define the event and command that we want to use to count and save the `<Button>` clicks. First we declare our event inside of the module that was already made for us. `DoStuffEvent` contains a variable `count` to track the number of times the extension runs the command. Inside of `papi-shared-types` we declare a `CommandHandlers` so that the PAPI knows about our command and its function type and so other extensions can have access to our command. Our command is going to accept a `string` and return a `string` and `number`.
 
 ```typescript
 declare module "paranext-extension-template-hello-world" {
