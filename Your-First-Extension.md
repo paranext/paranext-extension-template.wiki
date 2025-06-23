@@ -105,7 +105,7 @@ Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The co
 
 In this section and the following one, you will fill out the contents of `src/main.ts`. This tutorial will walk through creating a React WebView provider only. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`.
 
-First, import the web view definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `openWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+First, import the web view definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
 import type {
@@ -122,7 +122,7 @@ const reactWebViewType = "paranextExtensionTemplate.react";
  * Simple web view provider that provides React web views when papi requests them
  */
 const reactWebViewProvider: IWebViewProvider = {
-	async openWebView(
+	async getWebView(
 		savedWebView: SavedWebViewDefinition
 	): Promise<WebViewDefinition | undefined> {
 		if (savedWebView.webViewType !== reactWebViewType)
