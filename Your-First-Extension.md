@@ -425,7 +425,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
     return this.setInternal(verseRef, data);
   }
 
-  getVerse = async (verseRef: string) => {
+  async getVerse(verseRef: string) {
     // Just get notifications of updates with the 'notify' selector
     if (verseRef === 'notify') return undefined;
     const selector = this.#getSelector(verseRef);
@@ -458,7 +458,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
       return `[${this.heresyWarning} ${this.heresyCount}] ${responseVerse.text}`;
     }
     return responseVerse.text;
-  };
+  }
 ```
 
 ##### Heresy get and set
