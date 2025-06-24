@@ -300,8 +300,7 @@ Inside of the types file, declare the types of data the provider will use and sh
 ```typescript
 // Only showing additions. Command, events, etc. that were already added are not included
 declare module "paranext-extension-template-hello-world" {
-	import type { DataProviderDataType } from "shared/models/data-provider.model";
-	import type IDataProvider from "shared/models/data-provider.interface";
+	import type { DataProviderDataType, IDataProvider } from '@papi/core';
 
 	export type ExtensionVerseSetData =
 		| string
@@ -336,19 +335,18 @@ declare module "papi-shared-types" {
 
 #### Create data provider
 
-In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `papi-backend` import. Create your data provider, declare any variables, and add a constructor.
+In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is copied from `paranext-extension-template-hello-world`. It is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `@papi/backend` import. Create your data provider, declare any variables, and add a constructor.
 
 ```typescript
 import { VerseRef } from '@sillsdev/scripture';
-import { logger, DataProviderEngine } from 'papi-backend'
-import type IDataProviderEngine from 'shared/models/data-provider-engine.model';
+import papi, { DataProviderEngine, logger } from '@papi/backend'
+import type { DataProviderUpdateInstructions, IDataProviderEngine } from '@papi/core';
 import type {
   DoStuffEvent,
   ExtensionVerseDataTypes,
   ExtensionVerseSetData,
 } from 'paranext-extension-template-hello-world';
 import type { UsfmDataProvider } from 'usfm-data-provider';
-import type { DataProviderUpdateInstructions } from 'shared/models/data-provider.model';
 
 class QuickVerseDataProviderEngine
   extends DataProviderEngine<ExtensionVerseDataTypes>
@@ -506,14 +504,15 @@ context.registrations.add(await quickVerseDataProviderPromise);
 
 #### Use data provider in webview
 
-Update the imports to include the data types and provider from the types declaration file. Update the `papi-frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
+Update the imports to include the data types and provider from the types declaration file. Update the `@papi/frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
 
 Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
 
 ```typescript
 import type { DoStuffEvent } from "paranext-extension-template-hello-world";
-import { useData, useDataProvider, useEvent } from "papi-frontend/react";
-import papi, { logger } from "papi-frontend";
+import { useEvent } from 'platform-bible-react';
+import { useData, useDataProvider } from "@papi/frontend/react";
+import papi, { logger } from "@papi/frontend";
 
 const extensionVerseDataProvider = useDataProvider(
 	"paranextExtensionTemplate.quickVerse"
