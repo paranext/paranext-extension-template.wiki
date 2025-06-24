@@ -477,7 +477,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
 
 ```typescript
   // Does nothing, so we don't need to use `this`
-  // eslint-disable-next-line class-methods-use-this
+  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async setChapter() {
     // We are not supporting setting chapters now, so don't update anything
     return false;
