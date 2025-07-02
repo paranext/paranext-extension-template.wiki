@@ -56,6 +56,10 @@ Although in step 7 above, you can also select _Attach to Renderer_ to debug the 
 
 ## Reload Extensions When They Change
 
-When you change and rebuild your extension, **Platform.Bible** will automaticaly restart extensions to load your changes. If that doesn't work like you expect you can always reload extensions manually:
-1. In Platform.Bible, hold the _Shift_ key and click the main menu.
-2. Click **Reload Extensions** to reload your extension.
+When you change and rebuild your extension, **Platform.Bible** will automaticaly restart extensions to load your changes. If that doesn't work like you expect, you can reload extensions manually:
+
+1. Download and install [the Reload Extension Host extension](https://github.com/tjcouch-sil/platform-bible-extension-reload-extension-host/releases)
+2. In Platform.Bible, click the main menu.
+3. Click **Reload Extension Host** to reload the extension host and all installed extensions.
+
+Alternatively, you can run the command `platform.restartExtensionHost` to restart the extension host.
