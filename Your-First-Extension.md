@@ -1,6 +1,6 @@
 ## Introduction
 
-This template is designed to help you create Platform.Bible extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
+This template is designed to help you create [Platform.Bible](https://platform.bible/) extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
 
 ## Template Contents
 
