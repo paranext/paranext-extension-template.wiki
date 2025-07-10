@@ -3,14 +3,20 @@
 
 
 ## Running your extension in an app
-To run an extension against a release build of the software, put it in:
+To run an extension against a release build of the software, put it in the following location depending on your operating system and which application you are running:
 
-```
-~/.platform.bible/installed-extensions     # Platform
-~/.paratext-10-studio/installed-extensions # Paratext 10 Studio
-
-# On Windows, replace `~` with `%USERPROFILE%`
-```
+- Platform.Bible:
+  - Windows: `%USERPROFILE%/.platform.bible/installed-extensions`
+  - Mac: `~/.platform.bible/installed-extensions`
+  - Linux
+    - Running in Snap (expected): `~/snap/platform-bible/common/app/installed-extensions`
+    - Running outside of Snap (uncommon): `~/.platform.bible/installed-extensions`
+- Paratext 10 Studio:
+  - Windows: `%USERPROFILE%/.paratext-10-studio/installed-extensions`
+  - Mac: `~/.paratext-10-studio/installed-extensions`
+  - Linux
+    - Running in Snap (expected): `~/snap/paratext-10-studio/common/app/installed-extensions`
+    - Running outside of Snap (uncommon): `~/.paratext-10-studio/installed-extensions`
 
 Alternatively for repos made with the extension template, you can specify paths to extensions by appending arguments
 
@@ -18,7 +24,7 @@ Alternatively for repos made with the extension template, you can specify paths 
   RUN-APP --extensions PATH-TO-EXTENSION-1 PATH-TO-EXTENSION-2 ...   # to specific extensions
   RUN-APP --extensionDirs PATH-TO-DIR-1 PATH-TO-DIR-1 ...            # to directories containing extensions
   ```
-to whatever command `RUN-APP` you'd usually use to run Platform or Paratext Studio.
+to whatever command `RUN-APP` you'd usually use to run Platform.Bible or Paratext Studio.
  
 
 ## Debug the Backend
