@@ -25,6 +25,8 @@ Alternatively for repos made with the extension template, you can specify paths 
   RUN-APP --extensionDirs PATH-TO-DIR-1 PATH-TO-DIR-1 ...            # to directories containing extensions
   ```
 to whatever command `RUN-APP` you'd usually use to run Platform.Bible or Paratext Studio.
+
+Note: when running the application in Snap on Linux, if *unzipped* extension *folders* (extension zips are ok) are provided via command line arguments, those extensions will not be able to launch separate processes due to [sandbox permission restrictions](https://forum.snapcraft.io/t/personal-files-and-execute-permissions/47471).
  
 
 ## Debug the Backend
