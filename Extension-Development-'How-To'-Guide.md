@@ -262,7 +262,7 @@ Now you can use and manipulate the project setting with `setting`, `setSetting`,
 <details>
 <summary><i>Click here for details</i></summary>
 
-Menu columns define vertical sections in a menu where groups and items are organized. Columns are most commonly used in the main application menu and web view top menus.
+Menu columns define vertical sections in a menu where groups and items are organized. Columns are most commonly used in the main application menu and WebView top menus.
 
 You can define columns in the following places in your `menus.json` contribution file:
 
@@ -488,7 +488,7 @@ Example:
         "label": "%helloWorld.topMenuItem%",
         "command": "helloWorld.helloWorld",
         "tooltip": "%helloWorld.topMenuItemTooltip%",
-        "localizeNotes": "Top menu item in default web view that triggers the helloWorld command"
+        "localizeNotes": "Top menu item in default WebView that triggers the helloWorld command"
       }
     ]
   },
@@ -506,7 +506,7 @@ Example:
         "label": "%helloWorld.contextMenuItem%",
         "command": "helloWorld.helloWorld",
         "tooltip": "%helloWorld.contextMenuItemTooltip%",
-        "localizeNotes": "Context menu item in default web view that triggers the helloWorld command"
+        "localizeNotes": "Context menu item in default WebView that triggers the helloWorld command"
       }
     ]
   },
@@ -528,7 +528,7 @@ Example:
             "label": "%helloWorld.webViewTopMenuItem%",
             "command": "helloWorld.helloWorld",
             "tooltip": "%helloWorld.webViewTopMenuItemTooltip%",
-            "localizeNotes": "Top menu item in helloWorld web view that triggers the helloWorld command"
+            "localizeNotes": "Top menu item in helloWorld WebView that triggers the helloWorld command"
           }
         ]
       },
@@ -546,7 +546,7 @@ Example:
             "label": "%helloWorld.webViewContextMenuItem%",
             "command": "helloWorld.helloWorld",
             "tooltip": "%helloWorld.webViewContextMenuItemTooltip%",
-            "localizeNotes": "Context menu item in helloWorld web view that triggers the helloWorld command"
+            "localizeNotes": "Context menu item in helloWorld WebView that triggers the helloWorld command"
           }
         ]
       }
@@ -882,11 +882,11 @@ See [Themes Contributions](https://github.com/paranext/paranext-extension-templa
 <details>
 <summary><i>Click here for details</i></summary>
 
-An extension can choose whether or not to include a toolbar as a part of their extension. If a webview doesn't need an entire toolbar, there is a variant that is just the project menu that can be opened from a floating action buttton. The menu button icon and some of the menu items can be customized. The full toolbar is the default version of the toolbar.
+An extension can choose whether or not to include a toolbar as a part of their extension. If a WebView doesn't need an entire toolbar, there is a variant that is just the project menu that can be opened from a floating action button. The menu button icon and some of the menu items can be customized. The full toolbar is the default version of the toolbar.
 
-## Enable toolbar in Web View
+## Enable toolbar in WebView
 
-To see any version of the toolbar, first you will need to set shouldShowToolbar to true in the WebViewTapProps of your web view. See [web view documentation](https://github.com/paranext/paranext-core/blob/365ca8ddaedd553dbc5d6d2e742c6eda23b607e5/src/shared/models/web-view.model.ts#L222) for more information about ShouldShowToolbar.
+To see any version of the toolbar, first you will need to set shouldShowToolbar to true in the WebViewTapProps of your WebView. See [WebView documentation](https://github.com/paranext/paranext-core/blob/365ca8ddaedd553dbc5d6d2e742c6eda23b607e5/src/shared/models/web-view.model.ts#L222) for more information about ShouldShowToolbar.
 
 To actually insert a toolbar into a webview, add a ```TabToolbar``` component. See [Tab Toolbar](https://github.com/paranext/paranext-core/blob/24b40cb1d5f784f8aaa1e62b2e5d5a4739c36007/lib/platform-bible-react/src/components/advanced/tab-toolbar.component.tsx#L8) for more info.
 
