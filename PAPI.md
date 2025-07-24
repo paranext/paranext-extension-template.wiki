@@ -112,7 +112,7 @@ import papi from "papi-backend";
 
 This file contains the interfaces, classes, and functions related to events and event emitters. The `PapiEventEmitter` is an event manager that accepts subscriptions to an event and runs the subscription callbacks when the event is emitted.
 
-`EventEmitter` is a class that allows you to create events and subscribe to them. This class is local which means that it cannot cross or go between the four processes (main, renderer, extension-host, c#). There are no predefined events for extensions, they are unique to the design of your extension.
+`EventEmitter` is a class that allows you to create events and subscribe to them. This class is local which means that it cannot cross or go between the four processes (main, renderer, extension-host, C#). There are no predefined events for extensions, they are unique to the design of your extension.
 
 ```
 /src/shared/models/papi-event.model.ts
@@ -483,7 +483,7 @@ shared/services/network.service.ts
 
 [Link to file in Github](https://github.com/paranext/paranext-core/blob/main/src/shared/services/network.service.ts)
 
-The network service handles requests, responses, subscriptions, etc. to the backend. It serves as a connection between extensions. An example of this connection would be an extension using the c# process to access usfm data provider. The parts of this service that are exposed on the PAPI are included in `papiNetworkService`, and listed below.
+The network service handles requests, responses, subscriptions, etc. to the backend. It serves as a connection between extensions. An example of this connection would be an extension using the C# process to access USFM data provider. The parts of this service that are exposed on the PAPI are included in `papiNetworkService`, and listed below.
 
 ## `onDidClientConnect`
 
