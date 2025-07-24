@@ -49,7 +49,7 @@ Most of these changes can be made using a **search and replace** operation, exce
 - `package.json`
 - `manifest.json`
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
-- `src/main.ts` (see details in the [Webview provider](#webviewProviderHeading) section below)
+- `src/main.ts` (see details in the [WebView provider](#webViewProviderHeading) section below)
 
 #### Search and replace:
 
@@ -59,13 +59,13 @@ Most of these changes can be made using a **search and replace** operation, exce
 
 Finally, save your changes and run `npm start` to ensure the extension works as expected.
 
-### Web Views
+### WebViews
 
-The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so that we can see our extension inside of Platform.Bible. In order to add a webview we need a few things- the content to display in the webview and styles for that content, a webview provider, and to register, get, and resolve the webview inside of our `activate()` function.
+The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) so that we can see our extension inside of Platform.Bible. In order to add a WebView we need a few things–the content to display in the WebView and styles for that content, a WebView provider, and to register, get, and resolve the WebView inside of our `activate()` function.
 
-#### Webview content
+#### WebView content
 
-First, we will create a React webview. Create a new file `src/web-views/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+First, we will create a React WebView. Create a new file `src/web-views/your-extension.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#webview-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
 import { Button } from "platform-bible-react";
@@ -82,14 +82,14 @@ globalThis.webViewComponent = function ExtensionTemplate() {
 };
 ```
 
-<!-- Now let's create an HTML webview. Create a new file `src/web-views/your-extension.web-view.html`.
+<!-- Now let's create an HTML WebView. Create a new file `src/web-views/your-extension.web-view.html`.
 
 ```typescript
 ``` -->
 
-#### Webview styles
+#### WebView styles
 
-Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The code below applies to the `<div>` in our React web view.
+Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The code below applies to the `<div>` in our React WebView.
 
 ```scss
 .title {
@@ -101,11 +101,11 @@ Create a new file `src/web-views/your-extension.web-view.css` (or .scss). The co
 }
 ```
 
-#### <a name="webviewProviderHeading"></a>Webview provider
+#### <a name="webViewProviderHeading"></a>WebView provider
 
 In this section and the following one, you will fill out the contents of `src/main.ts`. This tutorial will walk through creating a React WebView provider only. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`.
 
-First, import the web view definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+First, import the WebView definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
 import type {
@@ -119,7 +119,7 @@ import extensionTemplateReactStyles from "./web-views/your-extension.web-view.cs
 const reactWebViewType = "paranextExtensionTemplate.react";
 
 /**
- * Simple web view provider that provides React web views when papi requests them
+ * Simple WebView provider that provides React WebViews when papi requests them
  */
 const reactWebViewProvider: IWebViewProvider = {
 	async getWebView(
@@ -127,7 +127,7 @@ const reactWebViewProvider: IWebViewProvider = {
 	): Promise<WebViewDefinition | undefined> {
 		if (savedWebView.webViewType !== reactWebViewType)
 			throw new Error(
-				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`
+				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} WebView`
 			);
 		return {
 			...savedWebView,
@@ -143,7 +143,7 @@ const reactWebViewProvider: IWebViewProvider = {
 
 To integrate with the PAPI backend service, you'll need to add three new imports: the PAPI backend service itself, the PAPI logger, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
 
-Inside `activate()`, use the PAPI webview provider service to register the provider you’ve just created, specifying the type of webview. Then, use the webview service to either create a new webview or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new webview should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
+Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new WebView should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
 import papi, { logger } from "@papi/backend";
@@ -170,7 +170,7 @@ export async function activate(context: ExecutionActivationContext) {
 }
 ```
 
-`npm start` your extension and you should now see a webview with our basic `<Button>`.
+`npm start` your extension and you should now see a WebView with our basic `<Button>`.
 
 ### PAPI Commands and Using Events
 
@@ -239,9 +239,9 @@ export async function activate(context: ExecutionActivationContext) {
 }
 ```
 
-#### Using commands in webviews
+#### Using commands in WebViews
 
-In our webview file `src/your-extension.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
+In our WebView file `src/your-extension.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
 
 ```typescript
 import papi, { logger } from "@papi/frontend";
@@ -502,7 +502,7 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 context.registrations.add(await quickVerseDataProviderPromise);
 ```
 
-#### Use data provider in webview
+#### Use data provider in WebView
 
 Update the imports to include the data types and provider from the types declaration file. Update the `@papi/frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
 
@@ -533,7 +533,7 @@ return (
 );
 ```
 
-`npm start` and now we are collecting and displaying data from a provider in the webview.
+`npm start` and now we are collecting and displaying data from a provider in the WebView.
 
 ## Further Reading
 * [[Debugging Your Extension in the Production Application]]
