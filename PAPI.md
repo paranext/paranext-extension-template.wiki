@@ -72,7 +72,7 @@ src/renderer/services/papi-frontend.service.ts
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/main/src/renderer/services/papi-frontend.service.ts)
 
-This is a unified module for accessing PAPI features in the web view. This module exports all of the shared services as well as the PAPI React-related APIs like hooks. These two features are for use inside of React web views.
+This is a unified module for accessing PAPI features in the WebView. This module exports all of the shared services as well as the PAPI React-related APIs like hooks. These two features are for use inside of React WebViews.
 
 You can import the papi-frontend into your extension like:
 
@@ -415,7 +415,7 @@ This file contains a mismatch of utility functions. Currently, the functions inc
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/ac1dbfa1937e7d3bc59a4c91e7bbc4453f97c46c/src/renderer/hooks/papi-hooks/index.ts)
 
-React hooks let you use state and other React features without writing a class. There are built-in hooks that come with React or you may build your own. You can read more about React hooks in the [React docs](https://react.dev/reference/react). The PAPI has exposed hooks for you to use in your React web views. You can import papi-related React hooks via `papi-frontend/react`:
+React hooks let you use state and other React features without writing a class. There are built-in hooks that come with React or you may build your own. You can read more about React hooks in the [React docs](https://react.dev/reference/react). The PAPI has exposed hooks for you to use in your React WebViews. You can import papi-related React hooks via `papi-frontend/react`:
 
 ```typescript
 import { useData, useDataProvider, ... } from "papi-frontend/react";
@@ -501,7 +501,7 @@ Creates an event emitter that works properly over the network. Other connections
 
 Gets the network event with the specified type. Creates the emitter if it does not exist.
 
-# Web View
+# WebView
 
 ## Service
 
@@ -511,15 +511,15 @@ shared/services/web-view.service.ts
 
 [Link to file in GitHub](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view.service.ts)
 
-Handles registering web view providers and serving web views around the papi. The parts of this service that are exposed on the PAPI are included in `PapiWebViewService`, and listed below.
+Handles registering WebView providers and serving WebViews around the papi. The parts of this service that are exposed on the PAPI are included in `PapiWebViewService`, and listed below.
 
 ### onDidAddWebView
 
-Event that emits with webView info when a webView is added
+Event that emits with WebView info when a WebView is added
 
 ### openWebView
 
-Creates a new web view or gets an existing one depending on if you request an existing one and if the web view provider decides to give that existing one to you.
+Creates a new WebView or gets an existing one depending on if you request an existing one and if the WebView provider decides to give that existing one to you.
 
 ### initialize
 
@@ -533,8 +533,8 @@ shared/services/web-view-provider.service.ts
 
 [Link to file in GitHub](https://github.com/paranext/paranext-core/blob/main/src/shared/services/web-view-provider.service.ts)
 
-Service that handles webview-related operations. The parts of this service that are exposed on the PAPI are included in `PapiWebViewProviderService`, and listed below.
+Service that handles WebView-related operations. The parts of this service that are exposed on the PAPI are included in `PapiWebViewProviderService`, and listed below.
 
 ### register
 
-Register a web view provider to serve webViews for a specified type of webViews
+Register a WebView provider to serve WebViews for a specified type of WebViews
