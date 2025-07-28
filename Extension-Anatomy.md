@@ -9,9 +9,10 @@ In this section, you will learn more about specific parts of the extension and h
   /src
     /types
       paranext-extension-template.d.ts
+	/web-views
+	  web-view.tsx
+      web-view.scss
     main.ts
-    web-view.tsx
-    web-view.scss
   /webpack
   package.json
 ```
@@ -195,8 +196,8 @@ Web views can be HTML or React. The [example `Hello World` extension](Your-First
 You can import your `<>.web-view.html/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 ```typescript
-import extensionTemplateReact from "./extension-template.web-view?inline";
-import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
+import extensionTemplateReact from "./web-views/extension-template.web-view?inline";
+import extensionTemplateReactStyles from "./web-views./extension-template.web-view.scss?inline";
 ```
 
 Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` function and provides the React web views when the PAPI requests them.

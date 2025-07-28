@@ -53,27 +53,37 @@ Most of these changes can be made using a **search and replace** operation, exce
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
 - `src/main.ts` (see details in the [Webview provider](#webviewProviderHeading) section below)
 
-#### Search and replace:
+##### Search and replace:
 
 - **Search for:** paranext-extension-template
   **Replace with:** hello-world
-- Next manually edit the `package.json` and `public/manifest.json`
+  **Exclude:** `tailwind.css` and the `README.md` file (as well as all the things excluded with the `Use Exclude Settings and Ignore Files` option, which is probably selected by default)
+  
+##### Manual changes:
+- Rename `src/types/paranext-extension-template.d.ts` to `hello-world.d.ts`
+   > Also change its name in the line in the `Summary` section of the `README.md` to avoid confusion later.)
+- Edit `package.json` and `public/manifest.json` to set the name, publisher, author, etc.
+   > The name in `public/manifest.json` should be helloWorld.
 
-Finally, save your changes and run `npm start` to ensure the extension works as expected.
+Finally, save your changes and run `npm start` to ensure that Platform.Bible still opens as expected and does not choke on the new extension. (Since the extension doesn't really do anything much yet, just search in terminal for the message: `Extension template is activating!` to confirm that it loaded properly.)
 
 ### Web Views
 
-The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) so that we can see our extension inside of Platform.Bible. In order to add a webview we need a few things- the content to display in the webview and styles for that content, a webview provider, and to register, get, and resolve the webview inside of our `activate()` function.
+The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) to see the extension inside of Platform.Bible. In order to add a webview, you will need:
+- The content to display in the webview.
+- Any styles needed to display the content properly.
+- A webview provider.
+- Code inside of the `activate()` function to register, get, and resolve the webview.
 
 #### Webview content
 
 ##### React Webview
-First, we will create a React webview. Create a new file `src/web-views/hello-world.web-view.tsx`. Inside, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+To create the React webview, create a new file `src/web-views/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
 import { Button } from "platform-bible-react";
 
-globalThis.webViewComponent = function HelloWorld() {
+globalThis.webViewComponent = function helloWorld() {
 	return (
 		<>
 			<div className="title">
@@ -87,7 +97,7 @@ globalThis.webViewComponent = function HelloWorld() {
 
 ##### HTML Webview
 
-Now let's create an HTML webview. Create a new file `src/web-views/hello-world.web-view.html`.
+You can also create an HTML webview. Create a new file `src/web-views/hello-world-html.web-view.html`.
 
 ```html
 <!DOCTYPE html>
@@ -142,7 +152,7 @@ import type {
 	SavedWebViewDefinition,
 	WebViewDefinition,
 } from '@papi/core';
-import helloWorldReact from "./hello-world.web-view?inline";
+import helloWorld from './web-views/hello-world.web-view?inline';
 import helloWorldReactStyles from "./hello-world.hello-world.css?inline";
 
 const reactWebViewType = "helloWorld.react";
@@ -161,7 +171,7 @@ const reactWebViewProvider: IWebViewProvider = {
 		return {
 			...savedWebView,
 			title: "Hello World React",
-			content: helloWorldReact,
+			content: helloWorld,
 			styles: helloWorldReactStyles,
 		};
 	},
@@ -170,7 +180,11 @@ const reactWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-To integrate with the PAPI backend service, you'll need to add three new imports: the PAPI backend service itself, the PAPI logger, and the [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function. The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
+To integrate with the PAPI backend service, you'll need to add two new imports:
+
+- The PAPI backend service itself
+- The [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function.
+   > The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
 
 Inside `activate()`, use the PAPI webview provider service to register the provider you’ve just created, specifying the type of webview. Then, use the webview service to either create a new webview or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new webview should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
