@@ -1,6 +1,6 @@
 ## Introduction
 
-This template is designed to help you create Platform.Bible extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
+This template is designed to help you create [Platform.Bible](https://platform.bible/) extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
 
 ## Template Contents
 
@@ -49,9 +49,9 @@ Most of these changes can be made using a **search and replace** operation, exce
 - `README.md`
 - `package-lock.json`
 - `package.json`
-- `public/manifest.json`
+- `manifest.json`
 - `src/types/paranext-extension-template.d.ts` (the file name and contents)
-- `src/main.ts` (see details in the [Webview provider](#webviewProviderHeading) section below)
+- `src/main.ts` (see details in the [WebView provider](#webViewProviderHeading) section below)
 
 ##### Search and replace:
 
@@ -62,23 +62,23 @@ Most of these changes can be made using a **search and replace** operation, exce
 ##### Manual changes:
 - Rename `src/types/paranext-extension-template.d.ts` to `hello-world.d.ts`
    > Also change its name in the line in the `Summary` section of the `README.md` to avoid confusion later.)
-- Edit `package.json` and `public/manifest.json` to set the name, publisher, author, etc.
-   > The name in `public/manifest.json` should be helloWorld.
+- Edit `package.json` and `manifest.json` to set the name, publisher, author, etc.
+   > The name in `manifest.json` should be helloWorld.
 
 Finally, save your changes and run `npm start` to ensure that Platform.Bible still opens as expected and does not choke on the new extension. (Since the extension doesn't really do anything much yet, just search in terminal for the message: `Extension template is activating!` to confirm that it loaded properly.)
 
-### Web Views
+### WebViews
 
-The next step is to add a [webview](Extension-Anatomy#frontend-webview-file) to see the extension inside of Platform.Bible. In order to add a webview, you will need:
-- The content to display in the webview.
+The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) to see the extension inside of Platform.Bible. In order to add a WebView, you will need:
+- The content to display in the WebView.
 - Any styles needed to display the content properly.
-- A webview provider.
-- Code inside of the `activate()` function to register, get, and resolve the webview.
+- A WebView provider.
+- Code inside of the `activate()` function to register, get, and resolve the WebView.
 
-#### Webview content
+#### WebView content
 
 ##### React Webview
-To create the React webview, create a new file `src/web-views/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+To create the React WebView, create a new file `src/web-views/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
 import { Button } from "platform-bible-react";
@@ -95,9 +95,9 @@ globalThis.webViewComponent = function helloWorld() {
 };
 ```
 
-##### HTML Webview
+##### HTML WebView
 
-You can also create an HTML webview. Create a new file `src/web-views/hello-world-html.web-view.html`.
+You can also create an HTML WebView. Create a new file `src/web-views/hello-world-html.web-view.html`.
 
 ```html
 <!DOCTYPE html>
@@ -112,13 +112,13 @@ You can also create an HTML webview. Create a new file `src/web-views/hello-worl
     </style>
   </head>
   <body>
-    <div class="title">Hello World HTML Webview</div>
+    <div class="title">Hello World HTML WebView</div>
     <button id="hello-button">Click Me</button>
     <div id="output"></div>
 
     <script>
       document.getElementById("hello-button").addEventListener("click", function () {
-        document.getElementById("output").textContent = "Hello from the Webview!";
+        document.getElementById("output").textContent = "Hello from the WebView!";
       });
     </script>
   </body>
@@ -126,9 +126,9 @@ You can also create an HTML webview. Create a new file `src/web-views/hello-worl
 
 ```
 
-#### Webview styles
+#### WebView styles
 
-Create a new file `src/web-views/hello-world.web-view.css` (or .scss). The code below applies to the `<div>` in our React web view.
+Create a new file `src/web-views/hello-world.web-view.css` (or .scss). The code below applies to the `<div>` in our React WebView.
 
 ```scss
 .title {
@@ -140,11 +140,11 @@ Create a new file `src/web-views/hello-world.web-view.css` (or .scss). The code 
 }
 ```
 
-#### <a name="webviewProviderHeading"></a>Webview provider
+#### <a name="webViewProviderHeading"></a>WebView provider
 
 In this section and the following one, you will fill out the contents of `src/main.ts`. This tutorial will walk through creating a React WebView provider only. Note that you can also create an HTML WebView provider; the only thing that changes between these is the `webViewType` constant on the `WebViewDefinition`.
 
-First, import the web view definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+First, import the WebView definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
 
 ```typescript
 import type {
@@ -152,13 +152,13 @@ import type {
 	SavedWebViewDefinition,
 	WebViewDefinition,
 } from '@papi/core';
-import helloWorld from './web-views/hello-world.web-view?inline';
-import helloWorldReactStyles from "./hello-world.hello-world.css?inline";
+import helloWorld from "./web-views/hello-world.web-view?inline";
+import helloWorldReactStyles from "./hello-world.hello-world.scss?inline";
 
 const reactWebViewType = "helloWorld.react";
 
 /**
- * Simple web view provider that provides React web views when papi requests them
+ * Simple WebView provider that provides React WebViews when papi requests them
  */
 const reactWebViewProvider: IWebViewProvider = {
 	async getWebView(
@@ -166,7 +166,7 @@ const reactWebViewProvider: IWebViewProvider = {
 	): Promise<WebViewDefinition | undefined> {
 		if (savedWebView.webViewType !== reactWebViewType)
 			throw new Error(
-				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`
+				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} WebView`
 			);
 		return {
 			...savedWebView,
@@ -186,10 +186,10 @@ To integrate with the PAPI backend service, you'll need to add two new imports:
 - The [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function.
    > The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
 
-Inside `activate()`, use the PAPI webview provider service to register the provider you’ve just created, specifying the type of webview. Then, use the webview service to either create a new webview or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new webview should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
+Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new WebView should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
-import papi, { logger } from "papi-backend";
+import papi, { logger } from "@papi/backend";
 import type {
   ExecutionActivationContext,
   IWebViewProvider,
@@ -200,12 +200,12 @@ import type {
 export async function activate(context: ExecutionActivationContext) {
 	logger.info("Hello World is activating!");
 
-	const reactWebViewProviderPromise = papi.webViewProviders.register(
+	const reactWebViewProviderPromise = papi.webViewProviders.registerWebViewProvider(
 		reactWebViewType,
 		reactWebViewProvider
 	);
 
-	papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
+	papi.webViews.openWebView(reactWebViewType, undefined, { existingId: "?" });
 
 	context.registrations.add(await reactWebViewProviderPromise);
 
@@ -213,7 +213,7 @@ export async function activate(context: ExecutionActivationContext) {
 }
 ```
 
-`npm start` your extension and you should now see a webview with our basic `<Button>`.
+`npm start` your extension and you should now see a WebView with our basic `<Button>`.
 
 ### PAPI Commands and Using Events
 
@@ -221,7 +221,7 @@ Next we can make our basic button do stuff using commands. Let's create a counte
 
 #### Types (.d.ts) file
 
-We need to define the event and command that we want to use to count and save the `<Button>` clicks. First we declare our event inside of the module that was already made for us. `DoStuffEvent` contains a variable `count` to track the number of times the extension runs the command. Inside of `papi-shared-types` we declare a `CommandHandler` so that the PAPI knows about our command and its function type and so other extensions can have access to our command. Our command is going to accept a `string` and return a `string` and `number`.
+We need to define the event and command that we want to use to count and save the `<Button>` clicks. First we declare our event inside of the module that was already made for us. `DoStuffEvent` contains a variable `count` to track the number of times the extension runs the command. Inside of `papi-shared-types` we declare a `CommandHandlers` so that the PAPI knows about our command and its function type and so other extensions can have access to our command. Our command is going to accept a `string` and return a `string` and `number`.
 
 ```typescript
 declare module "hello-world" {
@@ -259,36 +259,36 @@ export async function activate(context: ExecutionActivationContext) {
 
     let doStuffCount = 0;
     const doStuffCommandPromise = papi.commands.registerCommand(
-    'helloWorld.doStuff',
-    (message: string) => {
-      doStuffCount += 1;
-      // Inform subscribers of the update
-      onDoStuffEmitter.emit({ count: doStuffCount });
+      'helloWorld.doStuff',
+      (message: string) => {
+        doStuffCount += 1;
+        // Inform subscribers of the update
+        onDoStuffEmitter.emit({ count: doStuffCount });
 
-      // Respond to the sender of the command with the news
-      return {
-        response: `Hello World did stuff ${doStuffCount} times! ${message}`,
-        occurrence: doStuffCount,
-      };
-    },
+        // Respond to the sender of the command with the news
+        return {
+          response: `The template did stuff ${doStuffCount} times! ${message}`,
+          occurrence: doStuffCount,
+        };
+      },
     );
 
-  context.registrations.add(
-    await reactWebViewProviderPromise,
-    onDoStuffEmitter,
-    await doStuffCommandPromise,
+    context.registrations.add(
+      await reactWebViewProviderPromise,
+      onDoStuffEmitter,
+      await doStuffCommandPromise,
     )
     ...
 }
 ```
 
-#### Using commands in webviews
+#### Using commands in WebViews
 
-In our webview file `src/hello-world.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
+In our WebView file `src/hello-world.web-view.tsx` we need to update the imports. We are going to use the PAPI frontend service, our `DoStuffEvent`, and React hooks from both the React library and PAPI. We can create a state object to hold and manage the amount of `<Button>` clicks. When we click the button, we use `sendCommand()` to send our created command to the backend. We also send a message to the console using the logger service that shows the `response` that comes back from the command and the amount of time (ms) it took to run the command. The `useEvent` hook allows us to add a callback to run when our command handler emits the event we made so that the `clicks` are updated to the latest click `count` whenever we click the button and the command is run.
 
 ```typescript
-import papi, { logger } from "papi-frontend";
-import { useEvent } from "papi-frontend/react";
+import papi, { logger } from "@papi/frontend";
+import { Button, useEvent } from 'platform-bible-react';
 import type { DoStuffEvent } from "hello-world";
 import { useCallback, useState } from "react";
 
@@ -296,7 +296,7 @@ globalThis.webViewComponent = function HelloWorld() {
 	const [clicks, setClicks] = useState(0);
 
 	useEvent<DoStuffEvent>(
-		"helloWorld.doStuff",
+		papi.network.getNetworkEvent('helloWorld.doStuff'),
 		useCallback(({ count }) => setClicks(count), [])
 	);
 
@@ -343,8 +343,7 @@ Inside of the types file, declare the types of data the provider will use and sh
 ```typescript
 // Only showing additions. Command, events, etc. that were already added are not included
 declare module "hello-world" {
-	import type { DataProviderDataType } from "shared/models/data-provider.model";
-	import type IDataProvider from "shared/models/data-provider.interface";
+	import type { DataProviderDataType, IDataProvider } from '@papi/core';
 
 	export type ExtensionVerseSetData =
 		| string
@@ -379,19 +378,18 @@ declare module "papi-shared-types" {
 
 #### Create data provider
 
-In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `papi-backend` import. Create your data provider, declare any variables, and add a constructor.
+In the main entry file, and outside of `activate()`, create your data provider class or object. The data provider class below is an example data provider engine that provides easy access to Scripture from another data provider. There are [pros and cons](Extension-Anatomy#class) to using a class as opposed to an object for a data provider engine. First, update your imports to include the following, including the `DataProviderEngine` in the `@papi/backend` import. Create your data provider, declare any variables, and add a constructor.
 
 ```typescript
 import { VerseRef } from '@sillsdev/scripture';
-import { logger, DataProviderEngine } from 'papi-backend'
-import type IDataProviderEngine from 'shared/models/data-provider-engine.model';
+import papi, { DataProviderEngine, logger } from '@papi/backend'
+import type { DataProviderUpdateInstructions, IDataProviderEngine } from '@papi/core';
 import type {
   DoStuffEvent,
   ExtensionVerseDataTypes,
   ExtensionVerseSetData,
 } from 'hello-world';
 import type { UsfmDataProvider } from 'usfm-data-provider';
-import type { DataProviderUpdateInstructions } from 'shared/models/data-provider.model';
 
 class QuickVerseDataProviderEngine
   extends DataProviderEngine<ExtensionVerseDataTypes>
@@ -468,7 +466,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
     return this.setInternal(verseRef, data);
   }
 
-  getVerse = async (verseRef: string) => {
+  async getVerse(verseRef: string) {
     // Just get notifications of updates with the 'notify' selector
     if (verseRef === 'notify') return undefined;
     const selector = this.#getSelector(verseRef);
@@ -501,7 +499,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
       return `[${this.heresyWarning} ${this.heresyCount}] ${responseVerse.text}`;
     }
     return responseVerse.text;
-  };
+  }
 ```
 
 ##### Heresy get and set
@@ -520,7 +518,7 @@ For each data type, an engine needs a [`get<data_type>`](Extension-Anatomy#get) 
 
 ```typescript
   // Does nothing, so we don't need to use `this`
-  // eslint-disable-next-line class-methods-use-this
+  // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async setChapter() {
     // We are not supporting setting chapters now, so don't update anything
     return false;
@@ -547,16 +545,17 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 context.registrations.add(await quickVerseDataProviderPromise);
 ```
 
-#### Use data provider in webview
+#### Use data provider in WebView
 
-Update the imports to include the data types and provider from the types declaration file. Update the `papi-frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
+Update the imports to include the data types and provider from the types declaration file. Update the `@papi/frontend/react` import to include the `useData` and `useDataProvider` hooks. Declare a const for the data provider using the `useDataProvider` hook. Next you can declare a variable that will get verse data from the provider using the `useData` hook. You can display the data in a `<div>`.
 
 Note: to get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.
 
 ```typescript
 import type { DoStuffEvent } from "hello-world";
-import { useData, useDataProvider, useEvent } from "papi-frontend/react";
-import papi, { logger } from "papi-frontend";
+import { useEvent } from 'platform-bible-react';
+import { useData, useDataProvider } from "@papi/frontend/react";
+import papi, { logger } from "@papi/frontend";
 
 const extensionVerseDataProvider = useDataProvider(
 	"helloWorld.quickVerse"
@@ -577,7 +576,7 @@ return (
 );
 ```
 
-`npm start` and now we are collecting and displaying data from a provider in the webview.
+`npm start` and now we are collecting and displaying data from a provider in the WebView.
 
 ## Further Reading
 * [[Debugging Your Extension in the Production Application]]

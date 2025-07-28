@@ -27,7 +27,7 @@ The `contributions` folder contains files of various predetermined types (refere
 
 ## `/src`
 
-The `src` folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the web view displayed by Platform.Bible, both of which are described below. It also includes a `/types` folder that holds the `.d.ts` type declaration file.
+The `src` folder contains source code for the extension. Included here are the main entry file for the extension and the files that define the WebView displayed by Platform.Bible, both of which are described below. It also includes a `/types` folder that holds the `.d.ts` type declaration file.
 
 ### Type Declaration Files (\*`.d.ts`)
 
@@ -77,10 +77,13 @@ An extension's `manifest.json` contains information about the extension and its 
 
 ### Example from extension template
 
+The [extension template's `manifest.json`](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) has many fields describing the capabilities of the extension. Following is a copy of the manifest.json for ease of reading, but please see [the file in its repository](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) for the most up-to-date version:
+
 ```json
 {
   "name": "paranextExtensionTemplate",
   "version": "0.0.1",
+  "publisher": "paranext",
   "displayData": "assets/displayData.json",
   "author": "Paranext",
   "license": "MIT",
@@ -92,6 +95,7 @@ An extension's `manifest.json` contains information about the extension and its 
   "settings": "contributions/settings.json",
   "projectSettings": "contributions/projectSettings.json",
   "localizedStrings": "contributions/localizedStrings.json",
+  "themes": "contributions/themes.json",
   "activationEvents": []
 }
 ```
@@ -101,6 +105,8 @@ An extension's `manifest.json` contains information about the extension and its 
 * **`name`**: Name of the extension ([`lowerCamelCase`](https://developer.mozilla.org/en-US/docs/Glossary/Camel_case))
 
 * **`version`**: Version of the extension. We expect version to be expressed as [semver](https://semver.org/) (looks like "0.1.3"), which may become a hard requirement in the future, so we recommend using it now.
+
+* **`publisher`**: Id of publisher who published this extension on the extension marketplace.
 
 * **`displayData`**: Path to JSON file that contains data shown to users about this extension in the extension marketplace.
 
@@ -131,6 +137,8 @@ An extension's `manifest.json` contains information about the extension and its 
 * **`projectSettings`**: Path to the JSON file containing data about settings that should be added for this extension to all projects that are opened by the application.
 
 * **`localizedStrings`**: Path to the JSON file containing localization strings used by the application. Note that an extension could contain only localization data if it was just trying to provide localized UI information for users who want to use Platform.Bible in a language other than English. This includes, but is not limited to, UI elements like labels, buttons, menu items, and dialogs.
+
+* **`themes`**: Path to the JSON file containing data about themes that should be added to the application for this extension.
 
 ## `package.json`
 
@@ -179,7 +187,7 @@ The extension entry file is limited by Platform.Bible in a few important ways:
 When you create and register your data provider engine, you must use a specific id. This will be used by the front end when it accesses the engine. You can create and register the data engine from the provider class you initialized.
 
 ```typescript
-// Example of web view using the data engine with an id
+// Example of WebView using the data engine with an id
 
 const engine = new QuickVerseDataProviderEngine(warning.trim());
 
@@ -189,33 +197,33 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 );
 ```
 
-### Register Web Views
+### Register WebViews
 
-Web views can be HTML or React. The [example `Hello World` extension](Your-First-Extension#webview-content) shows you how to do both.
+WebViews can be HTML or React. The [example `Hello World` extension](Your-First-Extension#webview-content) shows you how to do both.
 
-You can import your `<>.web-view.html/tsx` file into the entry file. All web view related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
+You can import your `<>.web-view.html/tsx` file into the entry file. All WebView related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 ```typescript
 import extensionTemplateReact from "./web-views/extension-template.web-view?inline";
 import extensionTemplateReactStyles from "./web-views./extension-template.web-view.scss?inline";
 ```
 
-Outside of `activate` is where you create your web view type and provider. The example is a simple provider that contains a `getWebView()` function and provides the React web views when the PAPI requests them.
+Outside of `activate` is where you create your WebView type and provider. The example is a simple provider that contains an `openWebView()` function and provides the React WebViews when the PAPI requests them.
 
 ```typescript
 const reactWebViewType = "helloWorld.react";
 
 /**
-* Simple web view provider that provides React web views when 
+* Simple WebView provider that provides React WebViews when 
 papi requests them
 */
 const reactWebViewProvider: IWebViewProvider = {
-	async getWebView(
+	async openWebView(
 		savedWebView: SavedWebViewDefinition
 	): Promise<WebViewDefinition | undefined> {
 		if (savedWebView.webViewType !== reactWebViewType)
 			throw new Error(
-				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} web view`
+				`${reactWebViewType} provider received request to provide a ${savedWebView.webViewType} WebView`
 			);
 		return {
 			...savedWebView,
@@ -227,7 +235,7 @@ const reactWebViewProvider: IWebViewProvider = {
 };
 ```
 
-Inside of `activate` you register and call the provider to load the webviews. The code below creates the webviews or gets an existing webview if one already exists. In the second line, we are using `existingId: "?"` to indicate that we do not want to create a new webview if one already exists. The webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing webview that was specifically created by `paranext-core`'s `hello-someone`.
+Inside of `activate` you register and call the provider to load the Webviews. The code below creates the Webviews or gets an existing Webview if one already exists. In the second line, we are using `existingId: "?"` to indicate that we do not want to create a new Webview if one already exists. The Webview that already exists could have been created by anyone anywhere; it just has to match `webViewType`. See `paranext-core`'s `hello-someone.ts` for an example of keeping an existing Webview that was specifically created by `paranext-core`'s `hello-someone`.
 
 ```typescript
 const reactWebViewProviderPromise = papi.webViewProviders.register(
@@ -235,7 +243,7 @@ const reactWebViewProviderPromise = papi.webViewProviders.register(
 	reactWebViewProvider
 );
 
-papi.webViews.getWebView(reactWebViewType, undefined, { existingId: "?" });
+papi.webViews.openWebView(reactWebViewType, undefined, { existingId: "?" });
 ```
 
 ### Register Commands
@@ -349,7 +357,7 @@ WebView files are limited by Platform.Bible in a few important ways:
 
 ## Import and use PAPI hooks
 
-There are a number of React hooks exposed on the PAPI that make interacting with the PAPI easier in React. You can utilize them inside of your React web view. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks).
+There are a number of React hooks exposed on the PAPI that make interacting with the PAPI easier in React. You can utilize them inside of your React WebView. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks).
 
 1. Import hooks
 
@@ -380,9 +388,9 @@ There are a number of React hooks exposed on the PAPI that make interacting with
    	);
    ```
 
-## Web view component
+## WebView component
 
-Each React WebView extension must provide a function component for Platform.Bible to display it. You must provide your React function component to Platform.Bible by assigning it to `globalThis.webViewComponent`. This function is a normal React function component; inside of this function is where you use hooks and PAPI components and return the JSX that shows up in your webview. The code excerpts below are from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`.
+Each React WebView extension must provide a function component for Platform.Bible to display it. You must provide your React function component to Platform.Bible by assigning it to `globalThis.webViewComponent`. This function is a normal React function component; inside of this function is where you use hooks and PAPI components and return the JSX that shows up in your Webview. The code excerpts below are from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`.
 
 ```typescript
 globalThis.webViewComponent = function ExtensionTemplate() { ... }
@@ -409,7 +417,7 @@ See the next section to see how to use the Button component.
 
 ### Return JSX
 
-From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible web view. In the following excerpt from the Hello World example, you can see one use case for a PAPI Button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
+From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible WebView. In the following excerpt from the Hello World example, you can see one use case for a PAPI Button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
 
 ```typescript
 ...
@@ -443,38 +451,36 @@ return (
   );
 ```
 
-## Styling Web Views
+## Styling WebViews
 
-Platform is mostly styled using [TailwindCSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components, which we recommend for you to use to build and style your extension. You can get shadcn/ui components packaged for Platform in `platform-bible-react` and use them as-is or append your own TailwindCSS styles. You can also include shadcn/ui components directly in your extension code, but they will not be modified to match the Platform UI.
+Platform is mostly styled using [TailwindCSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components, which we recommend for you to use to build and style your extension. You can get shadcn/ui components packaged for Platform in `platform-bible-react` and use them as-is or append your own TailwindCSS styles. You can also [include shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual), but they will not be modified to match the Platform UI.
 
-You can also style your web view by creating a `.scss` file and adding CSS or [SCSS](https://sass-lang.com/documentation/syntax/#scss) to it like you would in any other frontend project. However, importing your styles is different in Platform.Bible extensions than in typical frontend projects. See [Register Web Views](#register-web-views) for information on importing your styles into your web view.
+You can also style your WebView by creating a `.scss` file and adding CSS or [SCSS](https://sass-lang.com/documentation/syntax/#scss) to it like you would in any other frontend project. However, importing your styles is different in Platform.Bible extensions than in typical frontend projects. See [Register WebViews](#register-webviews) for information on importing your styles into your WebView.
 
 ### Matching Application Theme
 
-Users may apply various themes (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
+Users may apply various [themes](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
 
 > [!NOTE]
-> Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your web views, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
+> Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your WebViews, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
 
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
 ![image](https://github.com/user-attachments/assets/75f0962b-9fb7-41d9-a060-985cb0e2ee9c)
 
-When a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, the WebView's definition takes precedence. If you want to keep up-to-date with Platform's styling, you'll need to [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you include shadcn/ui components directly in your extension code instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
+As of [`v0.4.0`](https://github.com/paranext/paranext-core/commit/9567796488e2bc472e0f5fa03fa4560cff94453d), when a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, `platform-bible-react`'s TailwindCSS definitions takes precedence. This means your extension will automatically stay in sync with the styles of the version of Platform.Bible that is running your extension. However, to make sure you have all the latest style updates while developing your WebView, we recommend that you [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you [include shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual) instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
 
 > [!NOTE]
 > `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
 
-### Tailwind CSS in Web Views
+### Tailwind CSS in WebViews
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable web views to match Platform.Bible's look and feel. To add Tailwind CSS to your web view, provide a path to your extension's `./src/tailwind.css` file in your web view's style `.scss` file.
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to your WebView, provide a path to your extension's `./src/tailwind.css` file in your WebView's style `.scss` file.
 
-> [!WARNING]
-> Omit the `.css` extension when providing paths to local CSS files in `SCSS`.
-> ```scss
-> @use './path/to/src/tailwind';
-> ```
-> 
-For example, if your web view style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your web view:
+```scss
+@use './path/to/src/tailwind';
+```
+
+For example, if your WebView style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your WebView:
 
 ```scss
 @use '../tailwind';
@@ -488,7 +494,7 @@ Please note the following important points about the way Tailwind CSS is configu
 
 - The extension template's Tailwind's configuration is set up with the [prefix `tw-`](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L14), so all tailwind classes must have `tw-` at the beginning. For example, to set a [background color](https://tailwindcss.com/docs/background-color) to purple, instead of using `bg-purple-500`, you must use `tw-bg-purple-500`. This prefix is important because this Tailwind setup's prefix must match the prefix of the Tailwind setup in `platform-bible-react`. Read more about the significance of the prefix in the [`platform-bible-react` `cn` function documentation](https://paranext.github.io/paranext-core/platform-bible-react/functions/cn.html).
 - [Tailwind's preflight](https://tailwindcss.com/docs/preflight) is enabled by default, meaning some default HTML tag styles are significantly modified. You can [disable it](https://tailwindcss.com/docs/preflight#disabling-preflight) or [restrict its scope](https://www.npmjs.com/package/tailwindcss-scoped-preflight) if desired. However, we generally recommend instead using [`@tailwindcss/typography`](https://github.com/tailwindlabs/tailwindcss-typography), included in the extension template's Tailwind configuration by default, when displaying flowing content.
-- The extension template's Tailwind's configuration has [additional colors](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L25) set up to apply the colors of the currently enabled theme in Platform.Bible (e.g. dark or light theme). You can match to these colors without using Tailwind by [applying the color variables manually in your CSS](#matching-application-theme), but Tailwind makes it easy. Simply apply the class corresponding to the appropriate CSS property and theme color variable name. For example, instead of creating your own class that applies the property `background-color: hsl(var(--primary))`, you can use the class `tw-bg-primary`.
+- The extension template's Tailwind's configuration has [additional colors](https://github.com/paranext/paranext-extension-template/blob/main/tailwind.config.ts#L25) set up to apply the colors of the [currently enabled theme](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#interact-with-the-application-theme) in Platform.Bible (e.g. dark or light theme). You can match to these colors without using Tailwind by [applying the color variables manually in your CSS](#matching-application-theme), but Tailwind makes it easy. Simply apply the class corresponding to the appropriate CSS property and theme color variable name. For example, instead of creating your own class that applies the property `background-color: hsl(var(--primary))`, you can use the class `tw-bg-primary`.
 
 # Running Platform.Bible with your extension
 

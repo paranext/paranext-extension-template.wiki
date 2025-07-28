@@ -3,14 +3,20 @@
 
 
 ## Running your extension in an app
-To run an extension against a release build of the software, put it in:
+To run an extension against a release build of the software, put it in the following location depending on your operating system and which application you are running:
 
-```
-~/.platform.bible/installed-extensions     # Platform
-~/.paratext-10-studio/installed-extensions # Paratext 10 Studio
-
-# On Windows, replace `~` with `%USERPROFILE%`
-```
+- Platform.Bible:
+  - Windows: `%USERPROFILE%/.platform.bible/installed-extensions`
+  - Mac: `~/.platform.bible/installed-extensions`
+  - Linux
+    - Running in Snap (expected): `~/snap/platform-bible/common/app/installed-extensions`
+    - Running outside of Snap (uncommon): `~/.platform.bible/installed-extensions`
+- Paratext 10 Studio:
+  - Windows: `%USERPROFILE%/.paratext-10-studio/installed-extensions`
+  - Mac: `~/.paratext-10-studio/installed-extensions`
+  - Linux
+    - Running in Snap (expected): `~/snap/paratext-10-studio/common/app/installed-extensions`
+    - Running outside of Snap (uncommon): `~/.paratext-10-studio/installed-extensions`
 
 Alternatively for repos made with the extension template, you can specify paths to extensions by appending arguments
 
@@ -18,7 +24,9 @@ Alternatively for repos made with the extension template, you can specify paths 
   RUN-APP --extensions PATH-TO-EXTENSION-1 PATH-TO-EXTENSION-2 ...   # to specific extensions
   RUN-APP --extensionDirs PATH-TO-DIR-1 PATH-TO-DIR-1 ...            # to directories containing extensions
   ```
-to whatever command `RUN-APP` you'd usually use to run Platform or Paratext Studio.
+to whatever command `RUN-APP` you'd usually use to run Platform.Bible or Paratext Studio.
+
+Note: when running the application in Snap on Linux, if *unzipped* extension *folders* (extension zips are ok) are provided via command line arguments, those extensions will not be able to launch separate processes due to [sandbox permission restrictions](https://forum.snapcraft.io/t/personal-files-and-execute-permissions/47471).
  
 
 ## Debug the Backend
@@ -34,8 +42,8 @@ To debug your extension running in the **Platform.Bible** application:
    * on Windows PowerShell `$env:ELECTRON_IS_DEV=1`.
    * on Linux and macOS `export ELECTRON_IS_DEV=1`.
 4. Run the application:
-   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path\to\my\built\extension>`.
-   * on Linux and macOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --extensions <path/to/my/built/extension>`.
+   * on Windows `.\ParanextCore.exe --inspect-brk=5858 --remote-debugging-port=9223 --remote-allow-origins=http://localhost:9223 --extensions <path\to\my\built\extension>`.
+   * on Linux and macOS `./paranext --inspect-brk=5858 --remote-debugging-port=9223 --remote-allow-origins=http://localhost:9223 --extensions <path/to/my/built/extension>`.
    * **Note:** Extension paths (using `--extensions` switch) can be absolute or relative to where the app is run from.
    * **Note:** Instead of using the `--extensions` switch, you can build or copy your built extension into the `./release/build/<os>-unpacked/resources/extensions/<my-extension-name>/` folder (where `<os>` is the same as in step 2).
 5. In **VS Code**, add breakpoints in `main.ts` or below, i.e. in your extension backend code.
@@ -56,6 +64,10 @@ Although in step 7 above, you can also select _Attach to Renderer_ to debug the 
 
 ## Reload Extensions When They Change
 
-When you change and rebuild your extension, **Platform.Bible** will automaticaly restart extensions to load your changes. If that doesn't work like you expect you can always reload extensions manually:
-1. In Platform.Bible, hold the _Shift_ key and click the main menu.
-2. Click **Reload Extensions** to reload your extension.
+When you change and rebuild your extension, **Platform.Bible** will automaticaly restart extensions to load your changes. If that doesn't work like you expect, you can reload extensions manually:
+
+1. Download and install [the Reload Extension Host extension](https://github.com/tjcouch-sil/platform-bible-extension-reload-extension-host/releases)
+2. In Platform.Bible, click the main menu.
+3. Click **Reload Extension Host** to reload the extension host and all installed extensions.
+
+Alternatively, you can run the command `platform.restartExtensionHost` to restart the extension host.
