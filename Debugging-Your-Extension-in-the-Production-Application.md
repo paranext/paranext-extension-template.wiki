@@ -27,6 +27,8 @@ Alternatively for repos made with the extension template, you can specify paths 
 to whatever command `RUN-APP` you'd usually use to run Platform.Bible or Paratext Studio.
 
 Note: when running the application in Snap on Linux, if *unzipped* extension *folders* (extension zips are ok) are provided via command line arguments, those extensions will not be able to launch separate processes due to [sandbox permission restrictions](https://forum.snapcraft.io/t/personal-files-and-execute-permissions/47471).
+
+Note: if you uninstall the Snap package in Linux, it will remove the common folder including installed extensions and extension data. Installing a new version over the old version does not remove this folder.
  
 
 ## Debug the Backend
