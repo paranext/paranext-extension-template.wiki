@@ -31,11 +31,23 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (\*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In Platform.Bible extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
+Type declaration files describe the types of a module and only contain type information. In Platform.Bible extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. (See [Add a New Type of Data](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-type-of-data) for related guidance.) Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
-If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name or the extension's type declaration file name if the type declaration file is named the `kebab-case` extension name with a suffix like `some-extension-v1.d.ts`. Extensions can import types from other extensions using this module name.
+If your extension needs to share types with other extensions, its type declaration file must declare a module name that follows a specific rule so Platform.Bible can recognize and share it. The module name must match either:
+- The [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension's name from `manifest.json`, or
+- The name of the declaration file (excluding `.d.ts`), if the file name starts with the kebab-case extension name and includes a suffix (such as a version number).
 
-For example, if an extension is named `myExtension` (according to the `manifest.json`'s `name` field), its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
+For example, if the file is named `my-extension.d.ts` or something generic like `index.d.ts`, then the module must simply be named my-extension.
+
+```typescript
+// In `index.d.ts` for `my-extension`
+
+declare module `my-extension` {
+  export type MySharedType = { thing: number };
+}
+```
+
+If the type declaration file is `my-extension-v2.d.ts`, it must declare a module named `my-extension-v2`.
 
 ```typescript
 // In `my-extension-v2.d.ts`
@@ -51,17 +63,9 @@ Another extension could use types shared from `myExtension` by importing from `m
 import type { MySharedType } from 'my-extension-v2';
 ```
 
-However, if `myExtension`'s declaration file is named `index.d.ts` or some other name that does not start with `my-extension`, its module must be named `my-extension`:
+When Platform.Bible is running in development mode, it automatically loads and shares each extension’s type declaration file, so you’ll see type information from other extensions via Intellisense.
 
-```typescript
-// In `index.d.ts` for `my-extension`
-
-declare module `my-extension` {
-  export type MySharedType = { thing: number };
-}
-```
-
-When Platform.Bible is running in development, each installed extension's type declaration file is automatically cached and shared so you can see other extensions' types in Intellisense. When Platform.Bible is not running, however, changes to type declaration files in installed extensions are not applied to the cache, so the latest type declaration files from the last time Platform.Bible ran in development will be used. If you need latest type declaration files even when Platform.Bible is not running—such as when developing multiple extensions in different repos—you must add the other extensions' types in your extension's `tsconfig.json`'s `typeRoots`. More instructions can be found inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
+However, when Platform.Bible is *not* running, the type declaration cache isn’t updated. In that case, TypeScript will still use the cached type declarations from the last development session. If you’re working on multiple extensions in separate repositories and need up-to-date types without running Platform.Bible, you can manually include those type declarations by adding their paths to the `typeRoots` field in your extension's `tsconfig.json. For more guidance, see the comments inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
 
 ## `/webpack`
 
@@ -295,7 +299,7 @@ class QuickVerseDataProviderEngine
 
 ### Data Provider TypeScript Support
 
-You must add your data provider to the `papi-shared-types` shared interface `DataProviders` to enable TypeScript support for your data provider. See [Your First Extension](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension#types-file) for an example.
+You must add your data provider to the `papi-shared-types` shared interface `DataProviders` to enable TypeScript support for your data provider. See [Your First Extension](Your-First-Extension#declare-the-types-of-data-the-provider-will-use-and-share) for an example.
 
 ### Get
 
@@ -309,37 +313,37 @@ Read the selector to determine what to do with the data provided
 
 #### Object
 
-It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension.
+When you’re first starting out, it’s often easiest to define your data provider engine as an **object**—as in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension.
 
-If the engine is defined by an object:
+##### Pros of using an object:
 
-- You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
-- The function and parameter types are inferred, so you will not have to specify them.
+- IntelliSense will show you exactly which `get` and `set` functions you still need to implement (`Ctrl + space` lists any missing ones).
+- Function and parameter types are inferred, so you usually don’t have to write them out explicitly.
 
-Some cons to this method are that:
+##### Cons of using an object:
 
-- You must specify all properties and methods in the object type
-- It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
-- When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
+- You must explicitly declare all properties and methods in the object type.
+- Applying `@papi.dataProviders.decorators.ignore` to explicitly tell PAPI to skip a method is awkward with objects because decorators do not work naturally on methods in object literals.
+- If you use `this.notifyUpdate`, you must:
+    - Include the `WithNotifyUpdate` type.
+    - Provide a placeholder `notifyUpdate` method
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, as demonstrated  in the [Hello World example extension](Your-First-Extension#create-data-provider).
+Once you’re comfortable with the data provider API, you may want to define your engine as a **class**, as in the [Hello World example extension](Your-First-Extension#create-the-data-provider).
 
-If the engine is defined by a class you can:
+##### Pros of using a class:
 
-- Freely add properties and methods without specifying them in an extra type
-- Use private methods
-  - These are automatically ignored by PAPI, but you must prefix them with `#`.
-- Use `@papi.dataProviders.decorators.ignore` to tell PAPI to ignore certain methods
-- Extend `DataProviderEngine`
-  - This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
-- Easily create multiple data providers from the same engine
-  - This is useful in cases where you may have two independent sets of data.
+- Properties and methods can be freely defined without having to list them in a separate type definition.
+- Because of private methods and the ignore decorator, you often don’t have to worry about accidentally exposing internal methods.
+	- Private methods (using `private` or `#`) are truly hidden from PAPI and never exposed externally.
+	- You can decorate any method with `@papi.dataProviders.decorators.ignore` to tell PAPI to skip it, giving you fine-grained control.
+- `DataProviderEngine` can be extended to give TypeScript built-in awareness of this.notifyUpdate without declaring it manually.
+- You can easily create multiple data providers from the same engine—useful for independent data sets.
 
-Though there are some cons to this method as well, two are:
+##### Cons of using a class:
 
-- Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
+- Intellisense won’t automatically list all the `set` and `get` methods you need to provide; it will merely display an error if you do not have the required methods.
 - You must specify parameters and return types because they are not inferred.
 
 # Frontend WebView File
