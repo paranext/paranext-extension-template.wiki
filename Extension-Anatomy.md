@@ -9,13 +9,14 @@ In this section, you will learn more about specific parts of the extension and h
   /src
     /types
       paranext-extension-template.d.ts
-	/web-views
-	  web-view.tsx
-      web-view.scss
+    web-view.tsx
+    web-view.scss
     main.ts
   /webpack
   package.json
 ```
+
+**Note:** All WebView files and any other bundled source code must be located under the `src` folder. Although the basic structure here shows them directly in `src`, you can organize them in in whatever subfolders make the most sense for your project. We recommend organizing by **feature** rather than by file type.
 
 ## `/assets`
 
@@ -63,9 +64,9 @@ Another extension could use types shared from `myExtension` by importing from `m
 import type { MySharedType } from 'my-extension-v2';
 ```
 
-When Platform.Bible is running in development mode, it automatically loads and shares each extension’s type declaration file, so you’ll see type information from other extensions via Intellisense.
+When Platform.Bible is running in development mode, it automatically caches each extension’s type declaration file and shares them, so you’ll see up-to-date type information from other extensions in Intellisense.
 
-However, when Platform.Bible is *not* running, the type declaration cache isn’t updated. In that case, TypeScript will still use the cached type declarations from the last development session. If you’re working on multiple extensions in separate repositories and need up-to-date types without running Platform.Bible, you can manually include those type declarations by adding their paths to the `typeRoots` field in your extension's `tsconfig.json. For more guidance, see the comments inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
+However, when Platform.Bible is *not* running, the type declaration cache isn’t updated. In that case, TypeScript (and therefore Intellisense) will still use the cached type declarations from the last development session. If you’re working on multiple extensions in separate repositories and need up-to-date types without running Platform.Bible, you can manually include those type declarations by adding their paths to the `typeRoots` field in your extension's `tsconfig.json`. For more guidance, see the comments inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
 
 ## `/webpack`
 
@@ -205,17 +206,18 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 
 WebViews can be HTML or React. The [example `Hello World` extension](Your-First-Extension#webview-content) shows you how to do both.
 
-You can import your `<>.web-view.html/tsx` file into the entry file. All WebView related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
+You can import WebView content files into the entry file. All WebView related imports in the entry file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 ```typescript
-import extensionTemplateReact from "./web-views/extension-template.web-view?inline";
-import extensionTemplateReactStyles from "./web-views./extension-template.web-view.scss?inline";
+// main.ts
+import yourExtensionReact from "./your-extension.web-view?inline";
+import yourExtensionReactStyles from "./your-extension.web-view.scss?inline";
 ```
 
 Outside of `activate` is where you create your WebView type and provider. The example is a simple provider that contains an `openWebView()` function and provides the React WebViews when the PAPI requests them.
 
 ```typescript
-const reactWebViewType = "helloWorld.react";
+const reactWebViewType = "yourExtension.react";
 
 /**
 * Simple WebView provider that provides React WebViews when 
@@ -231,9 +233,9 @@ const reactWebViewProvider: IWebViewProvider = {
 			);
 		return {
 			...savedWebView,
-			title: "Hello World React",
-			content: helloWorldReact,
-			styles: helloWorldReactStyles,
+			title: "Your Extension",
+			content: yourExtensionReact,
+			styles: yourExtensionReactStyles,
 		};
 	},
 };
@@ -480,19 +482,19 @@ To benefit from the latest style updates while developing your WebView, we recom
 
 ### Tailwind CSS in WebViews
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to your WebView, provide a path to your extension's `./src/tailwind.css` file in your WebView's style `.scss` file.
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is in Platform.Bible's React component library `platform-bible-react`, enabling WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to a WebView, provide a path to the extension's `./src/tailwind.css` file in the WebView's style `.scss` file using Sass’s @use rule:
 
 ```scss
 @use './path/to/src/tailwind';
 ```
 
-For example, if your WebView style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your WebView:
+For example, if your WebView style file is located at `./src/my-first.web-view.scss`, you could add the following line:
 
 ```scss
-@use '../tailwind';
+@use 'tailwind';
 ```
 
-Adding this `@use` to your WebView's styles enables Tailwind CSS in the WebView. This means you can use Tailwind CSS like you would in any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
+Here 'tailwind' works without an explicit path because Sass is configured to find it via the load path. Adding this `@use` enables Tailwind CSS in React WebViews, allowing them to use its utility classes like any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
 
 #### Tailwind CSS configuration notes
 

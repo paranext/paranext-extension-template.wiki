@@ -12,7 +12,7 @@ The main directories are:
 
 `/src` contains the [main entry file](Extension-Anatomy#extension-entry-file) and a directory for types that contains the [.d.ts file](Extension-Anatomy#type-declaration-files-dts) for your extension.
 
-Inside `main.ts` the PAPI (Platform Application Programming Interface) backend service is imported, and from it, the logger service to output logs to the console. Each extension must contain a main entry file with `activate()` and `deactivate()` functions. In this template, these functions simply log a message to the console.
+Inside `main.ts` the [PAPI backend service](PAPI#backend) is imported, and from it, the logger service to output logs to the console. Each extension must contain a main entry file with `activate()` and `deactivate()` functions. In this template, these functions simply log a message to the console.
 
 The types file declares a module that can be populated with type declarations describing the APIs your extension provides to PAPI.
 
@@ -61,7 +61,7 @@ Most of these changes can be made using a **search and replace** operation, exce
   
 ##### Manual changes:
 - Rename `src/types/paranext-extension-template.d.ts` to `hello-world.d.ts`
-   > Also change its name in the line in the `Summary` section of the `README.md` to avoid confusion later.)
+   > Also change its name in the line in the `Summary` section of the `README.md` to avoid confusion later.
 - Edit `package.json` and `manifest.json` to set the name, publisher, author, etc.
    > The name in `manifest.json` should be helloWorld.
 
@@ -77,19 +77,19 @@ The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) to 
 
 #### WebView content
 
-Platform.Bible supports both React, HTML. React WebViews are the most powerful, and we expect that they will account for the majority of WebViews in extensions. However, for fairly simply things, with modest javascript and formatting requirements—and espcially if you already have existing HTML content—you might find HTML WebViews to suffice. This tutorial covers both, but feel free to focus on only one or the other if you already anticipate implementing just one type.
+Platform.Bible supports both React and HTML WebViews. React WebViews are the most powerful, and we expect that they will account for the majority of WebViews in extensions. However, for fairly simply things, with modest javascript and formatting requirements—and especially if you already have existing HTML content—you might find HTML WebViews to suffice. This tutorial covers both, but feel free to focus on only one or the other if you already anticipate implementing just one type.
  > URL-based WebViews (using `papi-extension:` or `https:` URLs) are also supported but are not covered here.
 
-##### React Webview
+##### React WebView
 
-First create a stylesheet that your React WebViews can use: `src/web-views/hello-world.scss`. For the purpose of our Hello World example, just add a single line to tell it use the TailWind classes that are part of Platform.Bible:
+First create a stylesheet that your React WebViews can use: `src/hello-world.scss`. For the purpose of our Hello World example, just add a single line to tell it use the TailWind classes that are part of Platform.Bible:
 ```css
-@use '../tailwind';
+@use 'tailwind';
 ```
 > [!NOTE]
 > In your real-world extension, you could add custom styles here if needed, below the @use line.
 
-To create the React WebView, create a new file `src/web-views/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below has a simple `div` containing some text and a simple `<Button>` from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+To create the React WebView, create a new file `src/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below uses the `<Button>` component from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
 
 ```typescript
 import { Button } from "platform-bible-react";
@@ -108,7 +108,7 @@ globalThis.webViewComponent = function HelloWorld() {
 
 ##### HTML WebView
 
-You can also create an HTML WebView. Create the new HTML file `src/web-views/hello-world-html.web-view.html` with:
+You can also create an HTML WebView. Create the new HTML file `src/hello-world-html.web-view.html` with:
 
 ```html
 <html>
@@ -116,8 +116,8 @@ You can also create an HTML WebView. Create the new HTML file `src/web-views/hel
     <meta charset="UTF-8">
     <title>Hello World HTML WebView</title>
     <style>
-      /* Tailwind is not supported in HTML WebViews yet.
-         This is a simple approximation for illustrative purposes. */
+      /* The extension template does not yet support bundling Tailwind into HTML WebViews, so it is
+       not available. This is a simple approximation for illustrative purposes. */
       body {
         padding: 1rem;
         font-family: sans-serif;
@@ -166,11 +166,13 @@ You can also create an HTML WebView. Create the new HTML file `src/web-views/hel
 
 #### <a name="webViewProviderHeading"></a>WebView provider
 
-In this section and the following one, you will fill out the contents of `src/main.ts`. This tutorial will walk through creating both a React WebView provider and an HTML WebView provider, corresponding to the two WebViews you just added.
+In this section you will create both a React WebView provider and an HTML WebView provider, corresponding to the two WebViews you just added, so Platform.Bible knows how to render and present the WebViews when they are requested.
 
-##### React Webview provider
+Each WebView provider checks that the saved WebView definition matches the type of WebView it is responsible for. If the types do not match, it throws an error. If they do match, it returns a new definition that combines the saved information with the WebView’s title, component, and styles. Platform.Bible then uses this definition to render the WebView in the application.
 
-First, import the WebView definition types from `papi/core`. Next, declare an instance of the `IWebViewProvider` interface; inside of it we will declare a `getWebView()` function that accepts a `SavedWebViewDefinition` containing the WebView ID that Platform.Bible created for our WebView and returns a `WebViewDefinition` object which is the `SavedWebViewDefinition` along with our WebView's function component and styles.
+##### React WebView provider
+
+In `src/main.ts` import the required types, component, and styles, then define the provider object.
 
 ```typescript
 import type {
@@ -178,8 +180,8 @@ import type {
 	SavedWebViewDefinition,
 	WebViewDefinition,
 } from '@papi/core';
-import helloWorld from "./web-views/hello-world.web-view?inline";
-import helloWorldReactStyles from "./hello-world.hello-world.scss?inline";
+import helloWorld from "./hello-world.web-view?inline";
+import helloWorldReactStyles from './hello-world.scss?inline';
 
 // Although not (currently) a requirement, beginning with the lowerCamelCase version of the
 // extension, followed by a period, is a good idea to ensure uniqueness
@@ -206,15 +208,15 @@ const reactWebViewProvider: IWebViewProvider = {
 };
 ```
 
-##### HTML Webview provider
+##### HTML WebView provider
 
-Like the React WebView and stylesheet, the content for an HTML WebView is imported as inline. An HTML Webview provider is very similar to a React WebView. The notable differences are:
+Like the React WebView and stylesheet, the content for an HTML WebView is imported as inline. An HTML WebView provider is very similar to a React WebView. The notable differences are:
 - The `webViewType` constant on the `WebViewDefinition` needs to be set to a unique value.
 - The returned object needs to have `contentType` set to `'html'`.
 - HTML WebViews do not specify `styles`.
 
 ```typescript
-import helloWorldHtml from './web-views/hello-world-html.web-view.html?inline';
+import helloWorldHtml from './hello-world-html.web-view.html?inline';
 
 const htmlWebViewType = "helloWorld.html";
 
@@ -247,7 +249,7 @@ To integrate with the PAPI backend service, you'll need to add two new imports:
 - The [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function.
    > The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
 
-Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. By passing `{ existingId: "?" }`, you indicate that no new WebView should be created if one already exists. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
+Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
 import papi, { logger } from "@papi/backend";
@@ -272,7 +274,7 @@ export async function activate(context: ExecutionActivationContext): Promise<voi
 	);
 
 	// Create WebViews or open an existing webview if one already exists for this type
-	// Note: here, we are using `existingId: '?'` to indicate we do not want to create a new webview
+	// Note: here, the use of `existingId: '?'` tells the PAPI not to create a new webview
 	// if one already exists. The webview that already exists could have been created by anyone
 	// anywhere; it just has to match `webViewType`. See `hello-someone.ts` for an example of keeping
 	// an existing webview that was specifically created by `hello-someone`.
@@ -292,7 +294,7 @@ export async function activate(context: ExecutionActivationContext): Promise<voi
 
 In a terminal window, run `npm start` to run Platform.Bible with your extension. When it comes up you should see two new tabs:
 - **Hello World React** should show a WebView with the message `Hello World React` and a `<button>` with the text `Our first button`.
-- **Hello World HTML** should show a WebView withe the message `Hello World HTML WebView` and a `<button>` with the text `Click Me`. (This button is already active, so clicking it should display the line `Hello from the HTML WebView!`.)
+- **Hello World HTML** should show a WebView with the message `Hello World HTML WebView` and a `<button>` with the text `Click Me`. (This button is already active, so clicking it should display the line `Hello from the HTML WebView!`.)
 
 ### PAPI Commands and Using Events
 
@@ -306,7 +308,7 @@ To support communication between your extension and Platform.Bible (and potentia
 
 We will declare our event inside of the `hello-world` module that was already made for us. It exposes a single `count` field representing the number of times the command has been triggered.
 
-Next, we add a `papi-shared-types` mopdule, where we declare a `CommandHandlers` interface to define the command’s function signature—so PAPI and other extensions can interact with it. This command accepts a `string` (the input message) and returns an object containing a `string` response and a `number` occurrence (i.e., the current count of how many times the button has been clicked).
+Next, we add a `papi-shared-types` module, where we declare a `CommandHandlers` interface to define the command’s function signature—so PAPI and other extensions can interact with it. This command accepts a `string` (the input message) and returns an object containing a `string` response and a `number` occurrence (i.e., the current count of how many times the button has been clicked).
 
 ```typescript
 declare module "hello-world" {
@@ -333,7 +335,7 @@ In the `activate()` (defined in `main.ts`), we set up everything needed for our 
 
 - Create a network event emitter (using the network service and our `DoStuffEvent` type) to broadcast updates to subscribers.
 - [Register the command](Extension-Anatomy#register-commands) with the command service so it can be called from other parts of the app or other extensions.
-- Add resources to `context.registrations` so they willl be automatically cleaned up when the extension is deactivated.
+- Add resources to `context.registrations` so they will be automatically cleaned up when the extension is deactivated.
 
 ```typescript
 import type { DoStuffEvent } from 'hello-world';
