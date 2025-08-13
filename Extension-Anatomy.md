@@ -196,7 +196,7 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 );
 ```
 
-### Register WebViews
+### Register Web​Views
 
 WebViews can be HTML or React. The `paranext-extension-template-hello-world` shows you how to do both.
 
