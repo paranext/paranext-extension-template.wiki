@@ -9,12 +9,14 @@ In this section, you will learn more about specific parts of the extension and h
   /src
     /types
       paranext-extension-template.d.ts
-    main.ts
     web-view.tsx
     web-view.scss
+    main.ts
   /webpack
   package.json
 ```
+
+**Note:** All WebView files and any other bundled source code must be located under the `src` folder. Although the basic structure here shows them directly in `src`, you can organize them in in whatever subfolders make the most sense for your project. We recommend organizing by **feature** rather than by file type.
 
 ## `/assets`
 
@@ -30,11 +32,23 @@ The `src` folder contains source code for the extension. Included here are the m
 
 ### Type Declaration Files (\*`.d.ts`)
 
-Type declaration files describe the types of a module and only contain type information. In our extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
+Type declaration files describe the types of a module and only contain type information. In Platform.Bible extensions, this file allows you to declare your extension's API so that other extensions can see and interact with its types using Intellisense. (See [Add a New Type of Data](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-type-of-data) for related guidance.) Each extension may have only one type declaration file that Platform.Bible shares with other extensions; Platform.Bible ignores other type declaration files.
 
-If the extension's type declaration file contains a module with extension types to share with other extensions, that module's name must match the module name Platform.Bible determines for the extension, which is either the [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension name or the extension's type declaration file name if the type declaration file is named the `kebab-case` extension name with a suffix like `paranext-extension-template-v1.d.ts`. Extensions can import types from other extensions using this module name.
+If your extension needs to share types with other extensions, its type declaration file must declare a module name that follows a specific rule so Platform.Bible can recognize and share it. The module name must match either:
+- The [`kebab-case`](https://developer.mozilla.org/en-US/docs/Glossary/Kebab_case) version of the extension's name from `manifest.json`, or
+- The name of the declaration file (excluding `.d.ts`), if the file name starts with the kebab-case extension name and includes a suffix (such as a version number).
 
-For example, if an extension is named `myExtension` (according to the `manifest.json`'s `name` field), its declaration file may be named `my-extension-v2.d.ts`. It could contain the following module for other extensions to import and from which to share types (note that the module name must match the file name):
+For example, if the file is named `my-extension.d.ts` or something generic like `index.d.ts`, then the module must simply be named my-extension.
+
+```typescript
+// In `index.d.ts` for `my-extension`
+
+declare module `my-extension` {
+  export type MySharedType = { thing: number };
+}
+```
+
+If the type declaration file is `my-extension-v2.d.ts`, it must declare a module named `my-extension-v2`.
 
 ```typescript
 // In `my-extension-v2.d.ts`
@@ -50,17 +64,9 @@ Another extension could use types shared from `myExtension` by importing from `m
 import type { MySharedType } from 'my-extension-v2';
 ```
 
-However, if `myExtension`'s declaration file is named `index.d.ts` or some other name that does not start with `my-extension`, its module must be named `my-extension`:
+When Platform.Bible is running in development mode, it automatically caches each extension’s type declaration file and shares them, so you’ll see up-to-date type information from other extensions in Intellisense.
 
-```typescript
-// In `index.d.ts` for `my-extension`
-
-declare module `my-extension` {
-  export type MySharedType = { thing: number };
-}
-```
-
-When Platform.Bible is running in development, each installed extension's type declaration file is automatically cached and shared so you can see other extensions' types in Intellisense. When Platform.Bible is not running, however, changes to type declaration files in installed extensions are not applied to the cache, so the latest type declaration files from the last time Platform.Bible ran in development will be used. If you need latest type declaration files even when Platform.Bible is not running, like when developing multiple extensions in different repos, for example, you need to add the other extensions' types in your extension's `tsconfig.json`'s `typeRoots`. More instructions can be found inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
+However, when Platform.Bible is *not* running, the type declaration cache isn’t updated. In that case, TypeScript (and therefore Intellisense) will still use the cached type declarations from the last development session. If you’re working on multiple extensions in separate repositories and need up-to-date types without running Platform.Bible, you can manually include those type declarations by adding their paths to the `typeRoots` field in your extension's `tsconfig.json`. For more guidance, see the comments inside [`tsconfig.json`](https://github.com/paranext/paranext-extension-template/blob/main/tsconfig.json).
 
 ## `/webpack`
 
@@ -68,7 +74,7 @@ The `webpack` folder contains all the files to configure webpack for your extens
 
 # Extension Manifest
 
-One of the first changes to be made to the extension template are the `manifest.json` and `package.json` files. These files describe the identity of your extension to Platform.Bible and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `scripts` and `dependencies` that list the other NPM packages it depends on. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
+When developing a new extension, one of the first changes to make to the extension template is updating the `manifest.json` and `package.json` files. These files describe the identity of your extension to Platform.Bible and NPM. They are similar except the `package.json` has fields that pertain to NPM such as `scripts` and `dependencies` that list the other NPM packages it depends on. The `package.json` file is required for Platform.Bible to use your extension appropriately. <!-- Activation Events is a set of declarations that you add in the `activationEvents` field of `manifest.json`. The Activation Events added there specify when the extension becomes activated (see [Activate](#activate) and [Register Commands](#register-commands) for more). -->
 
 ## `manifest.json`
 
@@ -198,19 +204,20 @@ const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 
 ### Register WebViews
 
-WebViews can be HTML or React. The `paranext-extension-template-hello-world` shows you how to do both.
+WebViews can be HTML or React. The [example `Hello World` extension](Your-First-Extension#webview-content) shows you how to do both.
 
-You can import your `<>.web-view.html/tsx` file into the entry file. All WebView related imports into the main file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
+You can import WebView content files into the entry file. All WebView related imports in the entry file need to have `?inline` as the suffix, see the `paranext-extension-template` `README.md` [Special Imports section](https://github.com/paranext/paranext-extension-template/blob/main/README.md#special-imports) for more information on this.
 
 ```typescript
-import extensionTemplateReact from "./extension-template.web-view?inline";
-import extensionTemplateReactStyles from "./extension-template.web-view.scss?inline";
+// main.ts
+import yourExtensionReact from "./your-extension.web-view?inline";
+import yourExtensionReactStyles from "./your-extension.web-view.scss?inline";
 ```
 
-Outside of `activate` is where you create your WebView type and provider. The example is a simple provider that contains a `openWebView()` and provides the React WebViews when the PAPI requests them.
+Outside of `activate` is where you create your WebView type and provider. The example is a simple provider that contains an `openWebView()` function and provides the React WebViews when the PAPI requests them.
 
 ```typescript
-const reactWebViewType = "paranext-extension-template.react";
+const reactWebViewType = "yourExtension.react";
 
 /**
 * Simple WebView provider that provides React WebViews when 
@@ -226,9 +233,9 @@ const reactWebViewProvider: IWebViewProvider = {
 			);
 		return {
 			...savedWebView,
-			title: "Extension Template Hello World React",
-			content: extensionTemplateReact,
-			styles: extensionTemplateReactStyles,
+			title: "Your Extension",
+			content: yourExtensionReact,
+			styles: yourExtensionReactStyles,
 		};
 	},
 };
@@ -294,7 +301,7 @@ class QuickVerseDataProviderEngine
 
 ### Data Provider TypeScript Support
 
-You must add your data provider to the `papi-shared-types` shared interface `DataProviders` to enable TypeScript support for your data provider. See [Your First Extension](https://github.com/paranext/paranext-extension-template/wiki/Your-First-Extension#types-file) for an example.
+You must add your data provider to the `papi-shared-types` shared interface `DataProviders` to enable TypeScript support for your data provider. See [Your First Extension](Your-First-Extension#declare-the-types-of-data-the-provider-will-use-and-share) for an example.
 
 ### Get
 
@@ -308,37 +315,38 @@ Read the selector to determine what to do with the data provided
 
 #### Object
 
-It is recommended that you define your data provider engine by an object when you’re first starting out, like in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension.
+When you’re first starting out, it’s often easiest to define your data provider engine as an **object**—as in the `hello-someone` ([`hello-someone.ts`](https://github.com/paranext/paranext-core/blob/main/extensions/src/hello-someone/hello-someone.ts#L45)) internal extension.
 
-If the engine is defined by an object:
+##### Pros of using an object:
 
-- You can use intellisense to see which get and set functions you need. `Ctrl + space` lists the methods that are still to be implemented
-- The function and parameter types are inferred, so you will not have to specify them.
+- IntelliSense will show you exactly which `get` and `set` functions you still need to implement (`Ctrl + space` lists any missing ones).
+- Function and parameter types are inferred, so you usually don’t have to write them out explicitly.
 
-Some cons to this method are that:
+##### Cons of using an object:
 
-- You must specify all properties and methods in the object type
-- It becomes difficult to apply `papi.dataProviders.decorators.ignore` to tell the PAPI to ignore methods
-- When using `this.notifyUpdate`, you must include the `WithNotifyUpdate` type and provide a placeholder `notifyUpdate` method
+- You must explicitly declare all properties and methods in the object type.
+- Applying `@papi.dataProviders.decorators.ignore` to explicitly tell PAPI to skip a method is awkward with objects because decorators do not work naturally on methods in object literals.
+- If you use `this.notifyUpdate`, you must:
+    - Include the `WithNotifyUpdate` type.
+    - Provide a placeholder `notifyUpdate` method
 
 #### Class
 
-Once you have an understanding of the Data Provider api then you may want to try to implement the provider using a class, like in the [`quick-verse`](https://github.com/paranext/paranext-core/blob/main/extensions/src/quick-verse/quick-verse.ts#L54) internal extension and [`paranext-extension-template-hello-world`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/main.ts#L70).
+Once you’re comfortable with the data provider API, you may want to define your engine as a **class**, as in the [Hello World example extension](Your-First-Extension#create-the-data-provider).
 
-If the engine is defined by a class you can:
+##### Pros of using a class:
 
-- Freely add properties and methods without specifying them in an extra type
-- Use private methods
-  - These are automatically ignored by PAPI, but you must prefix them with `#`.
-- Use `@papi.dataProviders.decorators.ignore` to tell PAPI to ignore certain methods
-- Extend `DataProviderEngine`
-  - This will enable TypeScript to understand `this.notifyUpdate` without specifying a `notifyUpdate` function
-- Easily create multiple data providers from the same engine
-  - This is useful in cases where you may have two independent sets of data.
+- Properties and methods can be freely defined without having to list them in a separate type definition.
+- You can prevent PAPI from misinterpreting certain method names:
+	> Normally, PAPI assumes any data provider method starting with `get` or `set` is for accessing a data type, and therefore expects a matching method (e.g., `getVerse` / `setVerse`). If one of the pair is missing, PAPI throws an error. Adding `@papi.dataProviders.decorators.ignore` tells PAPI to treat that method as a normal helper method instead, avoiding the error. (See [Adding Helper Methods in Your First Extension](Your-First-Extension#adding-helper-methods) for examples.)
+  >
+  > **Note:** The only way to fully hide a method in a data provider from PAPI is to make it an ECMAScript private method using #. TypeScript’s `private` keyword does not prevent network exposure—it’s only a compile-time check.
+- `DataProviderEngine` can be extended to give TypeScript built-in awareness of `this.notifyUpdate` without declaring it manually.
+- You can easily create multiple data providers from the same engine—useful for independent data sets.
 
-Though there are some cons to this method as well, two are:
+##### Cons of using a class:
 
-- Intellisense does not tell you all of the set and get methods you need to provide, it will only show an error if you do not have the right methods.
+- Intellisense won’t automatically list all the `set` and `get` methods you need to provide; it will merely display an error if you do not have the required methods.
 - You must specify parameters and return types because they are not inferred.
 
 # Frontend WebView File
@@ -416,14 +424,14 @@ See the next section to see how to use the Button component.
 
 ### Return JSX
 
-From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible WebView. In the following excerpt, you can see one use case for a PAPI button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
+From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible WebView. In the following excerpt from the Hello World example, you can see one use case for a PAPI Button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
 
 ```typescript
 ...
 return (
     <>
       <div className="title">
-        Extension Template Hello World <span className="framework">React</span>
+        Hello World <span className="framework">React</span>
       </div>
       <div>{latestExtensionVerseText}</div>
       <div>{latestQuickVerseText}</div>
@@ -432,12 +440,12 @@ return (
           onClick={async () => {
             const start = performance.now();
             const result = await papi.commands.sendCommand(
-              'extensionTemplateHelloWorld.doStuff',
-              'Extension Template Hello World React Component',
+              'helloWorld.doStuff',
+              'Hello World React Component',
             );
             setClicks(clicks + 1);
             logger.info(
-              `command:extensionTemplateHelloWorld.doStuff '${result.response}' took ${
+              `command:helloWorld.doStuff '${result.response}' took ${
                 performance.now() - start
               } ms`,
             );
@@ -466,26 +474,33 @@ Users may apply various [themes](https://github.com/paranext/paranext-extension-
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
 ![image](https://github.com/user-attachments/assets/75f0962b-9fb7-41d9-a060-985cb0e2ee9c)
 
-As of [`v0.4.0`](https://github.com/paranext/paranext-core/commit/9567796488e2bc472e0f5fa03fa4560cff94453d), when a WebView's version of TailwindCSS definitions differ from the definitions provided by `platform-bible-react`, `platform-bible-react`'s TailwindCSS definitions takes precedence. This means your extension will automatically stay in sync with the styles of the version of Platform.Bible that is running your extension. However, to make sure you have all the latest style updates while developing your WebView, we recommend that you [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and update `platform-bible-react` in your extension*. If you [include shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual) instead of importing them from `platform-bible-react`, they will not receive updates from `platform-bible-react` and may be out of sync with Platform UI.
+Starting with [`v0.4.0`](https://github.com/paranext/paranext-core/commit/9567796488e2bc472e0f5fa03fa4560cff94453d), Platform.Bible gives priority to the TailwindCSS definitions provided by `platform-bible-react` when there is a mismatch between those and the definitions in a WebView. This ensures your extension’s styling stays in sync with the currently running version of Platform.Bible.
 
-> [!NOTE]
-> `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). As such, to update `platform-bible-react`, you must pull changes in your local git repository of `paranext-core`.
+There are three important things you should do while developing your WebViews to help maintain visual consistency with the rest of the Platform UI:
+
+* **[Update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension)** to benefit from the latest style updates.
+
+* **Ensure that `platform-bible-react` is up to date in your extension project.**
+  > [!NOTE] `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
+
+* **Use the components provided by `platform-bible-react` whenever possible.**
+  > These components are heavily based on [shadcn/ui components](https://ui.shadcn.com). If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI. If you must manually [include shadcn/ui components directly](https://ui.shadcn.com/docs/installation/manual) in your extension code, be aware that additional work may be needed to maintain visual consistency.
 
 ### Tailwind CSS in WebViews
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is configured in Platform.Bible's React component library `platform-bible-react` to enable WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to your WebView, provide a path to your extension's `./src/tailwind.css` file in your WebView's style `.scss` file.
+The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is in Platform.Bible's React component library `platform-bible-react`, enabling WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to a WebView, provide a path to the extension's `./src/tailwind.css` file in the WebView's style `.scss` file using Sass’s @use rule:
 
 ```scss
 @use './path/to/src/tailwind';
 ```
 
-For example, if your WebView style file is located at `./src/web-views/my-first.web-view.scss`, you could add the following line to enable Tailwind in your WebView:
+For example, if your WebView style file is located at `./src/my-first.web-view.scss`, you could add the following line:
 
 ```scss
-@use '../tailwind';
+@use 'tailwind';
 ```
 
-Adding this `@use` to your WebView's styles enables Tailwind CSS in the WebView. This means you can use Tailwind CSS like you would in any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
+Here 'tailwind' works without an explicit path because Sass is configured to find it via the load path. Adding this `@use` enables Tailwind CSS in React WebViews, allowing them to use its utility classes like any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
 
 #### Tailwind CSS configuration notes
 
