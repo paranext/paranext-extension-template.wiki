@@ -484,7 +484,7 @@ There are three important things you should do while developing your WebViews to
   > [!NOTE] `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
 
 * **Use the components provided by `platform-bible-react` whenever possible.**
-  > These components are heavily based on [shadcn/ui components](https://ui.shadcn.com). If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI.
+  > These components are heavily based on [shadcn/ui components](https://ui.shadcn.com). If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI. If you must manually [include shadcn/ui components directly](https://ui.shadcn.com/docs/installation/manual) in your extension code, be aware that additional work may be needed to maintain visual consistency.
 
 ### Tailwind CSS in WebViews
 
