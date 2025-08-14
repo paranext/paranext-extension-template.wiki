@@ -337,10 +337,11 @@ Once you’re comfortable with the data provider API, you may want to define you
 ##### Pros of using a class:
 
 - Properties and methods can be freely defined without having to list them in a separate type definition.
-- Because of private methods and the ignore decorator, you often don’t have to worry about accidentally exposing internal methods.
-	- Private methods (using `private` or `#`) are truly hidden from PAPI and never exposed externally.
-	- You can decorate any method with `@papi.dataProviders.decorators.ignore` to tell PAPI to skip it, giving you fine-grained control.
-- `DataProviderEngine` can be extended to give TypeScript built-in awareness of this.notifyUpdate without declaring it manually.
+- You can prevent PAPI from misinterpreting certain method names:
+	> Normally, PAPI assumes any data provider method starting with `get` or `set` is for accessing a data type, and therefore expects a matching method (e.g., `getVerse` / `setVerse`). If one of the pair is missing, PAPI throws an error. Adding `@papi.dataProviders.decorators.ignore` tells PAPI to treat that method as a normal helper method instead, avoiding the error. (See [Adding Helper Methods in Your First Extension](Your-First-Extension#adding-helper-methods) for examples.)
+  >
+  > **Note:** The only way to fully hide a method in a data provider from PAPI is to make it an ECMAScript private method using #. TypeScript’s `private` keyword does not prevent network exposure—it’s only a compile-time check.
+- `DataProviderEngine` can be extended to give TypeScript built-in awareness of `this.notifyUpdate` without declaring it manually.
 - You can easily create multiple data providers from the same engine—useful for independent data sets.
 
 ##### Cons of using a class:
@@ -475,10 +476,15 @@ Users may apply various [themes](https://github.com/paranext/paranext-extension-
 
 Starting with [`v0.4.0`](https://github.com/paranext/paranext-core/commit/9567796488e2bc472e0f5fa03fa4560cff94453d), Platform.Bible gives priority to the TailwindCSS definitions provided by `platform-bible-react` when there is a mismatch between those and the definitions in a WebView. This ensures your extension’s styling stays in sync with the currently running version of Platform.Bible.
 
-To benefit from the latest style updates while developing your WebView, we recommend that you [update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension) and ensure that `platform-bible-react` is up to date in your extension project. Further, we *strongly recommend* that you use the components provided by `platform-bible-react` as much as possible; and specifically that you avoid manually [including shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual) since those components will not receive updates via `platform-bible-react` and may become visually inconsistent with the rest of the Platform UI.
+There are three important things you should do while developing your WebViews to help maintain visual consistency with the rest of the Platform UI:
 
-> [!NOTE]
-> `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
+* **[Update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension)** to benefit from the latest style updates.
+
+* **Ensure that `platform-bible-react` is up to date in your extension project.**
+  > [!NOTE] `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
+
+* **Use the components provided by `platform-bible-react` whenever possible.**
+  > These components are heavily based on [shadcn/ui components](https://ui.shadcn.com). If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI.
 
 ### Tailwind CSS in WebViews
 
