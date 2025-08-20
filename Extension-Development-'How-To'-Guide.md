@@ -893,7 +893,12 @@ To actually insert a toolbar into a webview, add a ```TabToolbar``` component. S
 ```ts
 shouldShowToolbar: true,
 ``` 
-## Anatomy of Default Toolbar
+## Default Tab Toolbar
+Note: The default tab toolbar is a tab toolbar, but with preset menus and menu icons. To customize it, feel free to go to the next section, Anatomy of a Tab Toolbar.
+This is a screenshot of the default tab toolbar. Note: shouldShowToolbar has to be set to true in order to see the toolbar. It has the main menu, Scripture Reference control, and a Scroll Group Selector.
+<img width="1060" height="60" alt="image" src="https://github.com/user-attachments/assets/a989a5f2-0e51-4515-a575-68ea2a5cd2ba" />
+
+## Anatomy of Tab Toolbar
 ![image](https://github.com/user-attachments/assets/8b487424-c0ae-4e0c-be0f-bfac6bb03823)
 (Note toolbar items are just random test items to show where the groups are)
 
