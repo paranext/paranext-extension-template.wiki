@@ -42,7 +42,7 @@ In this section, we will guide you through the steps to transform this extension
 
 The first step in customizing the template is to replace instances of `paranext-extension-template` with your extension's details. Below is a list of all the files that need to be edited.
 
-Most of these changes can be made using a **search and replace** operation, except for the [extension manifest](Extension-Anatomy#extension-manifest) files (`package.json` and `manifest.json`), which require manual edits, as well as the types file name.
+Most of these changes can be done using **search and replace**, except for the extension manifest files—which must be edited manually—and the types file, which must be renamed.
 
 #### Files to be edited:
 
@@ -62,8 +62,8 @@ Most of these changes can be made using a **search and replace** operation, exce
 ##### Manual changes:
 - Rename `src/types/paranext-extension-template.d.ts` to `hello-world.d.ts`
    > Also change its name in the line in the `Summary` section of the `README.md` to avoid confusion later.
-- Edit `package.json` and `manifest.json` to set the name, publisher, author, etc.
-   > The name in `manifest.json` should be helloWorld.
+- Edit the [extension manifest](Extension-Anatomy#extension-manifest) files, `package.json` and `manifest.json`, to set the **name**, **publisher**, **author**, etc.
+   > The **name** in `manifest.json` must be `helloWorld` (lowerCamelCase).
 
 Finally, save your changes and run `npm start` to ensure that Platform.Bible still opens as expected and does not choke on the new extension. (Since the extension doesn't really do anything much yet, just search in terminal for the message: `Extension template is activating!` to confirm that it loaded properly.)
 
@@ -82,14 +82,13 @@ Platform.Bible supports both React and HTML WebViews. React WebViews are the mos
 
 ##### React WebView
 
-First create a stylesheet that your React WebViews can use: `src/hello-world.scss`. For the purpose of our Hello World example, just add a single line to tell it use the TailWind classes that are part of Platform.Bible:
+First create a stylesheet that your React WebViews can use: `src/hello-world.scss`. For the purpose of our Hello World example, just add a single line to use the Tailwind classes provided by Platform.Bible (styled according to the host application’s theme):
 ```css
 @use 'tailwind';
 ```
-> [!NOTE]
-> In your real-world extension, you could add custom styles here if needed, below the @use line.
+> ***NOTE:*** For details on adding custom styles in your own extensions, see [Styling WebViews](Extension-Anatomy#styling-webviews).
 
-To create the React WebView, create a new file `src/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below uses the `<Button>` component from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components).
+To create the React WebView, create a new file `src/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below uses the `<Button>` component from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components), which helps the extension match the look and feel of the host application.
 
 ```typescript
 import { Button } from "platform-bible-react";
@@ -298,7 +297,9 @@ In a terminal window, run `npm start` to run Platform.Bible with your extension.
 
 ### PAPI Commands and Using Events
 
-Next we can make our button in the React WebView do something using commands. Let's create a counter that counts the total number of times the user clicks the button in any instance of our WebView. We need to hook up our button to run a command to increment a click counter and hook up an event to announce when our click count changes so all WebViews know about the new click count.
+Next you will make the button in the React WebView do something using commands. You will create a shared counter, managed by the extension, that tracks the total number of times the user clicks the button in any instance of the WebView. You will then hook up the button to run a command that increments this shared counter, and finally trigger an event so every WebView is notified when the count changes.
+
+This pattern is useful whenever an extension needs to keep state consistent across multiple WebViews, potentially including WebViews created by other extensions.
 
 #### Define the event and command types for your extension
 
@@ -440,9 +441,9 @@ Finally, let's add and use a [data provider class](Extension-Anatomy#data-provid
 Inside of the types file (`src\types\hello-world.d.ts`), declare the types of data the provider will use and share. Our Hello World data provider has three data types:
 
 - Verse – a portion of Scripture at a given reference
-  > In addition to retrieving existing verse text, you can also change the Scripture at a reference — but it will be marked as *"heretical"* to indicate that it is an altered version of the published Scripture.
-- Heresy – freely editable Scripture text
-  > Any verse whose text is changed is automatically marked as “heretical” in the app — a playful warning that this is not the published Scripture.
+  > Attempting to set the text through this type will fail unless `isEdited: true` is explicitly provided.
+- VerseTextOverride – the (potentially overridden) text of a verse
+  > Retrieving text through this type always gives the same value as `Verse`. Setting text through this type automatically marks the verse as edited, clearly indicating to the user that the content no longer matches the originally published Scripture.
 - Chapter – a whole chapter of Scripture identified by book name and chapter number
   > This data is read-only.
 
@@ -454,7 +455,7 @@ declare module "hello-world" {
 
 	export type ExtensionVerseSetData =
 		| string
-		| { text: string; isHeresy: boolean };
+		| { text: string; isEdited: boolean };
 
 	export type ExtensionVerseDataTypes = {
 		Verse: DataProviderDataType<
@@ -462,7 +463,7 @@ declare module "hello-world" {
 			string | undefined,
 			ExtensionVerseSetData
 		>;
-		Heresy: DataProviderDataType<string, string | undefined, string>;
+		VerseTextOverride: DataProviderDataType<string, string | undefined, string>;
 		Chapter: DataProviderDataType<
 			[book: string, chapter: number],
 			string | undefined,
@@ -514,15 +515,15 @@ class QuickVerseDataProviderEngine
   );
 
   /** Number of times any verse has been modified by a user this session */
-  heresyCount = 0;
+  editCount = 0;
 
-  /** @param heresyWarning string to prefix heretical data */
-  constructor(public heresyWarning: string) {
+  /** @param editWarning string to prefix edited data */
+  constructor(public editWarning: string) {
     // `DataProviderEngine`'s constructor currently does nothing, but TypeScript requires that we
     // call it.
     super();
 
-    this.heresyWarning = this.heresyWarning ?? 'heresyCount =';
+    this.editWarning = this.editWarning ?? 'editCount =';
   }
 
   ...
@@ -535,8 +536,8 @@ At this point, you might notice two things in your editor:
 - An error stating that `IDataProviderEngine<ExtensionVerseDataTypes>` is not implemented.
 - A warning that the new import `ExtensionVerseSetData` is not yet used.
 
-That’s expected—we haven’t added the get and set functions yet. We’ll implement those methods in a moment, but first we'll add two helper methods, as shown in the following code snippet:
-- `setInternal()` – An internal version of the set method that does not send updates. It will be used by `setVerse()` and `setHeresy()` to avoid broadcasting unnecessary changes.
+That’s expected—you haven’t added the get and set functions yet. You’ll implement those methods in a moment, but first you will add two helper methods, as shown in the following code snippet:
+- `setInternal()` – An internal version of the set method that does not send updates. It will be used by `setVerse()` and `setEdited()` to avoid broadcasting unnecessary changes.
  > Note: A method whose name starts with `set` is normally be treated by PAPI as a data type method, meaning a matching `getInternal` method would be expected. Because that isn’t the case here, we decorate it with `@papi.dataProviders.decorators.ignore` so PAPI skips it. Alternatively, you could simply give it a name that doesn’t start with set, such as `_setInternal` or `internalSet`.
 - `#getSelector()` – A private method (note the `#`) that cannot be called over the network.
 
@@ -549,13 +550,10 @@ That’s expected—we haven’t added the get and set functions yet. We’ll im
     // Just get notifications of updates with the 'notify' selector. Nothing to change
     if (selector === 'notify') return false;
 
-    // You can't change scripture from just a string. You have to tell us you're a heretic
-    if (typeof data === 'string' || data instanceof String) return false;
+    // You can't change scripture from just a string. You have to pass an object to make intentions explicit.
+    if (typeof data === 'string' || data instanceof String || !data.isEdited) return false;
 
-    // Only heretics change Scripture, so you have to tell us you're a heretic
-    if (!data.isHeresy) return false;
-
-    // If there is no change in the verse text, don't update
+    // If there is no actual change in the verse text, don't update
     if (data.text === this.verses[this.#getSelector(selector)].text) return false;
 
     // Update the verse text, track the latest change, and send an update
@@ -564,8 +562,8 @@ That’s expected—we haven’t added the get and set functions yet. We’ll im
       isChanged: true,
     };
     if (selector !== 'latest') this.latestVerseRef = this.#getSelector(selector);
-    this.heresyCount += 1;
-    // Update all data types, so Verse and Heresy in this case
+    this.editCount += 1;
+    // Update all data types -- Verse and VerseTextOverride in this case
     return '*';
   }
 
@@ -614,22 +612,23 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
     }
 
     if (responseVerse.isChanged) {
-      // Remove any previous heresy warning from the beginning of the text so they don't stack
+      // Remove any previous edit warning from the beginning of the text so they don't stack
       responseVerse.text = responseVerse.text.replace(/^\[.* \d*\] /, '');
-      return `[${this.heresyWarning} ${this.heresyCount}] ${responseVerse.text}`;
+      return `[${this.editWarning} ${this.editCount}] ${responseVerse.text}`;
     }
     return responseVerse.text;
   }
 ```
 
-##### Heresy get and set
+##### VerseTextOverride get and set
 
 ```typescript
-  async setHeresy(verseRef: string, verseText: string) {
-    return this.setInternal(verseRef, { text: verseText, isHeresy: true });
+// src\main.ts
+  async setVerseTextOverride(verseRef: string, verseText: string) {
+    return this.setInternal(verseRef, { text: verseText, isEdited: true });
   }
 
-  async getHeresy(verseRef: string) {
+  async getVerseTextOverride(verseRef: string) {
     return this.getVerse(verseRef);
   }
 ```
@@ -655,7 +654,7 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 Inside the `activate()` function, we create an instance of the data provider engine and send it a starter string. Then register this engine with the `dataProviders` service using a unique ID. Finally, to avoid blocking other activation tasks, await the registration promise at the end of `activate()`.
 
 ```typescript
-const engine = new QuickVerseDataProviderEngine("heresyCount =");
+const engine = new QuickVerseDataProviderEngine("editCount =");
 
 const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
 	"helloWorld.quickVerse",
@@ -734,12 +733,12 @@ Use `npm start` again. You should now see the WebView displaying verse data from
 
 ### Next steps
 
-This example covers just the basics: displaying a single verse using the `Verse` data type. However, your extension already includes other data types like `Heresy` and `Chapter` that enable more complex interactions—such as changing verses (and marking them as "heretical") or retrieving entire chapters.
+This example covers just the basics: displaying a single verse using the `Verse` data type. However, your extension already includes other data types like `VerseTextOverride` and `Chapter` that enable more complex interactions—such as changing verses (and marking them as edited) or retrieving entire chapters.
 
 We encourage you to explore these additional data types and their corresponding get/set methods to expand your extension’s capabilities. For instance, you might add UI elements to:
 
 - Change the current verse or chapter being displayed
-- Edit verse text freely using the `Heresy` data type, observing how changes are flagged
+- Edit verse text freely using the `VerseTextOverride` data type, observing how changes are flagged
 - Fetch and display an entire chapter instead of a single verse
 
 Experimenting with these features will deepen your understanding of how Platform.Bible’s data provider system works and how to build richer, more interactive extensions.

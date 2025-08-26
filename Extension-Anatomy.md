@@ -82,7 +82,7 @@ An extension's `manifest.json` contains information about the extension and its 
 
 ### Example from extension template
 
-The [extension template's `manifest.json`](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) has many fields describing the capabilities of the extension. Following is a copy of the manifest.json for ease of reading, but please see [the file in its repository](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) for the most up-to-date version:
+The [`manifest.json`](https://github.com/paranext/paranext-extension-template/blob/main/manifest.json) in the extension template has many fields describing the capabilities of the extension. Following is a copy of `manifest.json` for ease of reading, but please refer to the file in the template repository for the most up-to-date version:
 
 ```json
 {
@@ -364,7 +364,7 @@ WebView files are limited by Platform.Bible in a few important ways:
 
 ## Import and use PAPI hooks
 
-There are a number of React hooks exposed on the PAPI that make interacting with the PAPI easier in React. You can utilize them inside of your React WebView. The excerpt below is from `paranext-extension-template-hello-world` `extension-template.web-view.tsx`. You can see what hooks are exposed and read more about them in [PAPI Docs](PAPI#hooks).
+Several React hooks are exposed on the PAPI to make interacting with it easier within your React WebViews. The excerpt below comes from [`extension-template.web-view.tsx`](https://github.com/paranext/paranext-extension-template-hello-world/blob/main/src/extension-template.web-view.tsx) in the `paranext-extension-template-hello-world` repository. You can see all the available hooks and learn more about them in the [PAPI Docs](PAPI#hooks).
 
 1. Import hooks
 
@@ -377,7 +377,7 @@ There are a number of React hooks exposed on the PAPI that make interacting with
 
 2. Use hooks
 
-   The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse. To read more about these hooks see the [PAPI Docs](PAPI#hooks).
+   The `useDataProvider` hook gets a data provider with a specified provider name. The `useData` hook is a special React hook that subscribes to run a callback on a data provider’s data with a specified selector on any type of data that the data provider serves. In this case we are subscribing to a verse.
 
     (To get data from a data provider with `useData`, you do not have to use `useDataProvider` unless you want to use the data provider directly. You can simply pass in the data provider ID as the first argument in `useData` instead of passing in the data provider as in this example.)
 
@@ -424,7 +424,7 @@ See the next section to see how to use the Button component.
 
 ### Return JSX
 
-From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible WebView. In the following excerpt from the Hello World example, you can see one use case for a PAPI Button. This button declares an `onClick` method that sends a command, counts clicks, and prints a `logger` message in the log console.
+From the `webViewComponent` function you return the JSX that you want to appear in the Platform.Bible WebView. In the following excerpt from the Hello World example, you can see one use case for a `platform-bible-react` Button. This button declares an `onClick` method that sends a command to the PAPI, counts clicks, and prints a `logger` message in the log console.
 
 ```typescript
 ...
@@ -460,7 +460,7 @@ return (
 
 ## Styling WebViews
 
-Platform is mostly styled using [TailwindCSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components, which we recommend for you to use to build and style your extension. You can get shadcn/ui components packaged for Platform in `platform-bible-react` and use them as-is or append your own TailwindCSS styles. You can also [include shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual), but they will not be modified to match the Platform UI.
+Platform is primarily styled using [TailwindCSS](https://tailwindcss.com/) and [shadcn/ui](https://ui.shadcn.com/) components, which we recommend using to build and style extensions. For convenience, many shadcn/ui components are packaged for Platform in [`platform-bible-react`](https://github.com/paranext/paranext/wiki/Component-usage-and-creation) and can be used as-is or extended with custom TailwindCSS styles. You can also [include shadcn/ui components directly in your extension code](https://ui.shadcn.com/docs/installation/manual), though these will not automatically match the Platform UI.
 
 You can also style your WebView by creating a `.scss` file and adding CSS or [SCSS](https://sass-lang.com/documentation/syntax/#scss) to it like you would in any other frontend project. However, importing your styles is different in Platform.Bible extensions than in typical frontend projects. See [Register WebViews](#register-webviews) for information on importing your styles into your WebView.
 
@@ -468,7 +468,7 @@ You can also style your WebView by creating a `.scss` file and adding CSS or [SC
 
 Users may apply various [themes](https://github.com/paranext/paranext-extension-template/wiki/Contributions#themes) (e.g. dark or light theme) in Platform.Bible. In order to match the user's theme, please use color variables set up by `platform-bible-react` appropriately. For example, you can apply the following CSS property in a class to match the background color for a primary action like a primary button to click: `background-color: hsl(var(--primary))`. See [`platform-bible-react`'s `index.css`](https://github.com/paranext/paranext-core/blob/main/lib/platform-bible-react/src/index.css#L18) for a list of available colors.
 
-> [!NOTE]
+> ***NOTE:*** 
 > Tailwind CSS makes applying theme colors much easier. If you plan to use Tailwind CSS to style your WebViews, please see the [Tailwind CSS configuration notes](#tailwind-css-configuration-notes) for information on how to apply theme colors in Tailwind.
 
 `platform-bible-react`'s preview page has a tab displaying all theme colors. Following is a screenshot of the dark theme displayed in the preview page's Guide & Colors -> Current Theme Colors tab as of 3 October 2024:
@@ -481,10 +481,10 @@ There are three important things you should do while developing your WebViews to
 * **[Update your extension from the templates](https://github.com/paranext/paranext-extension-template/wiki/Merging-Template-Changes-into-Your-Extension)** to benefit from the latest style updates.
 
 * **Ensure that `platform-bible-react` is up to date in your extension project.**
-  > [!NOTE] `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
+  > ***NOTE:***  `platform-bible-react` is currently only distributed locally from the `paranext-core` repository (not yet published on `npm`). To update it, you must pull changes in your local clone of `paranext-core`.
 
 * **Use the components provided by `platform-bible-react` whenever possible.**
-  > These components are heavily based on [shadcn/ui components](https://ui.shadcn.com). If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI. If you must manually [include shadcn/ui components directly](https://ui.shadcn.com/docs/installation/manual) in your extension code, be aware that additional work may be needed to maintain visual consistency.
+  > If you need a `shadcn/ui` component that is not available in `platform-bible-react`, consider [contacting the platform team](https://discord.gg/tzw22PUEAY) to request its inclusion. If it’s added, it will then receive updates via `platform-bible-react` and remain visually consistent with the rest of the Platform UI.
 
 ### Tailwind CSS in WebViews
 
