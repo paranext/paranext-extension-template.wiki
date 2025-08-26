@@ -434,7 +434,7 @@ Use `npm start` to start Platform.Bible with the our updated extension, and you 
 
 ### Data provider
 
-Finally, let's add and use a [data provider class](Extension-Anatomy#data-provider-engine) in our extension.
+Finally, you will add and use a [data provider class](Extension-Anatomy#data-provider-engine) in your extension. Implementing a DataProvider lets your extension (and others) call `useData` to read and write the data your extension manages.
 
 #### Declare the types of data the provider will use and share
 

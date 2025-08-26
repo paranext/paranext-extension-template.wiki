@@ -291,7 +291,7 @@ logger.info("Extension template is finished activating!");
 
 ## Data Provider Engine
 
-The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For each data type defined, the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
+The data provider acts as a mini API for your extension that defines how information flows between the front and back ends. It should implement `IDataProviderEngine` which will allow PAPI to create a data provider that internally uses this engine. The provider layers over this engine and adds functionality such as `subscribe<data_type>` functions that automatically update. For [each data type defined](https://github.com/paranext/paranext-extension-template/wiki/Extension-Development-'How-To'-Guide#add-a-new-type-of-data), the engine needs a `get<data_type>` and a `set<data_type>`. The `Selector` is the information that is sent with the get or set so that the functions know what information they need to return or set. You have the ability to define the type of selector, two examples include: `*` for everything, or a `number` to get one instance of information using an id.
 
 ```typescript
 class QuickVerseDataProviderEngine
@@ -488,19 +488,17 @@ There are three important things you should do while developing your WebViews to
 
 ### Tailwind CSS in WebViews
 
-The extension template is equipped with [Tailwind CSS](https://tailwindcss.com/) configured the same way it is in Platform.Bible's React component library `platform-bible-react`, enabling WebViews to match Platform.Bible's look and feel. To add Tailwind CSS to a WebView, provide a path to the extension's `./src/tailwind.css` file in the WebView's style `.scss` file using Sass’s @use rule:
+The extension template comes with [Tailwind CSS](https://tailwindcss.com/) configured the same way as in Platform.Bible's React component library `platform-bible-react`, so WebViews automatically match Platform.Bible's look and feel.
 
-```scss
-@use './path/to/src/tailwind';
-```
-
-For example, if your WebView style file is located at `./src/my-first.web-view.scss`, you could add the following line:
+To enable Tailwind in a WebView, add the following line to your WebView's `.scss` style file using Sass’s `@use` rule:
 
 ```scss
 @use 'tailwind';
 ```
 
-Here 'tailwind' works without an explicit path because Sass is configured to find it via the load path. Adding this `@use` enables Tailwind CSS in React WebViews, allowing them to use its utility classes like any other frontend project. Alternatively, you can directly use `./src/tailwind.css` as your WebView's style file if you do not need any additional CSS.
+This works because Sass is configured to find the `tailwind.css` file via the load path. Once added, you can use Tailwind utility classes in your React WebView just like in any frontend project.
+
+> Alternatively, if you don’t need extra CSS, you can use `./src/tailwind.css` directly as your WebView's style file.
 
 #### Tailwind CSS configuration notes
 
