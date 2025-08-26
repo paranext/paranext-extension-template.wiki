@@ -91,6 +91,7 @@ First create a stylesheet that your React WebViews can use: `src/hello-world.scs
 To create the React WebView, create a new file `src/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below uses the `<Button>` component from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components), which helps the extension match the look and feel of the host application.
 
 ```typescript
+// src/hello-world.web-view.tsx
 import { Button } from "platform-bible-react";
 
 globalThis.webViewComponent = function HelloWorld() {
@@ -174,6 +175,7 @@ Each WebView provider checks that the saved WebView definition matches the type 
 In `src/main.ts` import the required types, component, and styles, then define the provider object.
 
 ```typescript
+// src/main.ts
 import type {
 	IWebViewProvider,
 	SavedWebViewDefinition,
@@ -215,6 +217,7 @@ Like the React WebView and stylesheet, the content for an HTML WebView is import
 - HTML WebViews do not specify `styles`.
 
 ```typescript
+// src/main.ts
 import helloWorldHtml from './hello-world-html.web-view.html?inline';
 
 const htmlWebViewType = "helloWorld.html";
@@ -251,6 +254,7 @@ To integrate with the PAPI backend service, you'll need to add two new imports:
 Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
 
 ```typescript
+// src/main.ts
 import papi, { logger } from "@papi/backend";
 import type {
   ExecutionActivationContext,
@@ -312,6 +316,7 @@ We will declare our event inside of the `hello-world` module that was already ma
 Next, we add a `papi-shared-types` module, where we declare a `CommandHandlers` interface to define the command’s function signature—so PAPI and other extensions can interact with it. This command accepts a `string` (the input message) and returns an object containing a `string` response and a `number` occurrence (i.e., the current count of how many times the button has been clicked).
 
 ```typescript
+// src\types\hello-world.d.ts
 declare module "hello-world" {
 	/** Network event that informs subscribers when the command `helloWorld.doStuff` is run */
 	export type DoStuffEvent = {
@@ -339,6 +344,7 @@ In the `activate()` (defined in `main.ts`), we set up everything needed for our 
 - Add resources to `context.registrations` so they will be automatically cleaned up when the extension is deactivated.
 
 ```typescript
+// src\main.ts
 import type { DoStuffEvent } from 'hello-world';
 ...
 	
@@ -391,6 +397,7 @@ To accomplish this, we will:
 - **Listen for updates** with the `useEvent` hook so our click counter updates whenever the backend emits the event.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import papi, { logger } from "@papi/frontend";
 import { Button, useEvent } from 'platform-bible-react';
 import type { DoStuffEvent } from 'hello-world';
@@ -450,6 +457,7 @@ Inside of the types file (`src\types\hello-world.d.ts`), declare the types of da
 Note: The snippet below shows only the new types and interface being added, with the surrounding code included solely to indicate where they belong.
 
 ```typescript
+// src\types\hello-world.d.ts
 declare module "hello-world" {
 	import type { DataProviderDataType, IDataProvider } from '@papi/core';
 
@@ -491,6 +499,7 @@ In `main.ts`, but outside of the `activate()` function, create your data provide
 First, add or update the imports as shown. Then create the data provider engine, declaring any needed variables, and add a constructor.
 
 ```typescript
+// src\main.ts
 import { VerseRef } from '@sillsdev/scripture';
 import papi, { DataProviderEngine, logger } from '@papi/backend'
 import type { DataProviderUpdateInstructions, IDataProviderEngine } from '@papi/core';
@@ -542,6 +551,7 @@ That’s expected—you haven’t added the get and set functions yet. You’ll 
 - `#getSelector()` – A private method (note the `#`) that cannot be called over the network.
 
 ```typescript
+// src\main.ts
   @papi.dataProviders.decorators.ignore
   async setInternal(
     selector: string,
@@ -580,6 +590,7 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 ##### Verse get and set
 
 ```typescript
+// src\main.ts
   async setVerse(verseRef: string, data: ExtensionVerseSetData) {
     return this.setInternal(verseRef, data);
   }
@@ -636,6 +647,7 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 ##### Chapter get and set
 
 ```typescript
+// src\main.ts
   // Does nothing, so we don't need to use `this`
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async setChapter() {
@@ -654,6 +666,7 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 Inside the `activate()` function, we create an instance of the data provider engine and send it a starter string. Then register this engine with the `dataProviders` service using a unique ID. Finally, to avoid blocking other activation tasks, await the registration promise at the end of `activate()`.
 
 ```typescript
+// src\main.ts
 const engine = new QuickVerseDataProviderEngine("editCount =");
 
 const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
@@ -676,6 +689,7 @@ Change the imports in `hello-world.web-view.tsx` to import the `useData` and `us
 **Note:** When fetching data from a data provider with useData, you don’t have to use `useDataProvider` unless you need direct access to the provider instance itself. Instead of passing the provider object to `useData` (as shown in thi example), you can simply pass the data provider ID string.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import { useData, useDataProvider } from '@papi/frontend/react';
 
 globalThis.webViewComponent = function HelloWorld() {
@@ -703,6 +717,7 @@ globalThis.webViewComponent = function HelloWorld() {
 If you run Platform.Bible at this point, it should display the text of John 11:35 as expected. However, you might notice the error in the editor warning you that `latestExtensionVerseText` might be a `PlatformError` object. If PAPI returns an error instead of a string (or undefined), React won’t be able to render it directly as a child in JSX. To fix this, add imports for `getErrorMessage` and `isPlatformError` from `platform-bible-utils` and then change the JSX to handle the case where `latestExtensionVerseText` is a `PlatformError`.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import { useData, useDataProvider } from '@papi/frontend/react';
 import { getErrorMessage, isPlatformError } from 'platform-bible-utils';
 
