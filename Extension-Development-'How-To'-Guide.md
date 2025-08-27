@@ -908,11 +908,13 @@ Going from the start to the end (left to right in LTR languages):
 1. Center Area Children: Toolbar items that will be displayed in the center toolbar item section of the toolbar. This area is recommended for toolbar items related to tools. Toolbar items for this section can be added as ReactNodes to ```centerAreaChildren```.
 1. End Area Children: Toolbar items that will be displayed before the view menu in the toolbar item section at the end of the toolbar. This area is recommended for toolbar items related to secondary tools and view options. Toolbar items for this section can be added as ReactNodes to ```endAreaChildren```.
 1. View Menu: displayed as a kebab menu (three vertical dots) icon at the end of the toolbar. Displays appearance and view related menu items (e.g. zoom). Extension developers can add custom menu items to this menu by adding them to ```tabViewMenuData```.
+For more information, see [API documentation](https://paranext.github.io/paranext-core/platform-bible-react/functions/TabToolbar.html).
 
-## Anatomy of Menu Button Variant of the Tab Toolbar
+## Anatomy of Menu Variant of the Tab Toolbar
 ![image](https://github.com/user-attachments/assets/8e9af10a-f606-44f9-b1be-b1f96f6d7434)
 
 1. Project Menu: displayed as a hamburger menu icon by default at the start of the toolbar. The hamburger menu icon can be replaced by another icon by setting ```menuButtonIcon```. The project menu displays project related menu items (e.g. project inventories or checks that will run on the current project). Extension developers can add custom menu items to this menu by adding them to ```projectMenuData```.
+For more information, see [API documentation](https://paranext.github.io/paranext-core/platform-bible-react/functions/TabFloatingMenu.html).
 
 </details>
 
