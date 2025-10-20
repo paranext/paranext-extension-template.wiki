@@ -559,6 +559,242 @@ Example:
 
 ***
 
+### Set a React WebView property via a menu command
+<details>
+<summary><i>Click here for details</i></summary>
+
+You can create a menu command that lets an extension control a WebView property (for example, toggling a panel’s visibility). This is done by:
+
+1. [Adding a menu item](#add-a-menu-item) to invoke the command from a WebView menu.
+2. Defining a message that can be sent to the WebView.
+3. Defining and implementing a function on the controller to post the message to the intended WebView using `postMessageToWebView`.
+4. Writing a handler function that interacts with the WebView controller.
+5. Registering that handler function as a command via the PAPI.
+6. Listening for messages in the WebView to update its state as necessary.
+
+#### Example: Toggle a property in a WebView
+
+This example assumes [a menu item has already been added](#add-a-menu-item) to a menu for the `someExtensionView.react` WebView and has `someExtensionView.toggleSomeProperty` as its `command`.
+
+##### Define internal types, including the WebView Controller
+In the extension's type declaration file, define the types for sending messages to the WebView, and define the WebView controller type with a  function declaration that can be called from the command handler:
+
+```typescript
+// src\types\someExtension.d.ts
+declare module 'some-extension-view' {
+  import type { NetworkableObject } from '@papi/core';
+  ...
+  
+  export type SomeViewMessageToggleSomeProperty = {
+    method: 'toggleSomeProperty';
+  };
+
+  /** Message(s) sent to the web view */
+  export type SomeWebViewMessage =
+    | SomeViewMessageToggleSomeProperty;
+
+  ...
+
+  /** Options for configuring the WebView when opening it (needed if the toggle state is to be persisted) */
+  export type OpenSomeViewOptions = {
+    /** Flag indicating whether some property is set */
+    someBooleanProperty?: boolean;
+  };
+
+  export type SomeWebViewController = NetworkableObject<{
+    /** Toggle some property */
+    toggleSomeProperty(): Promise<void>;
+  }>;
+}
+```
+
+##### Define types to be shared publicly via the PAPI
+
+In the extension's type declaration file, extend the `CommandHandlers` interface to include the command that will be registered with PAPI:
+
+```typescript
+// src\types\someExtension.d.ts
+declare module 'papi-shared-types' {
+  import type {
+    OpenSomeViewOptions, // if used in command(s) to open the WebView (not shown in this example)
+    SomeWebViewController,
+  } from 'some-extension-view';
+
+  export interface CommandHandlers {
+    /**
+     * Toggles some property for the given the WebView ID
+     *
+     * @param webViewId The WebView ID of the view in which the menu item for this command was selected.
+     */
+    'someExtensionView.toggleSomeProperty': (
+      webViewId?: string,
+    ) => Promise<void>;
+  }
+
+  export interface WebViewControllers {
+    'someExtensionView.react': SomeWebViewController;
+  }
+}
+```
+
+##### Implement the command-handler function
+
+Define the function to handle the menu command (`someExtensionView.toggleSomeProperty`). Since the menu item associated with that command was added to a WebView menu, PAPI automatically provides the ID of the WebView when it calls the command. This function can either be defined directly in `main.ts` or imported into it to be used during activation as a parameter to `registerCommand`:
+
+```typescript
+// src\main.ts
+...
+const someWebViewType = 'someExtensionView.react';
+...
+
+async function toggleSomeWebViewProperty(webViewId?: string): Promise<void> {
+  if (!webViewId) return;
+
+  const webViewDef = await papi.webViews.getOpenWebViewDefinition(webViewId);
+  if (!webViewDef) return;
+
+  if (webViewDef.webViewType !== someWebViewType) return;
+
+  const controller = await papi.webViews.getWebViewController(someWebViewType, webViewId);
+  if (!controller) return;
+
+  await controller.toggleSomeProperty();
+}
+```
+
+##### Define the controller function
+
+Define the WebView controller function declared previously (`toggleSomeProperty`) and return it as part of the `SomeWebViewController` object created in an override of `createWebViewController` in the `WebViewFactory`. This function is able to post a message to the correct WebView using:
+1. the ID of the currentWebViewDefinition (which the controller tracks by subscribing to `onDidUpdateWebView`)
+2. The webViewNonce that was passed into `createWebViewController`
+
+```typescript
+// src\main.ts
+...
+import {
+  SomeWebViewMessage,
+  SomeWebViewController,
+} from 'some-extension-view';
+...
+
+class SomeWebViewFactory extends WebViewFactory<typeof someWebViewType> {
+
+  ...
+
+  override async createWebViewController(
+    webViewDefinition: WebViewDefinition,
+    webViewNonce: string,
+  ): Promise<SomeWebViewController> {
+    let currentWebViewDefinition: SavedWebViewDefinition = webViewDefinition;
+    const unsubFromWebViewUpdates = papi.webViews.onDidUpdateWebView(({ webView }) => {
+      if (webView.id === currentWebViewDefinition.id) currentWebViewDefinition = webView;
+    });
+    return {
+      async toggleSomeProperty() {
+        try {
+          const message: SomeWebViewMessage = { method: 'toggleSomeProperty', };
+          await papi.webViewProviders.postMessageToWebView(
+            currentWebViewDefinition.id,
+            webViewNonce,
+            message,
+          );
+        } catch (e) {
+          const message = `Some WebView Controller ${currentWebViewDefinition.id} threw while running toggleSomeProperty! ${getErrorMessage(e)}`;
+          logger.warn(message);
+          throw new Error(message);
+        }
+      },
+      async dispose() {
+        return unsubFromWebViewUpdates();
+      },
+    };
+  }
+} 
+```
+
+#### Register the command
+
+In the `activate` function in the extension's `main.ts` file, call `registerCommand` so that PAPI will call the handler function (`toggleSomeWebViewProperty`) when the user selects the menu item in the WebView menu:
+
+```typescript
+// src\main.ts
+
+const togglePropertyCommandPromise = papi.commands.registerCommand(
+  'someExtensionView.toggleSomeProperty',
+  toggleSomeWebViewProperty,
+  {
+    method: {
+      summary: 'Toggle a property in a WebView',
+      params: [
+        {
+          name: 'webViewId',
+          required: false,
+          summary: 'The ID of the WebView to update',
+          schema: { type: 'string' },
+        },
+      ],
+      result: {
+        name: 'return value',
+        schema: { type: 'null' },
+      },
+    },
+  },
+);
+
+// Store the unsubscriber to remove the command later
+context.registrations.add(await togglePropertyCommandPromise);
+```
+
+#### Listen for WebView messages
+
+Finally, in the WebView component, you can listen for messages from the WebView controller to update the UI state:
+
+```typescript
+// src\some.web-view.tsx
+...
+import type { WebViewProps } from '@papi/core';
+...
+
+globalThis.webViewComponent = function SomeWebView({
+  id: webViewId,
+  useWebViewState,
+}: WebViewProps) {
+
+  const [someProperty, setSomeProperty] = useWebViewState<boolean>(
+    'someBooleanProperty',
+    false,
+  );
+
+  const somePropertyRef = useRef(someProperty);
+  useEffect(() => {
+    somePropertyRef.current = someProperty;
+  }, [someProperty]);
+
+  useEffect(() => {
+    const listener = ({ data: message }: MessageEvent<SomeWebViewMessage>) => {
+      switch (message.method) {
+        case 'toggleSomeProperty':
+          const { current } = somePropertyRef;
+          setSomeProperty(!current);
+          break;
+        default:
+          logger.debug(`Unknown message method: ${message.method}`);
+          break;
+      }
+    }
+
+    window.addEventListener('message', listener);
+    return () => {
+      window.removeEventListener('message', listener);
+    };
+  }, [setSomeProperty]);
+
+...
+```
+</details>
+
+***
+
 ### Localize strings to another language in the UI
 <details>
 <summary><i>Click here for details</i></summary>
