@@ -138,33 +138,13 @@ This file contains the networked version of `EventEmitter`.
 
 [Link to File in GitHub](https://github.com/paranext/paranext-core/blob/ac1dbfa1937e7d3bc59a4c91e7bbc4453f97c46c/src/shared/services/command.service.ts)
 
-The command service handles registering, sending, and receiving commands with the Platform.Bible backend in a unified format. The command service is exposed on the PAPI so that extensions can initialize their own commands and extensions can use commands from other extensions.
+The command service provides a unified interface for registering, sending, and receiving commands with the Platform.Bible backend. It is exposed through the PAPI, allowing extensions to both register their own commands and invoke commands from other extensions.
 
-Commands allow you to register a command that tells you to do something and then you would emit an event saying you did that thing. Commands are one to one whereas events are one to many. Commands follow a request-response pattern. The examples below are from `paranext-extension-template`.
-
-How to register a command:
-
-```typescript
-papi.commands.registerCommand(
-	"extensionTemplate.doStuff",
-	(message: string) => {
-		return `The template did stuff! ${message}`;
-	}
-);
-```
-
-How to send a command:
-
-```typescript
-papi.commands.sendCommand(
-	"extensionTemplate.doStuff",
-	"Extension Template React Component"
-);
-```
+A command name uniquely identifies a command in the PAPI and therefore corresponds to a single handler function. By contrast, [Events](#events) can have multiple listeners, each with its own handler.
 
 ## sendCommand
 
-This function sends a command to the backend.
+Sends a command to the backend and returns a promise that resolves with the command’s result. The command executes asynchronously on the backend via the PAPI, and its return value is marshalled back to the caller.
 
 ```typescript
 export const sendCommand = async <CommandName extends CommandNames>(
@@ -175,10 +155,7 @@ export const sendCommand = async <CommandName extends CommandNames>(
 
 <table>
   <tr>
-   <td>```
-
-<strong>Parameter</strong>
-
+   <td><strong>Parameter</strong>
    </td>
    <td><strong>Description</strong>
    </td>
@@ -199,38 +176,45 @@ export const sendCommand = async <CommandName extends CommandNames>(
 
 <table>
   <tr>
-   <td><strong>Return</strong>
+   <td><strong>Return Type</strong>
    </td>
    <td><strong>Description</strong>
    </td>
   </tr>
   <tr>
-   <td rowspan="2" ><code>sendCommandUnsafe(commandName, …args)</code>
+   <td rowspan="2" ><code>
+   Promise&lt;Awaited&lt;ReturnType&lt;
+   CommandHandlers[CommandName]&gt;&gt;&gt;</code>
    </td>
-   <td rowspan="2" >Function to call with arguments of command that sends the command and resolves with the result of the command.
+   <td rowspan="2" >A promise that resolves to the command’s return value, or rejects if the command throws.
    </td>
   </tr>
   <tr>
   </tr>
 </table>
 
+### Example:
+
+```typescript
+papi.commands.sendCommand("someExtension.doStuff", myWebViewId);
+```
+
 ## registerCommand
 
-This function registers a command on the PAPI to be handled here.
+Asynchronously registers a command on the PAPI, providing the handler function to execute whenever the command is invoked. When the command runs, the handler returns its result to the sender via the PAPI and, if necessary, can emit an event to notify listeners that the command was performed.
 
 ```typescript
 export const registerCommand: <CommandName extends CommandNames>(
    commandName: CommandName,
    handler: CommandHandlers[CommandName],
-) => Promise<UnsubscriberAsync> = createSafeRegisterFn( ... );
+   commandDocs?: SingleMethodDocumentation,
+   commandOptions?: NetworkMethodHandlerOptions,
+) => Promise<UnsubscriberAsync>
 ```
 
 <table>
   <tr>
-   <td>
-
-<strong>Parameter</strong>
-
+   <td><strong>Parameter</strong>
    </td>
    <td><strong>Description</strong>
    </td>
@@ -238,7 +222,7 @@ export const registerCommand: <CommandName extends CommandNames>(
   <tr>
    <td><code>commandName</code>
    </td>
-   <td>Command name for command function
+   <td>Command name to register for handling. Note: Command names must consist of two strings separated by at least one period. To ensure future-proofing (in case the API is expanded to allow dot notation), use lower camel case for the strings, separated by exactly one period.
    </td>
   </tr>
   <tr>
@@ -247,28 +231,66 @@ export const registerCommand: <CommandName extends CommandNames>(
    <td>Handler function to run when the command is invoked
    </td>
   </tr>
+  <tr>
+   <td><code>commandDocs</code> (optional)
+   </td>
+   <td>Documentation for the command
+   </td>
+  </tr>
+  <tr>
+   <td><code>commandOptions</code> (optional)
+   </td>
+   <td>Options for the command
+   </td>
+  </tr>
 </table>
 
 <table>
   <tr>
-   <td><strong>Return</strong>
+   <td><strong>Return Type</strong>
    </td>
    <td><strong>Description</strong>
    </td>
   </tr>
   <tr>
-   <td><code>True</code>
+   <td><code>Promise&lt;UnsubscriberAsync&gt;</code>
    </td>
-   <td>If successfully registered
-   </td>
-  </tr>
-  <tr>
-   <td><code>Error</code>
-   </td>
-   <td>If unsuccessful
+   <td>A promise that resolves to an unsubscriber function that stops the handler from receiving future invocations, if the command was successfully registered. Otherwise, the promise rejects.
    </td>
   </tr>
 </table>
+
+### Example:
+
+```typescript
+papi.commands.registerCommand(
+	"someExtension.doStuff",
+	(webViewId: string) => {
+		return webViewId ? `Did stuff for ${webViewId}` : `Did other stuff`;
+	},
+  {
+    method: {
+      summary: 'Do some good stuff.',
+      params: [
+        {
+          name: 'webViewId',
+          required: false,
+          summary: 'The ID of the web view that the operation is for.',
+          schema: { type: 'string' },
+        },
+      ],
+      result: {
+        name: 'return value',
+        summary: 'A short description of the stuff that was done.',
+        schema: { type: 'string' },
+      },
+    },
+  },
+  {
+    timeoutMilliseconds: 5000,
+  },
+);
+```
 
 # Dialogs
 
