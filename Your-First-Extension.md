@@ -1,10 +1,12 @@
 ## Introduction
 
-This template is designed to help you create [Platform.Bible](https://platform.bible/) extensions. This page explains the template's contents and guides you through developing a fully functional "Hello World" extension based on it.
+This template is designed to help you create [Platform.Bible](https://platform.bible/) extensions.
+
+In this tutorial, you will create a simple "Hello World" extension to learn the basics of how extensions work.
 
 ## Template Contents
 
-The `paranext-extension-template` includes only the essential components needed to run an extension. This section describes these minimal parts. For a full breakdown of an extension's structure, see [Extension Anatomy](Extension-Anatomy).
+The `paranext-extension-template` includes only the essential components needed to run an extension. This section describes these minimal parts. For a full breakdown of an extension’s structure, see [Extension Anatomy](Extension-Anatomy).
 
 The main directories are:
 
@@ -24,23 +26,23 @@ The `/webpack` directory contains the Webpack configuration files. The only modi
 
 Before you begin to follow the steps to create a "Hello World" extension, if you have not already done so, do the following:
 
-1. Follow the [`To install`](https://github.com/paranext/paranext-extension-template#to-install) instructions to set up an environment in which you will be able to build and run this Hello World extension inside Platform.Bible.	
+1. Follow the [`To install`](https://github.com/paranext/paranext-extension-template#to-install) instructions to set up an environment where you can build and run this Hello World extension inside Platform.Bible.	
 
 2. Navigate to the [paranext-extension-template repo](https://github.com/paranext/paranext-extension-template).
 
 3. Select the “Use this template” option. It will ask you to create a new repo for your extension.
 
-4. Clone your extension repo into the same parent directory as paranext-core. (This means you will not have to reconfigure paths to paranext-core.)
+4. Clone your extension repo into the same parent directory as paranext-core. (This means you won’t have to reconfigure paths to paranext-core.)
 
-5. If you want to keep your "Hello World" extension updated as Platform.Bible evolves, follow the one-time setup instructions—including fetching from the template and performing an initial merge—in [To update this extension from the template](https://github.com/paranext/paranext-extension-template#to-update-this-extension-from-the-template) to enable your extension to receive updates from the template. If this is just a throwaway exercise, you can skip this step—but since it's quick and easy, it's best to set it up if you're unsure.
+5. If you want to keep your "Hello World" extension updated as Platform.Bible evolves, follow the one-time setup instructions—including fetching from the template and performing an initial merge—in [To update this extension from the template](https://github.com/paranext/paranext-extension-template#to-update-this-extension-from-the-template) to enable your extension to receive updates from the template. If this is just a throwaway exercise, you can skip this step—but since it’s quick and easy, it’s best to set it up if you’re unsure.
 
 ## Creating a "Hello World" Extension
 
-In this section, we will guide you through the steps to transform this extension template into a "Hello World" extension.
+In this section, you’ll turn the template into a “Hello World” extension.
 
 ### Details
 
-The first step in customizing the template is to replace instances of `paranext-extension-template` with your extension's details. Below is a list of all the files that need to be edited.
+The first step in adapting the template is to replace instances of `paranext-extension-template` with your extension’s details. Below is a list of all the files that need to be edited.
 
 Most of these changes can be done using **search and replace**, except for the extension manifest files—which must be edited manually—and the types file, which must be renamed.
 
@@ -65,11 +67,11 @@ Most of these changes can be done using **search and replace**, except for the e
 - Edit the [extension manifest](Extension-Anatomy#extension-manifest) files, `package.json` and `manifest.json`, to set the **name**, **publisher**, **author**, etc.
    > The **name** in `manifest.json` must be `helloWorld` (lowerCamelCase).
 
-Finally, save your changes and run `npm start` to ensure that Platform.Bible still opens as expected and does not choke on the new extension. (Since the extension doesn't really do anything much yet, just search in terminal for the message: `Extension template is activating!` to confirm that it loaded properly.)
+Finally, save your changes and run `npm start` to ensure that Platform.Bible still opens as expected and does not encounter errors when loading the new extension. (Since the extension doesn’t really do much yet, just search in terminal for the message: `Extension template is activating!` to confirm that it loaded properly.)
 
 ### WebViews
 
-The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) to see the extension inside of Platform.Bible. In order to add a WebView, you will need:
+The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) to see the extension inside of Platform.Bible. In order to add a WebView, you’ll need:
 - Content to render (React or HTML)
 - Any styles needed to display the content properly
 - A WebView provider (to define and return the WebView)
@@ -77,12 +79,12 @@ The next step is to add a [WebView](Extension-Anatomy#frontend-webview-file) to 
 
 #### WebView content
 
-Platform.Bible supports both React and HTML WebViews. React WebViews are the most powerful, and we expect that they will account for the majority of WebViews in extensions. However, for fairly simply things, with modest javascript and formatting requirements—and especially if you already have existing HTML content—you might find HTML WebViews to suffice. This tutorial covers both, but feel free to focus on only one or the other if you already anticipate implementing just one type.
+Platform.Bible supports both React and HTML WebViews. React WebViews are the most powerful and will likely account for the majority of WebViews in extensions. However, for straightforward scenarios with limited JavaScript and formatting needs—particularly when reusing existing HTML content—HTML WebViews can be sufficient. This tutorial covers both, but feel free to focus on only one or the other if you already anticipate implementing just one type.
  > URL-based WebViews (using `papi-extension:` or `https:` URLs) are also supported but are not covered here.
 
 ##### React WebView
 
-First create a stylesheet that your React WebViews can use: `src/hello-world.scss`. For the purpose of our Hello World example, just add a single line to use the Tailwind classes provided by Platform.Bible (styled according to the host application’s theme):
+First create a stylesheet that your React WebViews can use: `src/hello-world.scss`. For the purpose of this Hello World example, just add a single line to use the Tailwind classes provided by Platform.Bible (styled according to the host application’s theme):
 ```css
 @use 'tailwind';
 ```
@@ -91,6 +93,7 @@ First create a stylesheet that your React WebViews can use: `src/hello-world.scs
 To create the React WebView, create a new file `src/hello-world.web-view.tsx`. In it, assign [`globalThis.webViewComponent`](Extension-Anatomy#web-view-component) to your function component that returns the JSX that you want to show up in your extension. The code below uses the `<Button>` component from the [`platform-bible-react` library](Extension-Anatomy#import-and-use-platform-bible-react-components), which helps the extension match the look and feel of the host application.
 
 ```typescript
+// src/hello-world.web-view.tsx
 import { Button } from "platform-bible-react";
 
 globalThis.webViewComponent = function HelloWorld() {
@@ -165,7 +168,7 @@ You can also create an HTML WebView. Create the new HTML file `src/hello-world-h
 
 #### <a name="webViewProviderHeading"></a>WebView provider
 
-In this section you will create both a React WebView provider and an HTML WebView provider, corresponding to the two WebViews you just added, so Platform.Bible knows how to render and present the WebViews when they are requested.
+In this section you’ll create both a React WebView provider and an HTML WebView provider, corresponding to the two WebViews you just added, so Platform.Bible knows how to render and present the WebViews when they are requested.
 
 Each WebView provider checks that the saved WebView definition matches the type of WebView it is responsible for. If the types do not match, it throws an error. If they do match, it returns a new definition that combines the saved information with the WebView’s title, component, and styles. Platform.Bible then uses this definition to render the WebView in the application.
 
@@ -174,6 +177,7 @@ Each WebView provider checks that the saved WebView definition matches the type 
 In `src/main.ts` import the required types, component, and styles, then define the provider object.
 
 ```typescript
+// src/main.ts
 import type {
 	IWebViewProvider,
 	SavedWebViewDefinition,
@@ -215,6 +219,7 @@ Like the React WebView and stylesheet, the content for an HTML WebView is import
 - HTML WebViews do not specify `styles`.
 
 ```typescript
+// src/main.ts
 import helloWorldHtml from './hello-world-html.web-view.html?inline';
 
 const htmlWebViewType = "helloWorld.html";
@@ -242,15 +247,16 @@ const htmlWebViewProvider: IWebViewProvider = {
 
 #### Register, get, and await
 
-To integrate with the PAPI backend service, you'll need to add two new imports:
+To integrate with the PAPI backend service, add two new imports:
 
 - The PAPI backend service itself
 - The [`ExecutionActivationContext` object](Extension-Anatomy#extension-activate-function) that is passed to the `activate()` function.
    > The `activate()` function should already be defined in the `src/main.ts` file, but it will require some modifications.
 
-Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don't block the execution of other processes.
+Inside `activate()`, use the PAPI WebView provider service to register the provider you’ve just created, specifying the type of WebView. Then, use the WebView service to either create a new WebView or get an existing one. Finally, append the awaited promises to the list of registrations at the end, ensuring that they don’t block the execution of other processes.
 
 ```typescript
+// src/main.ts
 import papi, { logger } from "@papi/backend";
 import type {
   ExecutionActivationContext,
@@ -297,21 +303,22 @@ In a terminal window, run `npm start` to run Platform.Bible with your extension.
 
 ### PAPI Commands and Using Events
 
-Next you will make the button in the React WebView do something using commands. You will create a shared counter, managed by the extension, that tracks the total number of times the user clicks the button in any instance of the WebView. You will then hook up the button to run a command that increments this shared counter, and finally trigger an event so every WebView is notified when the count changes.
+Next you’ll make the button in the React WebView do something using commands. You’ll create a shared counter, managed by the extension, that tracks the total number of times the user clicks the button in any instance of the WebView. Then you’ll hook up the button to run a command that increments this shared counter and triggers an event so every WebView is notified when the count changes.
 
 This pattern is useful whenever an extension needs to keep state consistent across multiple WebViews, potentially including WebViews created by other extensions.
 
 #### Define the event and command types for your extension
 
-To support communication between your extension and Platform.Bible (and potentially other extensions), we'll define the relevant types in the `src\types\hello-world.d.ts` file. This includes:
+To support communication between your extension and Platform.Bible (and potentially other extensions), you’ll define the relevant types in the `src\types\hello-world.d.ts` file. This includes:
 - an event (`DoStuffEvent`) that tracks how many times a certain command has been run.
 - A command (`helloWorld.doStuff`) that tells Platform what parameters the command expects and what it returns.
 
-We will declare our event inside of the `hello-world` module that was already made for us. It exposes a single `count` field representing the number of times the command has been triggered.
+First, declare the event inside the existing `hello-world` module. The event should expose a single `count` field representing the number of times the command has been triggered.
 
-Next, we add a `papi-shared-types` module, where we declare a `CommandHandlers` interface to define the command’s function signature—so PAPI and other extensions can interact with it. This command accepts a `string` (the input message) and returns an object containing a `string` response and a `number` occurrence (i.e., the current count of how many times the button has been clicked).
+Finally, add a `papi-shared-types` module, declaring a `CommandHandlers` interface to define the command’s function signature—so PAPI and other extensions can interact with it. This command will accept a `string` (the input message) and return an object containing a `string` response and a `number` occurrence (i.e., the current count of how many times the button has been clicked).
 
 ```typescript
+// src\types\hello-world.d.ts
 declare module "hello-world" {
 	/** Network event that informs subscribers when the command `helloWorld.doStuff` is run */
 	export type DoStuffEvent = {
@@ -332,13 +339,14 @@ declare module "papi-shared-types" {
 
 #### Register a command and emit events in `activate` function
 
-In the `activate()` (defined in `main.ts`), we set up everything needed for our new command:
+In the `activate()` (defined in `main.ts`), you’ll set up everything needed for the new `helloWorld.doStuff` command:
 
-- Create a network event emitter (using the network service and our `DoStuffEvent` type) to broadcast updates to subscribers.
+- Create a network event emitter (using the network service and the `DoStuffEvent` type) to broadcast updates to subscribers.
 - [Register the command](Extension-Anatomy#register-commands) with the command service so it can be called from other parts of the app or other extensions.
 - Add resources to `context.registrations` so they will be automatically cleaned up when the extension is deactivated.
 
 ```typescript
+// src\main.ts
 import type { DoStuffEvent } from 'hello-world';
 ...
 	
@@ -378,19 +386,20 @@ export async function activate(context: ExecutionActivationContext) {
 
 #### Call commands and handle events from a WebView
 
-In our React WebView file (`hello-world.web-view.tsx`) we will connect the button click to our backend command and keep the UI in sync with the latest count.
+In the React WebView file, you’ll connect the button click to the backend command and keep the UI in sync with the latest count.
 
-To accomplish this, we will:
+To accomplish this, do the following:
 - **Add imports**
-    - PAPI frontend service for calling commands and subscribing to events
-	- Our `DoStuffEvent` type
+	- PAPI frontend service for calling commands and subscribing to events
+	- The `DoStuffEvent` type
 	- React and PAPI hooks for state and event handling
 - **Create state** to track the number of button clicks.
 -  **Send the command using `sendCommand()` when button is clicked.
 - **Log the response** (and the time taken) using the logger service.
-- **Listen for updates** with the `useEvent` hook so our click counter updates whenever the backend emits the event.
+- **Listen for updates** with the `useEvent` hook so the click counter updates whenever the backend emits the event.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import papi, { logger } from "@papi/frontend";
 import { Button, useEvent } from 'platform-bible-react';
 import type { DoStuffEvent } from 'hello-world';
@@ -430,15 +439,15 @@ globalThis.webViewComponent = function HelloWorld() {
 ```
 
 #### Run and verify the click counter works
-Use `npm start` to start Platform.Bible with the our updated extension, and you should now see a button that says 'Hi' and displays the number of clicks that is calculated using our command and event.
+Use `npm start` to start Platform.Bible with the your updated extension. You should now see a button that says 'Hi' and displays the number of clicks that is calculated using the command and event you created.
 
 ### Data provider
 
-Finally, you will add and use a [data provider class](Extension-Anatomy#data-provider-engine) in your extension. Implementing a DataProvider lets your extension (and others) call `useData` to read and write the data your extension manages.
+Finally, you’ll add and use a [data provider class](Extension-Anatomy#data-provider-engine) in your extension. Implementing a DataProvider lets your extension (and others) call `useData` to read and write the data your extension manages.
 
 #### Declare the types of data the provider will use and share
 
-Inside of the types file (`src\types\hello-world.d.ts`), declare the types of data the provider will use and share. Our Hello World data provider has three data types:
+Inside the types file (`src\types\hello-world.d.ts`), declare the types of data the provider will use and share. Your Hello World data provider will have three data types:
 
 - Verse – a portion of Scripture at a given reference
   > Attempting to set the text through this type will fail unless `isEdited: true` is explicitly provided.
@@ -450,6 +459,7 @@ Inside of the types file (`src\types\hello-world.d.ts`), declare the types of da
 Note: The snippet below shows only the new types and interface being added, with the surrounding code included solely to indicate where they belong.
 
 ```typescript
+// src\types\hello-world.d.ts
 declare module "hello-world" {
 	import type { DataProviderDataType, IDataProvider } from '@papi/core';
 
@@ -491,6 +501,7 @@ In `main.ts`, but outside of the `activate()` function, create your data provide
 First, add or update the imports as shown. Then create the data provider engine, declaring any needed variables, and add a constructor.
 
 ```typescript
+// src\main.ts
 import { VerseRef } from '@sillsdev/scripture';
 import papi, { DataProviderEngine, logger } from '@papi/backend'
 import type { DataProviderUpdateInstructions, IDataProviderEngine } from '@papi/core';
@@ -519,8 +530,7 @@ class QuickVerseDataProviderEngine
 
   /** @param editWarning string to prefix edited data */
   constructor(public editWarning: string) {
-    // `DataProviderEngine`'s constructor currently does nothing, but TypeScript requires that we
-    // call it.
+    // `DataProviderEngine`'s constructor currently does nothing, but TypeScript requires this call.
     super();
 
     this.editWarning = this.editWarning ?? 'editCount =';
@@ -536,12 +546,13 @@ At this point, you might notice two things in your editor:
 - An error stating that `IDataProviderEngine<ExtensionVerseDataTypes>` is not implemented.
 - A warning that the new import `ExtensionVerseSetData` is not yet used.
 
-That’s expected—you haven’t added the get and set functions yet. You’ll implement those methods in a moment, but first you will add two helper methods, as shown in the following code snippet:
+That’s expected—you haven’t added the get and set functions yet. You’ll implement those methods in a moment, but first you’ll add two helper methods, as shown in the following code snippet:
 - `setInternal()` – An internal version of the set method that does not send updates. It will be used by `setVerse()` and `setEdited()` to avoid broadcasting unnecessary changes.
- > Note: A method whose name starts with `set` is normally be treated by PAPI as a data type method, meaning a matching `getInternal` method would be expected. Because that isn’t the case here, we decorate it with `@papi.dataProviders.decorators.ignore` so PAPI skips it. Alternatively, you could simply give it a name that doesn’t start with set, such as `_setInternal` or `internalSet`.
+ > Note: A method whose name starts with `set` is normally treated by PAPI as a data type method, meaning a matching `getInternal` method would be expected. Because that isn’t the case here, it should be decorated with `@papi.dataProviders.decorators.ignore` so PAPI skips it. Alternatively, you could simply give it a name that doesn’t start with set, such as `_setInternal` or `internalSet`.
 - `#getSelector()` – A private method (note the `#`) that cannot be called over the network.
 
 ```typescript
+// src\main.ts
   @papi.dataProviders.decorators.ignore
   async setInternal(
     selector: string,
@@ -575,11 +586,12 @@ That’s expected—you haven’t added the get and set functions yet. You’ll 
 
 #### Implementing the getters and setters
 
-For each data type we’ve declared, the data provider engine needs a [`get<data_type>`](Extension-Anatomy#get) and a [`set<data_type>`](Extension-Anatomy#set).
+For each data type you’ve declared, the data provider engine needs a [`get<data_type>`](Extension-Anatomy#get) and a [`set<data_type>`](Extension-Anatomy#set).
 
 ##### Verse get and set
 
 ```typescript
+// src\main.ts
   async setVerse(verseRef: string, data: ExtensionVerseSetData) {
     return this.setInternal(verseRef, data);
   }
@@ -589,12 +601,12 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
     if (verseRef === 'notify') return undefined;
     const selector = this.#getSelector(verseRef);
 
-    // Look up the cached data first
+    // Look up the cached data first.
     let responseVerse = this.verses[selector];
 
-    // If we don't already have the verse cached, cache it
+    // If the verse is not already cached, cache it.
     if (!responseVerse) {
-      // Fetch the verse, cache it, and return it
+      // Fetch the verse, cache it, and return it.
       try {
         const usfmDataProvider = await this.usfmDataProviderPromise;
         if (!usfmDataProvider) throw Error('Unable to get USFM data provider');
@@ -636,7 +648,8 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 ##### Chapter get and set
 
 ```typescript
-  // Does nothing, so we don't need to use `this`
+// src\main.ts
+  // Does nothing, so no need to use `this`
   // eslint-disable-next-line @typescript-eslint/class-methods-use-this
   async setChapter() {
     // We are not supporting setting chapters now, so don't update anything
@@ -651,9 +664,10 @@ For each data type we’ve declared, the data provider engine needs a [`get<data
 
 #### Activate data provider
 
-Inside the `activate()` function, we create an instance of the data provider engine and send it a starter string. Then register this engine with the `dataProviders` service using a unique ID. Finally, to avoid blocking other activation tasks, await the registration promise at the end of `activate()`.
+Inside the `activate()` function, create an instance of the data provider engine and send it a starter string. Then register this engine with the `dataProviders` service using a unique ID. Finally, to avoid blocking other activation tasks, await the registration promise at the end of `activate()`.
 
 ```typescript
+// src\main.ts
 const engine = new QuickVerseDataProviderEngine("editCount =");
 
 const quickVerseDataProviderPromise = papi.dataProviders.registerEngine(
@@ -669,13 +683,14 @@ context.registrations.add(
 
 #### Use data provider in WebView
 
-Now that we are ready to use our new `helloWorld.quickVerse` data provider, we will discard most of the original implementation of the React WebView (with the Button that triggered the `DoStuffEvent` event) and instead have it display the text of the latest verse. (Unless you do some additional work to make this WebView -- or another one -- that can change the verse reference, this will always be the default verse we set in `main.ts`: JHN 11:35.)
+Now that you are ready to use the new `helloWorld.quickVerse` data provider, you’ll discard most of the original implementation of the React WebView (with the Button that triggered the `DoStuffEvent` event) and instead have it display the text of the latest verse. (Unless you do some additional work to make this WebView -- or another one -- that can change the verse reference, this will always be the default verse that is set in `main.ts`: JHN 11:35.)
 
 Change the imports in `hello-world.web-view.tsx` to import the `useData` and `useDataProvider` hooks from  `@papi/frontend/react`. Declare a const for the data provider using the `useDataProvider` hook. Next, declare a variable that will get the verse data from the provider using the `useData` hook. Finally, display the data in a `<div>`.
 
 **Note:** When fetching data from a data provider with useData, you don’t have to use `useDataProvider` unless you need direct access to the provider instance itself. Instead of passing the provider object to `useData` (as shown in thi example), you can simply pass the data provider ID string.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import { useData, useDataProvider } from '@papi/frontend/react';
 
 globalThis.webViewComponent = function HelloWorld() {
@@ -703,6 +718,7 @@ globalThis.webViewComponent = function HelloWorld() {
 If you run Platform.Bible at this point, it should display the text of John 11:35 as expected. However, you might notice the error in the editor warning you that `latestExtensionVerseText` might be a `PlatformError` object. If PAPI returns an error instead of a string (or undefined), React won’t be able to render it directly as a child in JSX. To fix this, add imports for `getErrorMessage` and `isPlatformError` from `platform-bible-utils` and then change the JSX to handle the case where `latestExtensionVerseText` is a `PlatformError`.
 
 ```typescript
+// src\hello-world.web-view.tsx
 import { useData, useDataProvider } from '@papi/frontend/react';
 import { getErrorMessage, isPlatformError } from 'platform-bible-utils';
 
