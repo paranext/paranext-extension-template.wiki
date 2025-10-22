@@ -160,13 +160,13 @@ export const sendCommand = async <CommandName extends CommandNames>(
    <td><strong>Description</strong>
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>commandName</code>
    </td>
    <td>Command name for command function
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>…args</code>
    </td>
    <td>Arguments of command to send with function
@@ -181,15 +181,13 @@ export const sendCommand = async <CommandName extends CommandNames>(
    <td><strong>Description</strong>
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td rowspan="2" ><code>
    Promise&lt;Awaited&lt;ReturnType&lt;
    CommandHandlers[CommandName]&gt;&gt;&gt;</code>
    </td>
    <td rowspan="2" >A promise that resolves to the command’s return value, or rejects if the command throws.
    </td>
-  </tr>
-  <tr>
   </tr>
 </table>
 
@@ -219,25 +217,25 @@ export const registerCommand: <CommandName extends CommandNames>(
    <td><strong>Description</strong>
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>commandName</code>
    </td>
    <td>Command name to register for handling. Note: Command names must consist of two strings separated by at least one period. To ensure future-proofing (in case the API is expanded to allow dot notation), use lower camel case for the strings, separated by exactly one period.
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>handler</code>
    </td>
    <td>Handler function to run when the command is invoked
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>commandDocs</code> (optional)
    </td>
    <td>Documentation for the command
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>commandOptions</code> (optional)
    </td>
    <td>Options for the command
@@ -252,10 +250,10 @@ export const registerCommand: <CommandName extends CommandNames>(
    <td><strong>Description</strong>
    </td>
   </tr>
-  <tr>
+  <tr style="vertical-align: top;">
    <td><code>Promise&lt;UnsubscriberAsync&gt;</code>
    </td>
-   <td>A promise that resolves to an unsubscriber function that stops the handler from receiving future invocations, if the command was successfully registered. Otherwise, the promise rejects.
+   <td>A promise that resolves to an asynchronous unsubscriber function if the command was successfully registered. If registration fails, it rejects. <em>Note: Calling the unsubscriber function attempts to unregister the command handler and returns a promise that resolves to</em> <code>true</code> <em>if the unsubscribe operation succeeds.</em>
    </td>
   </tr>
 </table>
