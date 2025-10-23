@@ -626,9 +626,7 @@ declare module 'papi-shared-types' {
      *
      * @param webViewId The WebView ID of the view in which the menu item for this command was selected.
      */
-    'someExtensionView.toggleSomeProperty': (
-      webViewId?: string,
-    ) => Promise<void>;
+    'someExtensionView.toggleSomeProperty': (webViewId: string | undefined ) => Promise<void>;
   }
 
   export interface WebViewControllers {
@@ -647,7 +645,7 @@ Define the function to handle the menu command (`someExtensionView.toggleSomePro
 const someWebViewType = 'someExtensionView.react';
 ...
 
-async function toggleSomeWebViewProperty(webViewId?: string): Promise<void> {
+async function toggleSomeWebViewProperty(webViewId: string | undefined): Promise<void> {
   if (!webViewId) return;
 
   const webViewDef = await papi.webViews.getOpenWebViewDefinition(webViewId);
