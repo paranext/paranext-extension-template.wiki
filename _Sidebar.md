@@ -18,3 +18,4 @@
 
 ### Platform.Bible APIs
 * [Data Providers](Data-Providers)
+* [Experimental APIs](Experimental-APIs)
