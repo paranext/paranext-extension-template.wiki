@@ -513,13 +513,36 @@ Event that emits with clientId when a client connects
 
 Event that emits with clientId when a client disconnects
 
-## `createNetworkEventEmitter`
+## `createNetworkEventEmitterAsync`
 
-Creates an event emitter that works properly over the network. Other connections receive this event when it is emitted.
+Creates an event emitter that works over the network and registers the event centrally with the platform, so the event appears in the live OpenRPC document. Other connections receive the event when it is emitted. Declare your event in the `NetworkEvents` interface (via a `papi-shared-types` augmentation) so the payload type is inferred — no explicit type parameter needed.
+
+```typescript
+declare module 'papi-shared-types' {
+  export interface NetworkEvents {
+    'myExt.somethingHappened': { foo: string };
+  }
+}
+
+const emitter = await papi.network.createNetworkEventEmitterAsync('myExt.somethingHappened');
+emitter.emit({ foo: 'bar' });
+```
+
+Each event name has exactly one source — if another process tries to register the same name, the platform rejects the second registration. Pass optional OpenRPC notification documentation as a second argument, including `'x-experimental': true` to mark the event experimental. See [Experimental APIs](Experimental-APIs) for details.
+
+> **Deprecated:** the synchronous `createNetworkEventEmitter` is deprecated as of 8 June 2026. Events created with it are not centrally registered and do not appear in the OpenRPC document. Use `createNetworkEventEmitterAsync` for new code.
 
 ## `getNetworkEvent`
 
-Gets the network event with the specified type. Creates the emitter if it does not exist.
+Subscribes to a network event by name. The payload type is inferred from the event's declaration in `NetworkEvents` — pass the same name you registered, with no explicit type parameter.
+
+```typescript
+papi.network.getNetworkEvent('myExt.somethingHappened')((event) => {
+  // event is { foo: string } — inferred from the registry
+});
+```
+
+> **Deprecated:** the legacy `getNetworkEvent<T>(name)` overload that takes an explicit type parameter is deprecated. Declare the event in `NetworkEvents` and drop the `<T>` to get inference.
 
 # WebView
 
