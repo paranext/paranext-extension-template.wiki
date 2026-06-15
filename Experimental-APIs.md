@@ -51,7 +51,7 @@ await papi.commands.registerCommand('myExt.expCmd', handler, {
 
 ### Network objects
 
-Network objects have no `papi-shared-types` registry — consumers acquire one with a type parameter (`papi.networkObjects.get<IMyObjectService>('myObj')`). So on the **TypeScript** side, mark the interface you export and **each of its methods**:
+Network objects have no `papi-shared-types` registry — consumers acquire one with a type parameter (`papi.networkObjects.get<IMyObjectService>('myObj')`). So on the **TypeScript** side, mark the interface you export and **each of its methods** (or just specific methods if you do not want the whole network object to be experimental):
 
 ```typescript
 /** @experimental */
@@ -73,7 +73,7 @@ To mark only a specific method on the wire, set it on that method's entry in `do
 
 ### Data providers
 
-On the **TypeScript** side, mark the data provider's entry in the `DataProviders` augmentation and **each method** of its interface:
+On the **TypeScript** side, mark the data provider's entry in the `DataProviders` augmentation and **each method** of its interface (or just specific methods if you do not want the whole data provider to be experimental):
 
 ```typescript
 declare module 'papi-shared-types' {
