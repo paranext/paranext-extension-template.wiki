@@ -51,7 +51,17 @@ await papi.commands.registerCommand('myExt.expCmd', handler, {
 
 ### Network objects
 
-`networkObjectService.set` accepts a `NetworkObjectDocumentation` parameter. Setting `'x-experimental': true` at the top level fans out to every method exposed by the object — no need to mark each method individually.
+Network objects have no `papi-shared-types` registry — consumers acquire one with a type parameter (`papi.networkObjects.get<IMyObjectService>('myObj')`). So on the **TypeScript** side, mark the interface you export and **each of its methods**:
+
+```typescript
+/** @experimental */
+export interface IMyObjectService {
+  /** @experimental */
+  doThing(arg: string): Promise<MyResult>;
+}
+```
+
+On the **wire**, `networkObjectService.set` accepts a `NetworkObjectDocumentation` parameter. Setting `'x-experimental': true` at the top level fans out to every method exposed by the object — you don't repeat it per method in the registration:
 
 ```typescript
 await papi.networkObjects.set('myObj', impl, 'object', /* attributes */ undefined, {
@@ -59,11 +69,29 @@ await papi.networkObjects.set('myObj', impl, 'object', /* attributes */ undefine
 });
 ```
 
-To mark only a specific method on the object, set it on that method's entry in `documentation.methods[]` instead of at the top level.
+To mark only a specific method on the wire, set it on that method's entry in `documentation.methods[]` instead of at the top level.
 
 ### Data providers
 
-Data providers are network objects underneath, so the same fanout applies. The documentation parameter is new — pass it as `NetworkObjectDocumentation`:
+On the **TypeScript** side, mark the data provider's entry in the `DataProviders` augmentation and **each method** of its interface:
+
+```typescript
+declare module 'papi-shared-types' {
+  export type MyDataMethods = {
+    /** @experimental */
+    doThing(arg: string): Promise<MyResult>;
+  };
+
+  export type MyDataProvider = IDataProvider<MyDataTypes> & MyDataMethods;
+
+  export interface DataProviders {
+    /** @experimental */
+    'myExt.myData': MyDataProvider;
+  }
+}
+```
+
+Data providers are network objects underneath, so the same **wire** fanout applies — pass the documentation parameter as `NetworkObjectDocumentation`:
 
 ```typescript
 await papi.dataProviders.registerEngine('myDP', engine, dataTypes, attributes, {
@@ -143,41 +171,7 @@ papi.network.getNetworkEvent('myExt.somethingHappened')((event) => {
 });
 ```
 
-#### Subscribing to platform events
-
-A small set of platform infrastructure events (network-object lifecycle, shared-store changes) are emitted from every process that hosts the corresponding service. These are declared in `MultiSourceNetworkEvents`, which `NetworkEvents` inherits from, so they show up in IntelliSense alongside extension-declared events. As a subscriber, you don't need to know which events are multi-source — `getNetworkEvent` handles both the same way.
-
-The platform owns this list; extensions don't author multi-source events. If you ever find yourself wanting a single name emitted from multiple processes (rare), you can either:
-
-1. Pick the more natural pattern: each process emits its own distinctly-named event (`myExt.fromMain.thing`, `myExt.fromExtHost.thing`) and subscribers listen to whichever they care about.
-2. Open a platform issue describing the use case — the shared-event surface is intentionally small.
-
-#### Deprecated sync API
-
-The synchronous `createNetworkEventEmitter` is deprecated as of 8 June 2026. It continues to function but does not participate in central event registration, so events created via the sync API:
-
-- Are invisible in the OpenRPC document.
-- Cannot be marked as experimental on the wire.
-- Don't enforce the "single registrant per event name" guarantee.
-
-Migrate new code to `createNetworkEventEmitterAsync`.
-
-The legacy `getNetworkEvent<T>(name)` overload that takes an explicit type parameter is also deprecated — IntelliSense will show strikethrough on calls that resolve to it. Migrate by declaring your event in `NetworkEvents` and dropping the explicit `<T>`:
-
-```typescript
-// Before (deprecated)
-const ev = papi.network.getNetworkEvent<MyType>('myExt.somethingHappened');
-
-// After
-declare module 'papi-shared-types' {
-  export interface NetworkEvents {
-    'myExt.somethingHappened': MyType;
-  }
-}
-const ev = papi.network.getNetworkEvent('myExt.somethingHappened');
-```
-
-If your event name is dynamic (e.g., per-instance data-provider events that include an object id), the deprecated explicit-`<T>` overload remains functional — suppress the warning at the call site with a brief comment explaining why a static declaration isn't possible.
+Only events created with `createNetworkEventEmitterAsync` can carry the experimental marker — the deprecated synchronous `createNetworkEventEmitter` isn't centrally registered, so it never appears in the OpenRPC document. See [PAPI: network events](PAPI#createnetworkeventemitterasync) for the full event APIs, multi-source platform events, and the deprecations.
 
 ### Menu extensibility
 

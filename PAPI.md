@@ -542,7 +542,13 @@ papi.network.getNetworkEvent('myExt.somethingHappened')((event) => {
 });
 ```
 
-> **Deprecated:** the legacy `getNetworkEvent<T>(name)` overload that takes an explicit type parameter is deprecated. Declare the event in `NetworkEvents` and drop the `<T>` to get inference.
+> **Deprecated:** the legacy `getNetworkEvent<T>(name)` overload that takes an explicit type parameter is deprecated. Declare the event in `NetworkEvents` and drop the `<T>` to get inference. (If your event name is dynamic — e.g. per-instance data-provider events that include an object id — the explicit-`<T>` overload remains functional; suppress the warning at the call site with a brief comment explaining why a static declaration isn't possible.)
+
+## Multi-source platform events
+
+A small set of platform infrastructure events (network-object lifecycle, shared-store changes) are emitted from every process that hosts the corresponding service. They are declared in `MultiSourceNetworkEvents`, which `NetworkEvents` inherits from, so they show up in IntelliSense alongside extension-declared events. As a subscriber you don't need to know which events are multi-source — `getNetworkEvent` handles both the same way.
+
+The platform owns this list; extensions don't author multi-source events. If you ever find yourself wanting a single name emitted from multiple processes (rare), either give each process its own distinctly-named event (`myExt.fromMain.thing`, `myExt.fromExtHost.thing`) and subscribe to whichever you care about, or open a platform issue describing the use case — the multi-source surface is intentionally small.
 
 # WebView
 
