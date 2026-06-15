@@ -19,13 +19,15 @@ When the API has stabilized and earned confidence, remove the experimental marke
 
 Two ways:
 
-**In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Members of an interface marked `@experimental` inherit the marker — every method on an experimental type is itself experimental in the generated documentation. (TypeDoc 0.28.3+ treats `@experimental` as a built-in modifier tag and cascades it to members automatically — no configuration needed.)
+**In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Check the **specific member** you're using, not just its containing type — marking an interface `@experimental` does not automatically tag its methods in editor tooling, so a method is only flagged if it carries the tag itself. A well-marked experimental API tags each member individually, so you can trust the tag on the exact method or property you're hovering.
 
 **At runtime.** Inspect the live OpenRPC document (call the `rpc.discover` JSON-RPC method against the platform's WebSocket on port 8876). Experimental methods, notifications, and network objects carry `"x-experimental": true`.
 
 ## Marking an API experimental — by surface
 
 For each surface there are two complementary places to apply the marker: the TypeScript types (so IDE consumers see it) and the registration call's documentation (so the OpenRPC document reflects it). Apply both whenever you can.
+
+> **Tag each member, not just the container type.** Marking an interface `/** @experimental */` does **not** make its methods show as experimental in editor tooling — the tag does not cascade to members. So when you mark an interface experimental (e.g. a network object or data-provider type you expose), also put `/** @experimental */` on **each method** of that interface. Otherwise consumers hovering those methods won't see the marker.
 
 ### Commands
 
@@ -214,7 +216,7 @@ You write all of them; nothing is auto-extracted. The TSDoc tag is for IDE/docum
 - It does **not** prevent extensions from calling the API.
 - It does **not** require any opt-in or manifest acknowledgement.
 - It does **not** emit runtime warnings when called.
-- It does **not** affect the generated `papi.d.ts` types beyond rendering the tag in TypeDoc HTML.
+- It does **not** change the API's type signature or shape — it is only a docstring tag.
 
 The marker is purely informational — its purpose is to set expectations, not to enforce them.
 
