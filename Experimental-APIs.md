@@ -21,7 +21,7 @@ Two ways:
 
 **In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Check the **specific member** you're using, not just its containing type — marking an interface `@experimental` does not automatically tag its methods in editor tooling, so a method is only flagged if it carries the tag itself. A well-marked experimental API tags each member individually, so you can trust the tag on the exact method or property you're hovering.
 
-**At runtime.** Inspect the live OpenRPC document (call the `rpc.discover` JSON-RPC method against the platform's WebSocket on port 8876). Experimental methods, notifications, and network objects carry `"x-experimental": true`.
+**At runtime.** Inspect the live OpenRPC document (Help -> Open Developer Documentation, or call the `rpc.discover` JSON-RPC method against the platform's WebSocket on port 8876). Experimental methods, notifications, and network objects carry `"x-experimental": true`.
 
 ## Marking an API experimental — by surface
 
@@ -51,7 +51,7 @@ await papi.commands.registerCommand('myExt.expCmd', handler, {
 
 ### Network objects
 
-`networkObjectService.set` already accepts a `NetworkObjectDocumentation` parameter. Setting `'x-experimental': true` at the top level fans out to every method exposed by the object — no need to mark each method individually.
+`networkObjectService.set` accepts a `NetworkObjectDocumentation` parameter. Setting `'x-experimental': true` at the top level fans out to every method exposed by the object — no need to mark each method individually.
 
 ```typescript
 await papi.networkObjects.set('myObj', impl, 'object', /* attributes */ undefined, {
@@ -105,9 +105,9 @@ await papi.projectDataProviders.registerProjectDataProviderEngineFactory(
 );
 ```
 
-`registerProjectDataProviderEngineFactory` lets you specify both registration-level attributes and per-PDP-instance attributes (the latter via the return value of `createProjectDataProviderEngine`). The platform overlays canonical `projectInterfaces` and `projectId` over whatever you supply — those fields cannot be overridden through attributes.
+`registerProjectDataProviderEngineFactory` lets you specify both registration-level attributes and per-PDP-instance attributes (the latter via the return value of `createProjectDataProviderEngine`).
 
-For per-PDP-instance customization, the factory's `createProjectDataProviderEngine` method can return `{ projectDataProviderEngine, attributes?, documentation? }` instead of just the engine. The unusual property name (`projectDataProviderEngine` rather than `engine`) is deliberate — it cannot accidentally collide with a property an engine itself exposes, so the platform's narrowing check on the return value is unambiguous.
+For per-PDP-instance customization, the factory's `createProjectDataProviderEngine` method can return `{ projectDataProviderEngine, attributes?, documentation? }` instead of just the engine.
 
 ### Network events
 
