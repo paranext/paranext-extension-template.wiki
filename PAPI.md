@@ -570,6 +570,18 @@ Event that emits with WebView info when a WebView is added
 
 Creates a new WebView or gets an existing one depending on if you request an existing one and if the WebView provider decides to give that existing one to you.
 
+```typescript
+openWebView(webViewType, layout, options): Promise<WebViewId | undefined>
+```
+
+- **`layout`** — where to put the new WebView. Defaults to adding it as a tab. One of:
+  - `{ type: 'tab' }` — a tab in the current dock layout (default)
+  - `{ type: 'panel', direction? }` — a new panel
+  - `{ type: 'float', floatSize?, position? }` — a floating tab within the window
+  - `{ type: 'replace-tab', targetTabId }` — replaces an existing tab
+  - `{ type: 'window' }` — opens the WebView in its own application window, separate from the window the user is currently working in. In Simple mode (single-window by design), this degrades to `{ type: 'tab' }` instead of failing. _(Experimental — unstable, may change or disappear without notice.)_
+- **`options.targetWindowId`** — open the WebView in a specific existing application window instead of the window the caller is running in. Applies to `tab`, `panel`, and `float` layouts (not `window`, which always creates a new one, or `replace-tab`, which is already tied to a window via its target tab). Get the current window's id with `papi.window.getWindowId()`. _(Experimental — unstable, may change or disappear without notice.)_
+
 ### initialize
 
 This function sets up the `WebViewService`.
