@@ -133,7 +133,7 @@ declare module 'papi-shared-types' {
 Data providers are network objects underneath, so the same **wire** fanout applies — pass the documentation parameter as `NetworkObjectDocumentation`:
 
 ```typescript
-await papi.dataProviders.registerEngine('myDP', engine, dataTypes, attributes, {
+await papi.dataProviders.registerEngine('myDP', engine, dataProviderType, attributes, {
   'x-experimental': true,
 });
 ```
