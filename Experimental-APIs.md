@@ -6,18 +6,20 @@ This page explains what "experimental" means for a Platform.Bible API, how to re
 
 An API marked **experimental** is one whose shape is not yet considered stable enough to depend on. It may change or be removed in any future release without following semantic versioning. The marker is informational only: experimental APIs behave identically to stable ones at runtime — nothing is gated, no consent is required.
 
-Mark an API experimental whenever it is not a confident, solid, general-purpose contract. Specifically:
+**New API is experimental by default.** Mark every new public API experimental — a new command, data provider, network object or event, settings key, exported type, function, component or hook, and a new member or parameter added to an existing stable API. Leave the marker off only when you are very confident the contract is solid, general-purpose and will hold, and say why in your PR description. A stable API can only be removed or reshaped through a deprecation cycle, because extensions you don't know about may depend on it; an experimental one can change without one. Most new API fits at least one of these:
 
 - APIs designed for one particular UI or use case rather than a broad audience.
 - APIs whose shape is likely to change as you learn how they're used.
 - APIs added to unblock a feature without long-term-suitability review.
 - APIs not yet covered by tests in a meaningful way.
 
-When the API has stabilized and earned confidence, remove the experimental marker. Promote out of experimental deliberately, not by accident.
+When the API has stabilized and earned confidence, graduate it out of experimental (see [When to graduate an API out of experimental](#when-to-graduate-an-api-out-of-experimental)). Promote out of experimental deliberately, not by accident.
 
 ## Recognizing experimental APIs
 
-Two ways:
+Three ways:
+
+**In the import path.** Everything you import from `platform-bible-react/experimental` or `platform-bible-utils/experimental` is experimental. Those entry points carry no stability guarantee: a symbol there may change shape, move, or disappear at any time.
 
 **In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Check the **specific member** you're using, not just its containing type — marking an interface `@experimental` does not automatically tag its methods in editor tooling, so a method is only flagged if it carries the tag itself. A well-marked experimental API tags each member individually, so you can trust the tag on the exact method or property you're hovering.
 
@@ -48,6 +50,43 @@ await papi.commands.registerCommand('myExt.expCmd', handler, {
   },
 });
 ```
+
+### A new parameter on a stable API
+
+A new parameter added to an API that is already stable is experimental by itself; the rest of the API stays stable. Don't put `@experimental` on the function or `'x-experimental': true` on the method for it — both mark the whole API experimental. Say it in the parameter's `@param` text, and in its `summary` on the wire:
+
+```typescript
+declare module 'papi-shared-types' {
+  export interface CommandHandlers {
+    /**
+     * Does the stable thing.
+     *
+     * @param arg The thing to do it to.
+     * @param waitMs Experimental: may change or disappear without notice. The longest to wait,
+     *   in milliseconds.
+     */
+    'myExt.stableCmd': (arg: string, waitMs?: number) => Promise<void>;
+  }
+}
+
+await papi.commands.registerCommand('myExt.stableCmd', handler, {
+  method: {
+    summary: 'Does the stable thing',
+    params: [
+      { name: 'arg', schema: { type: 'string' } },
+      {
+        name: 'waitMs',
+        required: false,
+        summary: 'Experimental: may change or disappear without notice. The longest to wait, in ms',
+        schema: { type: 'number' },
+      },
+    ],
+    result: { name: 'returns', schema: { type: 'null' } },
+  },
+});
+```
+
+A new **member** (a property or method) on a stable type takes `/** @experimental */` on the member itself.
 
 ### Network objects
 
@@ -173,6 +212,23 @@ papi.network.getNetworkEvent('myExt.somethingHappened')((event) => {
 
 Only events created with `createNetworkEventEmitterAsync` can carry the experimental marker — the deprecated synchronous `createNetworkEventEmitter` isn't centrally registered, so it never appears in the OpenRPC document. See [PAPI: network events](PAPI#createnetworkeventemitterasync) for the full event APIs, multi-source platform events, and the deprecations.
 
+### Settings
+
+Mark the setting's entry in the `SettingTypes` (or `ProjectSettingTypes`) augmentation. Settings contributions have no experimental field, so there is no wire marker:
+
+```typescript
+declare module 'papi-shared-types' {
+  export interface SettingTypes {
+    /** @experimental The setting name and value semantics may change. */
+    'myExt.tuningKnob': number;
+  }
+}
+```
+
+### `platform-bible-react` and `platform-bible-utils`
+
+These libraries have two entry points. A new symbol is exported from `src/experimental.ts`, so consumers import it from `platform-bible-react/experimental` or `platform-bible-utils/experimental`; that entry point is itself the marker. The exception is a symbol used only by a new experimental member of a stable export — the type of a new experimental prop on a stable component, for example: it is exported from the main entry point with `@experimental` on its declaration.
+
 ### Menu extensibility
 
 Mark an extension point (a column, group, or whole WebView menu) experimental so other extensions know not to depend on its shape:
@@ -223,6 +279,8 @@ Once the API has:
 - Demonstrated suitability for a broader audience than the original use case.
 
 Remove the `@experimental` TSDoc tag from the type declaration. Remove the `'x-experimental'` field from the registration documentation. Note the promotion in the changelog or release notes so consumers see the API has stabilized.
+
+In `platform-bible-react` and `platform-bible-utils`, a graduating symbol is exported from the main entry point **and** kept on the `/experimental` entry point for at least one release, so code that imports it from `/experimental` keeps compiling. Switch your imports to the main entry point during that release; the `/experimental` export is removed after it.
 
 ## See also
 
