@@ -21,13 +21,13 @@ Three ways:
 
 **In the import path.** Everything you import from `platform-bible-react/experimental` or `platform-bible-utils/experimental` is experimental. Those entry points carry no stability guarantee: a symbol there may change shape, move, or disappear at any time.
 
-**In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Check the **specific member** you're using, not just its containing type — marking an interface `@experimental` does not automatically tag its methods in editor tooling, so a method is only flagged if it carries the tag itself. A well-marked experimental API tags each member individually, so you can trust the tag on the exact method or property you're hovering.
+**In your editor.** Hover over an API in TypeScript and look for the `@experimental` tag in the docstring. Check the **specific member** you're using, not just its containing type — marking an interface `@experimental` does not automatically tag its methods in editor tooling, so a method is only flagged if it carries the tag itself. A well-marked experimental API tags each member individually, so you can trust the tag on the exact method or property you're hovering. A new parameter on an otherwise stable API has no tag of its own: its `@param` text starts with "Experimental:".
 
-**At runtime.** Inspect the live OpenRPC document (Help -> Open Developer Documentation, or call the `rpc.discover` JSON-RPC method against the platform's WebSocket on port 8876). Experimental methods, notifications, and network objects carry `"x-experimental": true`.
+**At runtime.** Inspect the live OpenRPC document (Help -> Open Developer Documentation, or call the `rpc.discover` JSON-RPC method against the platform's WebSocket on port 8876). Experimental methods, notifications, and network objects carry `"x-experimental": true`. An experimental parameter on a stable method has a `summary` that starts with `[EXPERIMENTAL] `.
 
 ## Marking an API experimental — by surface
 
-For each surface there are two complementary places to apply the marker: the TypeScript types (so IDE consumers see it) and the registration call's documentation (so the OpenRPC document reflects it). Apply both whenever you can.
+For each surface there are two complementary places to apply the marker: the TypeScript types (so IDE consumers see it) and the registration call's documentation (so the OpenRPC document reflects it). Apply both whenever you can — except for a new parameter on a stable API (below).
 
 > **Tag each member, not just the container type.** Marking an interface `/** @experimental */` does **not** make its methods show as experimental in editor tooling — the tag does not cascade to members. So when you mark an interface experimental (e.g. a network object or data-provider type you expose), also put `/** @experimental */` on **each method** of that interface. Otherwise consumers hovering those methods won't see the marker.
 
@@ -53,7 +53,7 @@ await papi.commands.registerCommand('myExt.expCmd', handler, {
 
 ### A new parameter on a stable API
 
-A new parameter added to an API that is already stable is experimental by itself; the rest of the API stays stable. Don't put `@experimental` on the function or `'x-experimental': true` on the method for it — both mark the whole API experimental. Say it in the parameter's `@param` text, and in its `summary` on the wire:
+A new parameter added to an API that is already stable is experimental by itself; the rest of the API stays stable. Don't put `@experimental` on the function or `'x-experimental': true` on the method for it — both mark the whole API experimental. Say it in the parameter's `@param` text, and in its `summary` on the wire, starting with `[EXPERIMENTAL] ` — the prefix the platform puts on experimental methods' summaries:
 
 ```typescript
 declare module 'papi-shared-types' {
@@ -77,7 +77,7 @@ await papi.commands.registerCommand('myExt.stableCmd', handler, {
       {
         name: 'waitMs',
         required: false,
-        summary: 'Experimental: may change or disappear without notice. The longest to wait, in ms',
+        summary: '[EXPERIMENTAL] May change or disappear without notice. The longest to wait, in ms',
         schema: { type: 'number' },
       },
     ],
@@ -227,7 +227,7 @@ declare module 'papi-shared-types' {
 
 ### `platform-bible-react` and `platform-bible-utils`
 
-These libraries have two entry points. A new symbol is exported from `src/experimental.ts`, so consumers import it from `platform-bible-react/experimental` or `platform-bible-utils/experimental`; that entry point is itself the marker. The exception is a symbol used only by a new experimental member of a stable export — the type of a new experimental prop on a stable component, for example: it is exported from the main entry point with `@experimental` on its declaration.
+These libraries have two entry points. New symbols ship on the `platform-bible-react/experimental` and `platform-bible-utils/experimental` entry points, which are themselves the marker. The exception is the type of a new experimental member of a stable export — the type of a new experimental prop on a stable component, for example: it ships on the main entry point, tagged `@experimental`.
 
 ### Menu extensibility
 
@@ -250,7 +250,7 @@ Available on `OrderedExtensibleContainer` (columns, groups), `ColumnsWithHeaders
 
 ## Encoding reference
 
-Three field-name conventions show up across the surfaces — each follows the surrounding code style:
+These conventions show up across the surfaces — each follows the surrounding code style:
 
 | Where you see it                         | Field                    |
 | ---------------------------------------- | ------------------------ |
@@ -258,6 +258,7 @@ Three field-name conventions show up across the surfaces — each follows the su
 | OpenRPC document (over the wire)         | `"x-experimental": true` |
 | Menus model JSON                         | `"isExperimental": true` |
 | Internal TypeScript registration options | `isExperimental: true`   |
+| A new parameter on a stable API          | `Experimental:` in its `@param` text; `[EXPERIMENTAL] ` at the start of its OpenRPC `summary` |
 
 You write all of them; nothing is auto-extracted. The TSDoc tag is for IDE/documentation consumers. The OpenRPC field is for runtime tooling that reads the live document. The menus field is data on a menu contribution that other extensions can read.
 
@@ -266,7 +267,7 @@ You write all of them; nothing is auto-extracted. The TSDoc tag is for IDE/docum
 - It does **not** prevent extensions from calling the API.
 - It does **not** require any opt-in or manifest acknowledgement.
 - It does **not** emit runtime warnings when called.
-- It does **not** change the API's type signature or shape — it is only a docstring tag.
+- It does **not** change the API's type signature or shape — it is only documentation: a tag, a field, a note on a parameter, or the `/experimental` import path.
 
 The marker is purely informational — its purpose is to set expectations, not to enforce them.
 
@@ -278,7 +279,7 @@ Once the API has:
 - Meaningful test coverage exercising its real use.
 - Demonstrated suitability for a broader audience than the original use case.
 
-Remove the `@experimental` TSDoc tag from the type declaration. Remove the `'x-experimental'` field from the registration documentation. Note the promotion in the changelog or release notes so consumers see the API has stabilized.
+Remove the `@experimental` TSDoc tag from the type declaration. Remove the `'x-experimental'` field from the registration documentation. For a parameter, remove the experimental note from its `@param` text and its `summary`. Note the promotion in the changelog or release notes so consumers see the API has stabilized.
 
 In `platform-bible-react` and `platform-bible-utils`, a graduating symbol is exported from the main entry point **and** kept on the `/experimental` entry point for at least one release, so code that imports it from `/experimental` keeps compiling. Switch your imports to the main entry point during that release; the `/experimental` export is removed after it.
 
