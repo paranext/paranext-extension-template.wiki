@@ -153,7 +153,7 @@ Marking a WebView provider experimental implies the provider's WebView state sha
 
 ### Project data providers
 
-PDPs need marking in two places: the `projectInterfaces` declaration (TypeScript) and the registration call (wire).
+PDPs need marking in two places: the `projectInterfaces` declaration (TypeScript) and the documentation each PDP is created with (wire).
 
 ```typescript
 declare module 'papi-shared-types' {
@@ -163,18 +163,24 @@ declare module 'papi-shared-types' {
   }
 }
 
+const factory: IProjectDataProviderEngineFactory<['myExt.expInterface']> = {
+  // ...getAvailableProjects...
+  async createProjectDataProviderEngine(projectId) {
+    return {
+      projectDataProviderEngine: new MyPdpEngine(projectId),
+      documentation: { 'x-experimental': true },
+    };
+  },
+};
+
 await papi.projectDataProviders.registerProjectDataProviderEngineFactory(
   'myExt.expFactory',
   ['myExt.expInterface'],
   factory,
-  /* attributes */ {},
-  /* documentation */ { 'x-experimental': true },
 );
 ```
 
-`registerProjectDataProviderEngineFactory` lets you specify both registration-level attributes and per-PDP-instance attributes (the latter via the return value of `createProjectDataProviderEngine`).
-
-For per-PDP-instance customization, the factory's `createProjectDataProviderEngine` method can return `{ projectDataProviderEngine, attributes?, documentation? }` instead of just the engine.
+The documentation passed to `registerProjectDataProviderEngineFactory` marks only the factory's own methods. To mark the PDPs it creates, have `createProjectDataProviderEngine` return `{ projectDataProviderEngine, documentation: { 'x-experimental': true } }` instead of just the engine; to mark only some of a PDP's methods, give that `documentation` a `methods` entry per method instead of the top-level flag. The same return value can carry per-PDP `attributes`.
 
 ### Network events
 
